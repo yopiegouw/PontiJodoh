@@ -1,16 +1,38 @@
+
 workflows:
   android-workflow:
-    name: PontiJodoh APK
-    max_build_duration: 60
+    name: Android Workflow
+    max_build_duration: 120
     instance_type: mac_mini_m1
     environment:
       flutter: stable
       xcode: latest
       cocoapods: default
+      java: 17
     scripts:
-      - name: Get packages
-        script: flutter pub get
-      - name: Build APK
-        script: flutter build apk --release
+      - name: Set up local properties
+        script: |
+          echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Get Flutter packages
+        script: |
+          flutter packages pub get
+      - name: Flutter analyze
+        script: |
+          flutter analyze
+      - name: Flutter test
+        script: |
+          flutter test
+      - name: Build AAB with Flutter
+        script: |
+          flutter build appbundle --release
     artifacts:
-      - build/app/outputs/flutter-apk/app-release.apk
+      - build/**/outputs/**/*.aab
+      - build/**/outputs/**/*.apk
+      - flutter_drive.log
+    publishing:
+      email:
+        recipients:
+          - yopiegouw@gmail.com
+        notify:
+          success: true
+          failure: false
