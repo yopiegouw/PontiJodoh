@@ -6,11 +6,11 @@ plugins {
 
 android {
     namespace = "com.example.ponti_jodoh"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.example.ponti_jodoh"
         minSdk = 21
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
     }
