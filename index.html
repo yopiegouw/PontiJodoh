@@ -1,4 +1,16 @@
 <h1>PontiJodoh</h1>
 <p>Cari jodoh orang Pontianak</p>
-<button>Daftar</button>
-<button>Masuk</button>
+<button onclick="tampil('daftar')">Daftar</button>
+<button onclick="tampil('masuk')">Masuk</button>
+
+<div id="kotak"></div>
+
+<script>
+function tampil(pilih){
+  if(pilih=='daftar'){
+    document.getElementById('kotak').innerHTML = '<h3>Daftar</h3>Nama: <input><br><br>Password: <input type=password><br><br><button onclick=\"alert(\'Berhasil Daftar!\')\">Buat Akun</button>';
+  } else {
+    document.getElementById('kotak').innerHTML = '<h3>Masuk</h3>Nama: <input><br><br>Password: <input type=password><br><br><button onclick=\"alert(\'Berhasil Masuk! Selamat datang di PontiJodoh\')\">Masuk</button>';
+  }
+}
+</script>
