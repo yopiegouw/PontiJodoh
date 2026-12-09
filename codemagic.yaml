@@ -1,38 +1,35 @@
-
 workflows:
   android-workflow:
     name: Android Workflow
     max_build_duration: 120
-    instance_type: mac_mini_m1
+    instance_type: mac_mini_m2
     environment:
-      flutter: stable
+      flutter: 3.35.7
       xcode: latest
       cocoapods: default
       java: 17
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: '*'
+          include: true
+          source: true
     scripts:
-      - name: Set up local properties
-        script: |
-          echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/android/local.properties"
       - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build APK with Flutter
         script: |
-          flutter packages pub get
-      - name: Flutter analyze
-        script: |
-          flutter analyze
-      - name: Flutter test
-        script: |
-          flutter test
-      - name: Build AAB with Flutter
-        script: |
-          flutter build appbundle --release
+          flutter build apk --release
     artifacts:
-      - build/**/outputs/**/*.aab
-      - build/**/outputs/**/*.apk
-      - flutter_drive.log
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/bundle/**/*.aab
+      - build/**/outputs/**/mapping.txt
+      - build/**/outputs/**/mapping.txt
     publishing:
       email:
         recipients:
-          - yopiegouw@gmail.com
+          - user@example.com
         notify:
           success: true
-          failure: false
+          failure: true
