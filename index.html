@@ -1,16 +1,97 @@
-<h1>PontiJodoh</h1>
-<p>Cari jodoh orang Pontianak</p>
-<button onclick="tampil('daftar')">Daftar</button>
-<button onclick="tampil('masuk')">Masuk</button>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PontiJodoh - Cari Jodoh Orang Pontianak</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(180deg,#ff2e63 0%,#ff6a88 45%,#fff1f3 100%);min-height:100vh;color:#333}
+.top{text-align:center;padding:38px 20px 10px;color:white}
+.top .logo{font-size:52px}
+.top h1{font-size:38px;font-weight:900;letter-spacing:-1px}
+.top h1 span{color:#ffe600}
+.top p{margin-top:8px;font-size:16px;opacity:.95}
+.card{background:white;margin:20px 16px;border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{text-align:center;color:#ff2e63;font-size:22px;margin-bottom:4px}
+.card p.sub{text-align:center;color:#888;font-size:13px;margin-bottom:16px}
+label{font-size:13px;font-weight:700;color:#555}
+input,select{width:100%;padding:13px 14px;margin:6px 0 12px;border:2px solid #ffe0e6;border-radius:14px;font-size:15px;outline:none}
+input:focus{border-color:#ff2e63}
+.btn-main{width:100%;padding:14px;background:linear-gradient(90deg,#ff2e63,#ff7a3d);color:white;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+.btn-line{width:100%;padding:13px;background:white;color:#ff2e63;border:2px solid #ff2e63;border-radius:14px;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
+.divider{text-align:center;margin:16px 0;color:#aaa;font-size:12px}
+.profiles{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.person{min-width:130px;background:#fff5f6;border-radius:18px;padding:12px;text-align:center}
+.person .ava{font-size:38px}
+.person b{font-size:14px}
+.person span{font-size:12px;color:#888}
+.person button{margin-top:8px;width:100%;padding:8px;background:#ff2e63;color:white;border:none;border-radius:10px;font-weight:700}
+.footer{text-align:center;color:white;font-size:12px;padding:10px 20px 30px;opacity:.9}
+.tabs{display:flex;background:#ffeef1;border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border:none;border-radius:9px;background:transparent;font-weight:800;color:#888}
+.tabs button.active{background:white;color:#ff2e63;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo">❤️</div>
+<h1>Ponti<span>Jodoh</span></h1>
+<p>Cari jodoh orang Pontianak<br>Jodoh tak kemana, kalau dari Pontianak ❤️</p>
+</div>
 
-<div id="kotak"></div>
+<div class="card">
+<div class="tabs">
+<button id="tabDaftar" class="active" onclick="showTab('daftar')">Daftar</button>
+<button id="tabMasuk" onclick="showTab('masuk')">Masuk</button>
+</div>
+
+<div id="formDaftar">
+<h2>Buat Akun Baru</h2>
+<p class="sub">Gratis, 1 menit langsung jadi</p>
+<label>Nama Lengkap</label>
+<input id="nama" placeholder="Contoh: Yopi Gouw">
+<label>Umur</label>
+<input type="number" placeholder="Contoh: 25">
+<label>Jenis Kelamin</label>
+<select><option>Laki-laki</option><option>Perempuan</option></select>
+<label>Password</label>
+<input type="password" placeholder="Buat password">
+<button class="btn-main" onclick="daftar()">💖 BUAT AKUN - GRATIS</button>
+<p style="text-align:center;font-size:12px;color:#999;margin-top:10px">Dengan daftar, kamu setuju cari jodoh dengan sopan</p>
+</div>
+
+<div id="formMasuk" style="display:none">
+<h2>Selamat Datang Lagi!</h2>
+<p class="sub">Masuk untuk liat jodoh kamu</p>
+<label>Nama / No HP</label>
+<input placeholder="Nama / No HP kamu">
+<label>Password</label>
+<input type="password" placeholder="Password kamu">
+<button class="btn-main" onclick="masuk()">❤️ MASUK</button>
+</div>
+
+<div class="divider">— JODOH TERBARU DI PONTIANAK —</div>
+<div class="profiles">
+<div class="person"><div class="ava">👧</div><b>Sari, 23</b><br><span>Pontianak Kota</span><button>Kenalan</button></div>
+<div class="person"><div class="ava">👦</div><b>Andi, 26</b><br><span>Siantan</span><button>Kenalan</button></div>
+<div class="person"><div class="ava">👧</div><b>Putri, 24</b><br><span>Kubu Raya</span><button>Kenalan</button></div>
+<div class="person"><div class="ava">👦</div><b>Budi, 27</b><br><span>Jeruju</span><button>Kenalan</button></div>
+</div>
+<button class="btn-line" onclick="alert('Fitur ini segera hadir! Daftar dulu ya')">Lihat Semua Jodoh →</button>
+</div>
+
+<div class="footer">© 2026 PontiJodoh - Buat Orang Pontianak<br>Dibuat dengan ❤️ di Pontianak</div>
 
 <script>
-function tampil(pilih){
-  if(pilih=='daftar'){
-    document.getElementById('kotak').innerHTML = '<h3>Daftar</h3>Nama: <input><br><br>Password: <input type=password><br><br><button onclick=\"alert(\'Berhasil Daftar!\')\">Buat Akun</button>';
-  } else {
-    document.getElementById('kotak').innerHTML = '<h3>Masuk</h3>Nama: <input><br><br>Password: <input type=password><br><br><button onclick=\"alert(\'Berhasil Masuk! Selamat datang di PontiJodoh\')\">Masuk</button>';
-  }
+function showTab(t){
+document.getElementById('formDaftar').style.display = t==='daftar' ? 'block' : 'none';
+document.getElementById('formMasuk').style.display = t==='masuk' ? 'block' : 'none';
+document.getElementById('tabDaftar').className = t==='daftar' ? 'active' : '';
+document.getElementById('tabMasuk').className = t==='masuk' ? 'active' : '';
 }
+function daftar(){ let n=document.getElementById('nama').value || 'Kawan'; alert('Selamat datang '+n+'! Akun kamu berhasil dibuat ❤️'); showTab('masuk'); }
+function masuk(){ alert('Selamat datang kembali! ❤️'); }
 </script>
+</body>
+</html>
