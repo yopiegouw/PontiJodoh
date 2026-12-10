@@ -1,101 +1,32 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>PONTIBERTEMAN - Pontianak</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:sans-serif;padding-bottom:78px;overflow-x:hidden;background:#fff8e1}
-.top{position:sticky;top:0;z-index:20;background:rgba(255,204,0,.96);backdrop-filter:blur(8px);padding:12px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.1)}
-.top h1{margin:0;font-size:28px;letter-spacing:1px;animation:goyang 2.5s ease-in-out infinite}
-@keyframes goyang{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
-.top p{margin:2px;font-size:11px;font-weight:bold}
-.marquee{background:#000;color:#ffcc00;padding:8px;overflow:hidden;white-space:nowrap;font-size:13px}
-.marquee span{display:inline-block;animation:jalan 16s linear infinite}
-@keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.halaman{display:none;animation:halus .45s cubic-bezier(.22,1,.36,1);min-height:85vh;background-size:cover;background-position:center;position:relative}
-.halaman.aktif{display:block}
-@keyframes halus{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.halaman::before{content:"";position:absolute;inset:0;background:rgba(255,248,225,.86);z-index:0}
-.halaman>*{position:relative;z-index:1}
-#page-beranda{background-image:url('https://private-user-images.githubusercontent.com/366431242/736970208-fa43c695-73da-4ec2-b2e2-81adedf6aad1.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY5MDI2NDksIm5iZiI6MTc5NjkwMjM0OSwicGF0aCI6Ii8zNjY0MzEyNDIvNzM2OTcwMjA4LWZhNDNjNjk1LTczZGEtNGVjMi1iMmUyLTgxYWRlZGY2YWFkMS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjEwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIxMFQxMTMyMjlaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1mYWNlNTQ2MzE5ZThhNmEwMjQ4YjUwMWU5YzBkOTI4MmQxZWY2ZmZjNGNlYTM0NmYzZThlMWRlMWE4YzBjMDUxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZqcGVnIn0.-Mj8cBDErXsdS0EXQabtyHusHwJGgcIOp83vZp65u9g')}
-#page-beranda::before{background:linear-gradient(to bottom, rgba(255,255,255,.15), rgba(255,248,225,.92) 65%)}
-#page-cari{background-image:url('https://simtarung.kalbarprov.go.id/template/frontend/assets/img/bgkapuas.jpeg')}
-#page-suka{background-image:url('https://i.pinimg.com/474x/5a/37/1a/5a371aea6606c3d71ab6280b0378b96f.jpg')}
-#page-chat{background-image:url('https://files.idyllic.app/files/static/3719693?width=3840&optimizer=image')}
-#page-daftar{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Equator_Pontianak_Monument.jpg/960px-Equator_Pontianak_Monument.webp')}
-#page-profil{background-image:url('https://images.squarespace-cdn.com/content/v1/52e98a04e4b0cd6997b3d0df/1521262900651-LMEKZQB7MB22DND8LZ83/image-asset.jpeg?format=2500w')}
-.hero{margin:12px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.hero img{width:100%;height:320px;object-fit:cover;display:block}
-.hero .teks{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top, rgba(0,0,0,.75), transparent);color:white;text-align:left}
-.hero .teks h2{margin:0;font-size:24px;line-height:1.1}
-.hero .teks p{margin:5px 0;font-size:13px;opacity:.9}
-.tabs{display:flex;gap:8px;padding:0 12px;justify-content:center}
-.tabs button{padding:11px 22px;border-radius:25px;border:1px solid #ddd;background:white;font-weight:bold;transition:.3s}
-.tabs button.aktif{background:#ffcc00;transform:scale(1.1);box-shadow:0 5px 12px rgba(0,0,0,.15)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:white;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.1);transition:.35s cubic-bezier(.22,1,.36,1);animation:halus .5s ease both}
-.card:active{transform:scale(.93)}
-.card:hover{transform:translateY(-6px) scale(1.02)}
-.card img{width:100%;height:215px;object-fit:cover;filter:brightness(1.06) saturate(1.25)}
-.nama{padding:11px;text-align:left}
-.nama b{font-size:15px}
-.nama p{font-size:12px;color:#666;margin:2px 0}
-input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid #eee;margin:6px 0;background:white;font-size:14px;transition:.25s}
-input:focus,select:focus,textarea:focus{border-color:#ffcc00;outline:none;box-shadow:0 0 0 3px rgba(255,204,0,.3)}
-.kotak{background:rgba(255,255,255,.97);margin:12px;padding:16px;border-radius:18px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.btn{padding:13px 22px;border-radius:25px;border:none;font-weight:bold;margin:4px;font-size:14px;transition:.2s}
-.btn:active{transform:scale(.92)}
-.like{background:#ffcc00}
-.chat{background:black;color:white}
-.bawah{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:10px 0 12px;border-top:1px solid #eee;z-index:30}
-.bawah button{border:none;background:none;font-size:11px;font-weight:bold;color:#999;transition:.25s}
-.bawah button.aktif{color:black;transform:scale(1.18);animation:mental .45s ease}
-@keyframes mental{0%{transform:scale(1)}50%{transform:scale(1.4) rotate(-6deg)}100%{transform:scale(1.18)}}
-.bawah span{font-size:23px;display:block}
-.btn-daftar{display:block;background:linear-gradient(90deg,#ffcc00,#ff2d55,#ffcc00);background-size:200% auto;animation:kilau 2s linear infinite;color:white;font-weight:bold;padding:16px;border-radius:16px;margin:12px;text-decoration:none;border:2px solid black;text-align:center;box-shadow:0 6px 15px rgba(255,45,85,.3)}
-@keyframes kilau{to{background-position:200% center}}
-.hati{position:fixed;bottom:-20px;font-size:20px;animation:naik 4s linear infinite;z-index:1;opacity:.7;pointer-events:none}
-@keyframes naik{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
-.viewer{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
-.viewer img{max-width:100%;max-height:75vh;transition:transform .12s ease;border-radius:10px}
-.viewer .info{position:absolute;bottom:75px;left:16px;right:16px;color:white;text-align:left}
-.viewer .close{position:absolute;top:16px;right:16px;background:white;border:none;font-size:20px;width:42px;height:42px;border-radius:50%}
-.viewer .hint{position:absolute;top:16px;left:16px;color:white;background:rgba(0,0,0,.55);padding:7px 11px;border-radius:20px;font-size:12px}
-.matchBox{background:linear-gradient(135deg,#ff2d55,#ff6b9d);color:white;padding:16px;border-radius:18px;margin:12px;text-align:center;animation:halus .5s ease}
-label{font-size:13px;font-weight:bold;color:#333}
-.sukses{color:green;font-size:13px;font-weight:bold}
-</style>
-</head>
-<body>
-
-<div class="top"><h1>PONTIBERTEMAN</h1><p>PONTIANAK, KALIMANTAN BARAT ❤️</p></div>
-<div class="marquee"><span>❤️ PontiBerteman • Sari baru online • Andi dari Siantan baru daftar • Banyak yang udah Match hari ini! • Ngopi bareng? Mancing bareng? Cari jodoh bareng! • ❤️</span></div>
-
-<div id="page-beranda" class="halaman aktif">
-<div class="hero">
-<img src="https://private-user-images.githubusercontent.com/366431242/736970208-fa43c695-73da-4ec2-b2e2-81adedf6aad1.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY5MDI2NDksIm5iZiI6MTc5NjkwMjM0OSwicGF0aCI6Ii8zNjY0MzEyNDIvNzM2OTcwMjA4LWZhNDNjNjk1LTczZGEtNGVjMi1iMmUyLTgxYWRlZGY2YWFkMS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjEwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIxMFQxMTMyMjlaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1mYWNlNTQ2MzE5ZThhNmEwMjQ4YjUwMWU5YzBkOTI4MmQxZWY2ZmZjNGNlYTM0NmYzZThlMWRlMWE4YzBjMDUxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZqcGVnIn0.-Mj8cBDErXsdS0EXQabtyHusHwJGgcIOp83vZp65u9g" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800'">
-<div class="teks"><h2>Temukan Jodoh,<br>Tambah Kawan</h2><p>Bareng kawan Pontianak • Dayak • Melayu • Tionghoa • Satu Kota</p></div>
-</div>
-<div class="tabs"><button id="btnSemua" class="aktif" onclick="gantiTab('semua')">Semua</button><button id="btnCewek" onclick="gantiTab('cewek')">Cewek</button><button id="btnCowok" onclick="gantiTab('cowok')">Cowok</button></div>
-<div class="grid" id="grid"></div>
-<button class="btn-daftar" onclick="pindah('daftar')">📝 GABUNG BARENG KAWAN - DAFTAR</button>
-<p style="text-align:center;font-size:12px;color:#666;padding:0 15px">Klik foto = Zoom & Geser • Cubit = Zoom • Geser kiri = Orang Berikutnya</p>
-</div>
-
-<div id="page-cari" class="halaman"><h3 style="padding:0 15px">🔍 Cari Kawan - Kapuas</h3><input id="cariInput" placeholder="Cari nama / kota... Siantan, Jeruju, Ambawang..." oninput="cari()"><div id="hasilCari"></div></div>
-<div id="page-suka" class="halaman"><h3 style="padding:0 15px">❤️ Suka & Match</h3><div id="listSuka"></div><div id="listMatch"></div></div>
-<div id="page-chat" class="halaman"><h3 style="padding:0 15px">💬 Chat - Cuma Yang Match</h3><div id="listChat"></div><div class="kotak"><b>Admin PontiBerteman</b><p>Butuh bantuan? Chat di TikTok @yopie874</p><button class="btn chat" onclick="chatTikTok()">Buka TikTok</button></div></div>
-
-<div id="page-daftar" class="halaman"><h3 style="padding:0 15px">📝 Daftar - Isi Data, Otomatis Ke-Save</h3>
-<div class="kotak">
-<label>Nama Kamu *</label><input id="fNama" placeholder="Contoh: Sari" oninput="cekForm()">
-<label>Umur *</label><input id="fUmur" type="number" placeholder="24" oninput="cekForm()">
-<label>Kamu Cewek / Cowok? *</label><select id="fJenis"><option value="cewek">Cewek</option><option value="cowok">Cowok</option></select>
-<label>Tinggal di Pontianak mana? *</label><input id="fKota" placeholder="Pontianak Kota / Siantan / Jeruju / Ambawang" oninput="cekForm()">
-<label>TikTok Kamu</label><input id="fTiktok" placeholder="@nama_kamu">
-<label>WA (Opsional, cuma admin yang liat)</label><input id="fWa" placeholder="08xxxxxxxxxx">
-<label>Kamu suka apa? / Cari yang kayak gimana?</label><textarea id="fBio" placeholder="Suka ngopi, mancing, jalan sore di Kapuas, cari yang serius..."></textarea>
-<label>Foto Kamu * (Langsung muncul di Beranda)</label><input id="fFoto" type="file" accept="image/*">
-<p id="formInfo" style="font-size:12px;color:#888">Isi Nama, Umur, Kota dulu ya, biar tombol Simpan nyala.</p>
-<button id
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PONTIBERTEMAN</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{padding-bottom:90px;overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:16px;padding-bottom:100px;color:#fff;background-size:300% 300%;animation:gerak 8s ease infinite}
+.page.active{display:block;animation:gerak 8s ease infinite,muncul .4s}
+@keyframes gerak{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes goyang{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#beranda{background-image:linear-gradient(120deg,#7c3aed,#ec4899,#f97316,#06b6d4)}
+#cari{background-image:linear-gradient(120deg,#06b6d4,#3b82f6,#8b5cf6,#ec4899)}
+#berkawan{background-image:linear-gradient(120deg,#f43f5e,#f97316,#facc15,#ec4899)}
+#profil{background-image:linear-gradient(120deg,#10b981,#06b6d4,#3b82f6,#7c3aed)}
+.logo{font-size:30px;font-weight:900;text-align:center;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.sub{text-align:center;margin:6px 0 14px}
+.story{display:flex;gap:12px;overflow-x:auto;padding:5px 0 12px}
+.s{flex:0 0 68px;text-align:center;font-size:12px}
+.s img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 3px #ec4899}
+.hero{border-radius:22px;overflow:hidden}
+.hero img{width:100%;height:230px;object-fit:cover;display:block}
+.card{background:rgba(255,255,255,.96);color:#222;border-radius:20px;padding:16px;margin:14px 0}
+.card img{width:100%;border-radius:14px;height:200px;object-fit:cover}
+.btn{display:block;width:100%;padding:18px;border:none;border-radius:16px;background:#111;color:#fff;font-weight:900;font-size:18px;margin-top:12px;animation:goyang 2s infinite}
+.btn:active{transform:scale(.96)}
+.btn2{background:#ec4899}
+input,select,textarea{width:100%;padding:16px;border-radius:14px;border:1px solid #ddd;margin:7px 0;font-size:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.25);z-index:99}
+.nav button{flex:1;padding:14px 2px;border:none;background:none;font-size:15px;font-weight:800;color:#999;position:relative}
+.nav button.on{color:#ec4899;transform:scale(1.1)}
+.badge{position:absolute;top:6px;right:22%;background:red;color:#fff;font-size:11px;padding:2px 6px;border-radius:20px}
+.ava{width:120px;height:120px;border-radius:50%;object-fit:cover
