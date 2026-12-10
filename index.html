@@ -1,22 +1,83 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>PontiJodoh</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#fff0f5;text-align:center;padding:20px}
-h1{font-size:32px}
-p{color:#666}
-a{display:block;background:#000;color:white;text-decoration:none;font-size:24px;font-weight:bold;padding:20px;border-radius:15px;margin:15px 0}
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#fff8e1;padding-bottom:70px;overflow-x:hidden}
+.top{background:#ffcc00;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:26px}
+.halaman{display:none;animation:muncul 0.3s ease}
+.halaman.aktif{display:block}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.card img{width:100%;height:200px;object-fit:cover}
+.nama{padding:10px;text-align:left}
+.nama b{font-size:15px}
+.nama p{font-size:12px;color:#666;margin:2px 0}
+/* VIEWER ZOOM */
+.viewer{position:fixed;inset:0;background:black;z-index:100;display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.viewer img{max-width:100%;max-height:80vh;transition:transform 0.15s ease;touch-action:none}
+.viewer .info{position:absolute;bottom:70px;left:15px;right:15px;color:white;text-align:left}
+.viewer .close{position:absolute;top:15px;right:15px;background:white;border:none;font-size:20px;width:40px;height:40px;border-radius:50%}
+.viewer .hint{position:absolute;top:15px;left:15px;color:white;background:rgba(0,0,0,0.5);padding:6px 10px;border-radius:15px;font-size:12px}
+.bawah{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}
+.bawah button{border:none;background:none;font-size:12px;font-weight:bold;color:#888}
+.bawah button.aktif{color:black;transform:scale(1.15)}
+.bawah span{font-size:22px;display:block}
+.btn{padding:12px 18px;border-radius:25px;border:none;font-weight:bold;margin:4px}
+.like{background:#ffcc00}
+.chat{background:white}
+.btn-daftar{display:block;background:#ffcc00;color:black;font-weight:bold;padding:16px;border-radius:14px;margin:12px;text-decoration:none;border:2px solid black;text-align:center}
 </style>
 </head>
 <body>
-<h1>❤️ PontiJodoh ❤️</h1>
-<p>Cari jodoh orang Pontianak - GRATIS!</p>
 
-<a href="https://www.tiktok.com/@yopie874">🎵 Chat via TikTok @yopie874</a>
-<a href="https://www.tiktok.com/@yopie874">📝 Daftar Gratis via TikTok</a>
-<a href="https://www.tiktok.com/@yopie874">👀 Lihat Member</a>
+<div class="top"><h1>PontiJodoh</h1><p>Temukan Jodoh di Pontianak • Klik foto buat Zoom</p></div>
 
-</body>
-</html>
+<div id="page-beranda" class="halaman aktif">
+<div class="grid" id="grid"></div>
+<a class="btn-daftar" href="LINK-FORM-KAMU">📝 DAFTAR SENDIRI</a>
+<p style="text-align:center;font-size:12px;color:#888">Geser foto kiri-kanan buat ganti orang • Cubit buat zoom • Ketuk 2x buat zoom</p>
+</div>
+
+<div id="page-cari" class="halaman"><h3 style="padding:0 15px">🔍 Cari</h3><p style="padding:0 15px">Ketik di Beranda aja, ini contoh halaman Cari.</p></div>
+<div id="page-chat" class="halaman"><h3 style="padding:0 15px">💬 Chat</h3><div style="background:white;margin:12px;padding:15px;border-radius:14px">Chat admin via TikTok @yopie874</div></div>
+<div id="page-profil" class="halaman"><h3 style="padding:0 15px">👤 Profil Kamu</h3><div style="background:white;margin:12px;padding:15px;border-radius:14px">Pontianak • Cari Jodoh</div></div>
+
+<div class="bawah">
+<button id="nav-beranda" class="aktif" onclick="pindah('beranda')"><span>🏠</span>Beranda</button>
+<button id="nav-cari" onclick="pindah('cari')"><span>🔍</span>Cari</button>
+<button id="nav-chat" onclick="pindah('chat')"><span>💬</span>Chat</button>
+<button id="nav-profil" onclick="pindah('profil')"><span>👤</span>Profil</button>
+</div>
+
+<!-- VIEWER -->
+<div id="viewer" class="viewer">
+<div class="hint">👆 Cubit / Ketuk 2x = Zoom • Geser = Pindah</div>
+<button class="close" onclick="tutup()">✕</button>
+<img id="vImg" src="">
+<div class="info"><h2 id="vNama" style="margin:0"></h2><p id="vKota" style="margin:4px 0"></p>
+<button class="btn like" onclick="alert('Kamu suka dia ❤️')">❤️ Suka</button>
+<button class="btn chat" onclick="window.open('https://www.tiktok.com/@yopie874','_blank')">Chat</button>
+</div>
+</div>
+
+<script>
+let data=[
+{nama:"Sari, 24",kota:"Pontianak Kota",foto:"https://i.pravatar.cc/600?img=47"},
+{nama:"Andi, 26",kota:"Siantan",foto:"https://i.pravatar.cc/600?img=12"},
+{nama:"Putri, 23",kota:"Jeruju",foto:"https://i.pravatar.cc/600?img=32"},
+{nama:"Dewi, 25",kota:"Ambawang",foto:"https://i.pravatar.cc/600?img=5"},
+];
+let idx=0;
+function render(){
+let h="";
+data.forEach((m,i)=>{h+=`<div class="card" onclick="buka(${i})"><img src="${m.foto}"><div class="nama"><b>${m.nama}</b><p>${m.kota} • Klik buat Zoom</p></div></div>`});
+document.getElementById("grid").innerHTML=h;
+}
+function pindah(p){
+["beranda","cari","chat","profil"].forEach(x=>{
+document.getElementById("page-"+x).className="halaman";
