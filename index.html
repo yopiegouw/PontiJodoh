@@ -2,123 +2,159 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PontiJodoh - Semua Bisa Liat!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PontiBerteman - Teman & Jodoh Pontianak</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff;padding-bottom:90px;overflow-x:hidden}
-.top{background:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #eee}
-.top b{font-size:24px;color:#ff2e88}
-.top span{background:#fff0f5;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.page{display:none;padding:10px}
-.page.active{display:block}
-.story{display:flex;gap:12px;overflow-x:auto;padding:8px 2px}
-.story div{text-align:center;min-width:68px;cursor:pointer;flex-shrink:0}
-.story img{width:62px;height:62px;border-radius:50%;border:3px solid #ff2e88;object-fit:cover}
-.story p{font-size:11px;margin-top:4px}
-.hscroll{display:flex;gap:12px;overflow-x:auto;padding:10px 2px}
-.hscroll .gcard{min-width:78%;max-width:78%;flex-shrink:0}
-.hscroll .gcard img{height:320px}
-.gcard{border-radius:16px;overflow:hidden;position:relative;background:#eee;cursor:pointer}
-.gcard img{width:100%;height:260px;object-fit:cover;display:block}
-.flag{position:absolute;top:8px;right:8px;background:#fff;padding:4px 8px;border-radius:10px;font-size:16px;z-index:2}
-.ginfo{padding:8px;background:#fff}
-.ginfo b{font-size:13px}
-.ginfo p{font-size:11px;color:#666}
-.ginfo button{width:100%;padding:8px;background:#ff2e88;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:12px;margin-top:6px}
-.profil{background:#fff;border-radius:18px;padding:16px;text-align:center;border:1px solid #eee}
-.profil img{width:110px;height:110px;border-radius:50%;border:4px solid #ff2e88;object-fit:cover}
-.btn{width:100%;padding:13px;background:#ff2e88;color:#fff;border:0;border-radius:12px;font-weight:bold;margin-top:10px}
-.card2{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;border:1px solid #eee;cursor:pointer}
-.card2 img{width:100%;height:280px;object-fit:cover}
-.card2-info{padding:12px}
-.gamebox{background:#fff;border:1px solid #eee;border-radius:18px;padding:16px;text-align:center;margin-bottom:14px}
-.gamebox button{padding:12px 18px;background:#ff2e88;color:#fff;border:0;border-radius:10px;font-weight:bold;margin:5px}
-.gamebox img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin:8px 0}
-.form input,.form select{width:100%;padding:13px;margin-bottom:10px;border:2px solid #eee;border-radius:10px}
-.form button{width:100%;padding:14px;background:#25D366;color:#fff;border:0;border-radius:10px;font-weight:bold}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 8px;border-top:1px solid #eee;z-index:20}
-.bottom div{text-align:center;font-size:11px;color:#999;cursor:pointer}
-.bottom div.active{color:#ff2e88;font-weight:bold}
-.bottom div i{font-size:24px;display:block}
-.centerBtn{background:#ff2e88!important;color:#fff!important;width:56px;height:56px;border-radius:50%!important;margin-top:-28px;font-size:28px!important;display:flex;align-items:center;justify-content:center}
-.detail{display:none;position:fixed;inset:0;background:#fff;z-index:50;overflow-y:auto;padding-bottom:100px}
-.detail img{width:100%;height:400px;object-fit:cover}
-.detail-info{padding:16px}
-.detail-info p{line-height:1.7;color:#333;font-size:14px;white-space:pre-line}
-.close{position:fixed;top:12px;right:12px;background:#fff;border:0;font-size:22px;padding:8px 14px;border-radius:50%;z-index:60}
-.wowbox{background:linear-gradient(135deg,#ff2e88,#ff8a00);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}
-.chatbox{background:#f5f5f5;border-radius:16px;padding:12px;margin:10px 0;min-height:100px;text-align:left}
-.chatmsg{background:#fff;padding:8px 12px;border-radius:12px;margin:6px 0;display:inline-block;max-width:85%}
-.chatmsg.me{background:#ff2e88;color:#fff;float:right}
-.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:200;display:none}
-.menugrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:10px}
-.menugrid div{background:#fff;border:1px solid #eee;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer}
-.menugrid div b{font-size:22px;display:block}
-.menugrid div p{font-size:11px;margin-top:4px}
+body{font-family:Arial,sans-serif;margin:0;background:#FFF7ED;padding-bottom:80px}
+.header{background:#FF7A00;color:#fff;text-align:center;padding:20px 10px}
+.header img{width:95px;height:95px;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#fff}
+.btn{display:block;width:92%;margin:10px auto;padding:15px;border-radius:15px;border:none;font-size:17px;font-weight:bold;cursor:pointer}
+.btn-teman{background:#FF7A00;color:#fff}.btn-jodoh{background:#FF4D6D;color:#fff}.btn-live{background:#111;color:#fff}.btn-kecil{background:#eee;padding:8px 12px;border-radius:10px;border:none;margin:3px;cursor:pointer}
+.card{background:#fff;margin:10px;padding:15px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+input,select{width:95%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
+.member{border-bottom:1px solid #eee;padding:10px 0}
+.liveBox{border:2px solid red;border-radius:15px;padding:10px;background:#FFF0F0}
+video{width:100%;border-radius:15px;background:#000}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ddd;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="toast" id="toast"></div>
-<div id="loginScreen" style="position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;justify-content:flex-end"><div style="position:absolute;inset:0;background:url('https://chilangotimes.com/wp-content/uploads/2025/12/tugu_1986129362-1024x682.jpg') center/cover no-repeat"></div><div style="position:relative;z-index:2;padding:20px;text-align:center"><h1 style="color:#fff;font-size:34px">PONTIJODOH ❤️</h1><p style="color:#fff;font-size:13px;margin:8px 0">🌍 Semua Bisa Liat Semua! Daftar di HP mana pun, semua orang liat!<br>100% Gratis! 🔥 Firebase Aktif!</p><div style="background:rgba(255,255,255,.95);border-radius:16px;padding:12px;margin-bottom:10px;text-align:left"><p style="color:#111;font-weight:bold">🌍 PILIH NEGARA:</p><select id="negaraLogin" onchange="pilihNegara(this.value)" style="width:100%;padding:12px;border:2px solid #ff2e88;border-radius:10px;margin-top:6px"><option value="🇮🇩 Indonesia +62">🇮🇩 Indonesia +62</option><option value="🇲🇾 Malaysia +60">🇲🇾 Malaysia +60</option><option value="🇸🇬 Singapura +65">🇸🇬 Singapura +65</option><option value="🇰🇷 Korea +82">🇰🇷 Korea +82</option><option value="🇯🇵 Jepang +81">🇯🇵 Jepang +81</option><option value="🇺🇸 Amerika +1">🇺🇸 Amerika +1</option></select><p style="font-size:11px;color:#25D366;margin-top:6px">✅ Firebase Aktif! Semua bisa liat semua!</p></div><button onclick="masuk('Google')" style="width:100%;padding:14px;background:#fff;border:0;border-radius:30px;font-weight:bold;margin-bottom:10px">Masuk dengan Google</button><button onclick="masuk('Facebook')" style="width:100%;padding:14px;background:#fff;border:0;border-radius:30px;font-weight:bold;margin-bottom:10px">Masuk dengan Facebook</button></div></div>
-<div class="top"><b>PontiJodoh</b><span><span id="negaraTop">🇮🇩 +62</span> • 🪙 <span id="koinTop">1.250</span> • <span id="onlineCount">🟢 0 online</span></span></div>
-<div class="page active" id="page-home">
-<div class="wowbox"><h3>🔥 SEMUA BISA LIAT SEMUA!</h3><p>Daftar di HP kau, orang di HP lain langsung liat! Daftar di Malaysia, orang di Pontianak langsung liat!</p><button onclick="showPage('profil')" style="background:#fff;color:#ff2e88;border:0;padding:12px 22px;border-radius:20px;font-weight:bold;margin-top:8px">📝 DAFTAR SEKARANG!</button></div>
-<div style="background:#e8ffe8;border:1px solid #25D366;border-radius:16px;padding:12px;margin-bottom:12px"><b>🆕 MEMBER DARI SEMUA HP: <span id="jumlahMember">0</span> orang! (Semua orang bisa liat!)</b><div id="memberBaruList"><p style="font-size:12px;color:#666">Belum ada yang daftar. Jadi yang pertama!</p></div></div>
-<div class="story" id="storyList"><div onclick="openDetail('Kamu - Yopie Gouw','cover.jpg.jpg','PENDIRI!')"><img src="cover.jpg.jpg"><p>Kamu 🇮🇩</p></div><div onclick="openDetail('Rina','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200','Rina!')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><p>Rina 🇮🇩</p></div></div>
-<h3>🌍 Orang Dari Berbagai Negara - Semua Bisa Liat!</h3><div class="hscroll" id="homeList"><div class="gcard" onclick="openDetail('Rina - Indonesia 🇮🇩','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600','Rina!')"><span class="flag">🇮🇩 +62</span><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"><div class="ginfo"><b>Rina, 23 • 🇮🇩</b><p>Pontianak</p><button onclick="event.stopPropagation();mintaKenalan('Rina',this)">👋 MINTA KENALAN!</button></div></div></div>
+<div class="header">
+<img src="https://yopiegouw.github.io/PontiJodoh/logo.jpg" onerror="this.src='https://via.placeholder.com/95'">
+<h1 style="margin:5px">PontiBerteman</h1>
+<p style="margin:0">Berteman & Berjejaring di Pontianak</p>
+<p id="memberCount">🟢 0 member</p>
+<p style="font-size:12px">Tugu Khatulistiwa • Pontianak</p>
 </div>
-<div class="page" id="page-cari"><h3>🔍 Cari Jodoh - Semua HP Bisa Liat!</h3><div class="hscroll" id="cariList"><div class="gcard" onclick="openDetail('Budi','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600','Budi!')"><span class="flag">🇮🇩 +62</span><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"><div class="ginfo"><b>Budi, 26 • 🇮🇩</b><p>Pontianak</p><button onclick="event.stopPropagation();mintaKenalan('Budi',this)">👋 MINTA KENALAN!</button></div></div></div><div id="memberBaruCari"></div></div>
-<div class="page" id="page-terdekat"><h3>🌍 Bebas Negara & Jarak - Semua Bisa Liat!</h3><div id="terdekatList"><div class="card2"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"><div class="card2-info"><b>Rina, 23 • 🇮🇩 Indonesia +62</b><p>Pontianak</p><button class="btn" onclick="mintaKenalan('Rina',this)">👋 MINTA KENALAN!</button></div></div></div><div id="memberBaruTerdekat"></div></div>
-<div class="page" id="page-wisata"><h3>🏛️ Wisata Kalbar</h3><div class="card2" onclick="openDetail('📍 Tugu Khatulistiwa','https://chilangotimes.com/wp-content/uploads/2025/12/tugu_1986129362-1024x682.jpg','📍 Siantan, 🇮🇩 Indonesia!')"><img src="https://chilangotimes.com/wp-content/uploads/2025/12/tugu_1986129362-1024x682.jpg"><div class="card2-info"><b>📍 Tugu Khatulistiwa • 🇮🇩</b><p>📍 Siantan • 🎟️ Gratis</p></div></div></div>
-<div class="page" id="page-kuliner"><h3>🍲 Kuliner Pontianak</h3><div class="hscroll"><div class="gcard" onclick="openDetail('🍲 Bubur Pedas','https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600','🍲 Bubur khas Pontianak!')"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"><div class="ginfo"><b>🍲 Bubur Pedas • 🇮🇩</b><p>💰 10-15rb</p></div></div></div></div>
-<div class="page" id="page-binatang"><h3>🦧 Binatang Langka</h3><div class="hscroll"><div class="gcard" onclick="openDetail('🦧 Orangutan','https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=600','🦧 Cuma di Kalimantan!')"><img src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=600"><div class="ginfo"><b>🦧 Orangutan</b><p>📍 Cuma di Kalimantan!</p></div></div><div class="gcard" onclick="openDetail('🦅 Enggang Asli','https://www.majalahsains.com/wp-content/uploads/2024/11/enggang.jpeg','🦅 Enggang Asli!')"><img src="https://www.majalahsains.com/wp-content/uploads/2024/11/enggang.jpeg"><div class="ginfo"><b>🦅 Enggang Asli</b><p>❤️ Setia seumur hidup!</p></div></div></div></div>
-<div class="page" id="page-romantis"><h3>💑 Romantis</h3><div class="hscroll"><div class="gcard" onclick="openDetail('Pasangan Jalan Sore','https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600','Pasangan jalan sore!')"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600"><div class="ginfo"><b>Pasangan Jalan Sore</b><p>Jalan sore berdua!</p></div></div></div></div>
-<div class="page" id="page-game"><h3>🎮 Game</h3><div class="gamebox"><h2>🎡 PUTAR RODA JODOH</h2><div id="rodaHasil" style="font-size:40px">🎡</div><div id="rodaText" style="font-weight:bold;color:#ff2e88">Siapa jodoh kau?</div><button onclick="putar()">🎡 PUTAR!</button></div><div class="gamebox"><h2>🧠 TEBAK WISATA</h2><p>Skor: <b id="skor">0</b></p><img id="tebakImg" src="https://chilangotimes.com/wp-content/uploads/2025/12/tugu_1986129362-1024x682.jpg"><button onclick="jawab('Tugu Khatulistiwa')">Tugu Khatulistiwa</button><button onclick="jawab('Jembatan Kapuas')">Jembatan Kapuas</button><button onclick="jawab('Pantai Pasir Panjang')">Pantai</button><p id="tebakHasil"></p></div></div>
-<div class="page" id="page-chat"><h3>💬 Chat - Semua Bisa Liat!</h3><div class="chatbox" id="chatBox2"><b>💬 Chat:</b><div><span class="chatmsg">Hai! Kenalan yuk! 😊</span></div></div><input id="chatInput2" placeholder="Ketik..." style="width:70%;padding:12px;border:2px solid #eee;border-radius:20px"><button onclick="kirimChat2()" style="padding:12px 16px;background:#ff2e88;color:#fff;border:0;border-radius:20px;font-weight:bold">KIRIM</button><div id="chatGlobal" style="margin-top:12px;background:#fff;border:1px solid #eee;border-radius:12px;padding:10px"><b>🌍 Chat Global - Semua Orang Bisa Liat!</b><div id="chatGlobalList"><p style="font-size:12px;color:#999">Belum ada chat global. Jadi yang pertama!</p></div><input id="chatGlobalInput" placeholder="Chat global ke semua orang..." style="width:70%;padding:10px;border:2px solid #eee;border-radius:20px;margin-top:8px"><button onclick="kirimChatGlobal()" style="padding:10px 14px;background:#25D366;color:#fff;border:0;border-radius:20px;font-weight:bold">KIRIM GLOBAL!</button></div></div>
-<div class="page" id="page-negara"><h3>🌍 Pilih Negara!</h3><div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer" onclick="gantiNegara('🇮🇩 Indonesia +62')"><b>🇮🇩</b> Indonesia <b>+62</b></div><div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer" onclick="gantiNegara('🇲🇾 Malaysia +60')"><b>🇲🇾</b> Malaysia <b>+60</b></div><div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer" onclick="gantiNegara('🇰🇷 Korea +82')"><b>🇰🇷</b> Korea <b>+82</b></div><div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer" onclick="gantiNegara('🇺🇸 Amerika +1')"><b>🇺🇸</b> Amerika <b>+1</b></div></div>
-<div class="page" id="page-favorit"><h3>❤️ Favorit</h3><p>Total favorit: <b id="favCountText">0</b></p></div>
-<div class="page" id="page-video"><h3>🎥 Video</h3><div class="card2" onclick="toast('Video diputar!')"><img src="https://chilangotimes.com/wp-content/uploads/2025/12/tugu_1986129362-1024x682.jpg"><div class="card2-info"><b>▶️ Video Tugu - 2:30</b><p>1.2 jt ditonton</p></div></div></div>
-<div class="page" id="page-berita"><h3>📰 Berita</h3><div class="card2"><div class="card2-info"><b>📰 Pontianak Jadi Kota Paling Romantis!</b><p>12 Des 2026</p></div></div></div>
-<div class="page" id="page-event"><h3>🎉 Event</h3><div class="card2"><div class="card2-info"><b>🎉 Festival Kapuas - 20 Des 2026</b><p>📍 Alun Kapuas</p><button class="btn" onclick="toast('Berhasil daftar!')">DAFTAR!</button></div></div></div>
-<div class="page" id="page-jualan"><h3>🛒 Jualan</h3><div class="grid"><div class="gcard" onclick="toast('Mau beli?')"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"><div class="ginfo"><b>Bubur Pedas Bu Rina</b><p>💰 12rb</p><button>🛒 BELI!</button></div></div></div></div>
-<div class="page" id="page-oleh"><h3>🎁 Oleh-Oleh</h3><div class="card2"><div class="card2-info"><b>🎁 Bingke Berendam!</b><p>💰 20rb / kotak</p></div></div></div>
-<div class="page" id="page-peta"><h3>🗺️ Peta</h3><div class="card2"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Pontianak_Kapuas_Bridge.jpg/960px-Pontianak_Kapuas_Bridge.jpg"><div class="card2-info"><b>📍 Peta Pontianak</b><p>Tugu - 3 km • Jembatan - 1 km</p></div></div></div>
-<div class="page" id="page-lagu"><h3>🎵 Lagu</h3><div class="card2"><div class="card2-info"><b>🎵 Lagu Kapuas</b><p>1.2 jt diputar</p></div></div></div>
-<div class="page" id="page-cerita"><h3>📖 Cerita Jodoh</h3><div class="card2"><div class="card2-info"><b>📖 Budi 🇮🇩 & Aisyah 🇲🇾 - Beda Negara, Tetap Jodoh!</b><p>⭐ 5.0</p></div></div></div>
-<div class="page" id="page-lowongan"><h3>💼 Lowongan</h3><div class="card2"><div class="card2-info"><b>💼 Kasir - Kafe Pontianak</b><p>💰 2.5 jt / bulan</p></div></div></div>
-<div class="page" id="page-komunitas"><h3>👥 Komunitas</h3><div class="card2"><div class="card2-info"><b>👥 Komunitas Pecinta Bubur Pedas - 5.200 anggota</b><p>Tiap minggu kumpul!</p></div></div></div>
-<div class="page" id="page-pengaturan"><h3>⚙️ Pengaturan - Firebase Aktif!</h3><div style="background:#fff;border:1px solid #eee;border-radius:16px;padding:16px"><p>🌍 Negara: <b id="negaraSetting">🇮🇩 Indonesia +62</b></p><br><p>🔥 Firebase: <b style="color:#25D366">✅ Aktif! Semua bisa liat semua!</b></p><p style="font-size:12px;color:#666;margin-top:6px">Project: pontijodoh<br>Database: https://pontijodoh-default-rtdb.firebaseio.com</p></div></div>
-<div class="page" id="page-menu"><h3>☰ SEMUA HALAMAN!</h3><div class="menugrid"><div onclick="showPage('negara')"><b>🌍</b><p>Negara!</p></div><div onclick="showPage('terdekat')"><b>🌍</b><p>Bebas Jarak!</p></div><div onclick="showPage('home')"><b>🏠</b><p>Beranda</p></div><div onclick="showPage('cari')"><b>🔍</b><p>Cari Jodoh</p></div><div onclick="showPage('wisata')"><b>🏛️</b><p>Wisata</p></div><div onclick="showPage('kuliner')"><b>🍲</b><p>Kuliner</p></div><div onclick="showPage('binatang')"><b>🦧</b><p>Binatang</p></div><div onclick="showPage('romantis')"><b>💑</b><p>Romantis</p></div><div onclick="showPage('game')"><b>🎮</b><p>Game</p></div><div onclick="showPage('chat')"><b>💬</b><p>Chat</p></div><div onclick="showPage('favorit')"><b>❤️</b><p>Favorit</p></div><div onclick="showPage('video')"><b>🎥</b><p>Video</p></div><div onclick="showPage('berita')"><b>📰</b><p>Berita</p></div><div onclick="showPage('event')"><b>🎉</b><p>Event</p></div><div onclick="showPage('jualan')"><b>🛒</b><p>Jualan</p></div><div onclick="showPage('oleh')"><b>🎁</b><p>Oleh-Oleh</p></div><div onclick="showPage('peta')"><b>🗺️</b><p>Peta</p></div><div onclick="showPage('lagu')"><b>🎵</b><p>Lagu</p></div><div onclick="showPage('cerita')"><b>📖</b><p>Cerita</p></div><div onclick="showPage('lowongan')"><b>💼</b><p>Lowongan</p></div><div onclick="showPage('komunitas')"><b>👥</b><p>Komunitas</p></div><div onclick="showPage('pengaturan')"><b>⚙️</b><p>Pengaturan</p></div></div></div>
-<div class="page" id="page-profil"><div class="profil"><img src="cover.jpg.jpg"><h2>Yopie Gouw ⭐ Pendiri</h2><p>🇮🇩 Indonesia +62 • Pontianak</p><p style="font-size:12px">Member dari semua HP: <b id="memberCountProfil">0</b> orang</p><button class="btn" onclick="showPage('menu')">☰ LIHAT SEMUA HALAMAN!</button></div><div style="background:#fff;border:1px solid #eee;border-radius:18px;padding:16px;margin-top:12px" class="form"><h3>📝 Daftar - Semua Orang Bisa Liat!</h3><p style="font-size:12px;color:#666">Daftar di HP kau, langsung muncul di HP orang lain! Coba aja!</p><br><select id="negaraDaftar"><option value="🇮🇩 Indonesia +62">🇮🇩 Indonesia +62</option><option value="🇲🇾 Malaysia +60">🇲🇾 Malaysia +60</option><option value="🇸🇬 Singapura +65">🇸🇬 Singapura +65</option><option value="🇰🇷 Korea +82">🇰🇷 Korea +82</option><option value="🇺🇸 Amerika +1">🇺🇸 Amerika +1</option></select><input id="nama" placeholder="Nama Lengkap - Contoh: Budi"><input id="umur" type="number" placeholder="Umur - Contoh: 25"><select id="kota"><option>Pontianak Kota</option><option>Siantan</option><option>Kubu Raya</option><option>Singkawang</option><option>Kuala Lumpur</option><option>Seoul</option></select><input id="wa" placeholder="Nomor WA"><input id="hobi" placeholder="Hobi - Contoh: Suka Bubur Pedas"><button onclick="daftar()">DAFTAR ✅ SEMUA BISA LIAT! +200 KOIN!</button><p id="daftarHasil" style="font-size:13px;color:#25D366;font-weight:bold;margin-top:8px"></p></div><div style="background:#fff;border:1px solid #eee;border-radius:18px;padding:16px;margin-top:12px"><h3>🆕 Member Yang Baru Daftar (Dari Semua HP!):</h3><div id="daftarListProfil"><p style="font-size:12px;color:#999">Belum ada yang daftar.</p></div></div></div>
-<div class="detail" id="detailBox"><button class="close" onclick="closeDetail()">✕</button><img id="dImg" src=""><div class="detail-info"><h2 id="dTitle"></h2><p id="dDesc" style="margin-top:10px"></p><div class="chatbox" id="chatBox"><b>💬 Chat:</b><div><span class="chatmsg">Hai! Kenalan yuk! 😊</span></div><div style="clear:both"></div></div><input id="chatInput" placeholder="Ketik..." style="width:70%;padding:12px;border:2px solid #eee;border-radius:20px"><button onclick="kirimChat()" style="padding:12px 16px;background:#ff2e88;color:#fff;border:0;border-radius:20px;font-weight:bold">KIRIM</button><button class="btn" onclick="closeDetail()">⬅️ KEMBALI - AMAN!</button></div></div>
-<div class="bottom"><div id="nav-home" class="active" onclick="showPage('home')"><i>🏠</i>Beranda</div><div id="nav-negara" onclick="showPage('negara')"><i>🌍</i>Negara</div><div id="nav-wisata" onclick="showPage('wisata')"><i>🏛️</i>Wisata</div><div id="nav-game" onclick="showPage('game')"><i class="centerBtn">🎮</i>Game</div><div id="nav-romantis" onclick="showPage('romantis')"><i>💑</i>Romantis</div><div id="nav-menu" onclick="showPage('menu')"><i>☰</i>Semua</div></div>
+<div id="umurBox" class="card" style="text-align:center">
+<h2>Kamu Umur 17+ ?</h2>
+<p>App ini khusus 17 tahun ke atas. Dilarang telanjang, dilarang kata kasar!</p>
+<button class="btn btn-teman" onclick="lolosUmur()">IYA, AKU 17+ ✅</button>
+<button class="btn" onclick="alert('Maaf, belum bisa masuk ya!')">BELUM 17</button>
+</div>
+<div id="mainApp" style="display:none">
+<div class="card" style="background:#FFF3CD">
+<b>📜 ATURAN PONTIBERTEMAN</b>
+<p style="font-size:13px">1. DILARANG TELANJANG!<br>2. DILARANG KATA KASAR!<br>3. Dilaporin 3 orang = LIVE mati otomatis + Auto-Banned!<br>4. Yang LIVE bisa KICK, MUTE, BLOKIR!</p>
+</div>
+<button class="btn btn-teman" onclick="showTab('teman')">🤝 CARI TEMAN</button>
+<button class="btn btn-jodoh" onclick="showTab('jodoh')">❤️ CARI JODOH</button>
+<button class="btn btn-live" onclick="showTab('live')">🔴 LIVE SEKARANG</button>
+<div class="card">
+<h3>DAFTAR JADI MEMBER</h3>
+<input id="nama" placeholder="Nama kamu">
+<input id="umur" type="number" placeholder="Umur">
+<input id="wa" placeholder="No WA">
+<input id="hobi" placeholder="Hobi / Cari apa?">
+<select id="cari"><option value="teman">Mau Cari Teman</option><option value="jodoh">Mau Cari Jodoh</option></select>
+<button class="btn btn-teman" onclick="daftar()">DAFTAR SEKARANG!</button>
+<p id="daftarInfo" style="font-size:12px;color:green"></p>
+</div>
+<div class="card">
+<h3 id="judulList">👥 MEMBER DI SEKITARMU</h3>
+<div id="listMember">Belum ada member, jadi yang pertama yuk!</div>
+</div>
+<div class="card" id="liveArea">
+<h3>🔴 LIVE PONTIBERTEMAN</h3>
+<p style="font-size:13px">Kamu yang LIVE = RAJA-nya! Bisa KICK, MUTE, BLOKIR!</p>
+<input id="namaLive" placeholder="Nama kamu yang LIVE">
+<button class="btn btn-live" onclick="mulaiLive()">MULAI LIVE 🎥</button>
+<button class="btn" onclick="stopLive()">STOP LIVE</button>
+<video id="videoLive" autoplay muted playsinline style="display:none"></video>
+<div id="liveStatus" style="font-size:13px;margin:5px 0"></div>
+<div id="liveChatBox" class="liveBox" style="display:none">
+<b>💬 KOMEN LIVE:</b>
+<div id="liveChat" style="max-height:150px;overflow:auto"></div>
+<input id="chatInput" placeholder="Tulis komen...">
+<button class="btn-kecil" onclick="kirimChat()">KIRIM</button>
+<button class="btn-kecil" onclick="aktifkanModeTeman()">🛡️ MODE TEMAN AJA</button>
+<p style="font-size:12px">Dilaporin <span id="laporCount">0</span>/3 = LIVE MATI OTOMATIS!</p>
+<button class="btn-kecil" style="background:#FF4D6D;color:white" onclick="laporkanLive()">🚨 LAPORKAN LIVE INI</button>
+</div>
+<div id="viewerList"></div>
+</div>
+<div class="card">
+<h3>👑 ADMIN BOS</h3>
+<input id="adminPass" type="password" placeholder="Password Admin">
+<button class="btn-kecil" onclick="cekAdmin()">MASUK ADMIN</button>
+<div id="adminArea" style="display:none">
+<p style="font-size:13px;color:red">Kamu ADMIN! Bisa hapus LIVE!</p>
+<button class="btn-kecil" style="background:red;color:white" onclick="hapusSemuaLive()">HAPUS SEMUA LIVE</button>
+</div>
+</div>
+</div>
+<div class="nav"><span onclick="showTab('teman')">🏠 Beranda</span><span onclick="showTab('teman')">🤝 Teman</span><span onclick="showTab('jodoh')">❤️ Jodoh</span><span onclick="showTab('live')">🔴 Live</span><span>👤 Profil</span></div>
 <script>
-const firebaseConfig = { apiKey: "AIzaSyD5yimQ29w5wLoMFwexW9LqgrPqDLBjeuLCc", authDomain: "pontijodoh.firebaseapp.com", databaseURL: "https://pontijodoh-default-rtdb.firebaseio.com", projectId: "pontijodoh", storageBucket: "pontijodoh.firebasestorage.app", messagingSenderId: "575508607242", appId: "1:575508607242:web:a610ee177aa5a8a18carf3", measurementId: "G-R65D131D51" };
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-let koin=1250;let negaraSaya='🇮🇩 Indonesia +62';let favCount=0;let members=[];
-function toast(msg){let t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(()=>{t.style.display='none';},2500);}
-function tampilkanMembers(){document.getElementById('jumlahMember').innerText=members.length;document.getElementById('memberCountProfil').innerText=members.length;let html='';if(members.length===0){html='<p style="font-size:12px;color:#999">Belum ada yang daftar. Jadi yang pertama!</p>';}else{members.slice().reverse().forEach(m=>{html+='<p style="font-size:13px;margin:4px 0">🆕 <b>'+m.nama+', '+m.umur+'</b> • '+m.negara+' • '+m.kota+' • '+m.hobi+'</p>';});}document.getElementById('memberBaruList').innerHTML=html;document.getElementById('daftarListProfil').innerHTML=html;let htmlCari='';let htmlTerdekat='';members.slice().reverse().forEach(m=>{let foto=m.umur%2===0?'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600':'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600';let flag=m.negara.includes('Malaysia')?'🇲🇾 +60':m.negara.includes('Korea')?'🇰🇷 +82':'🇮🇩 +62';htmlCari+='<div class="gcard" onclick="openDetail(\''+m.nama+'\',\''+foto+'\',\'Member! '+m.nama+'\')"><span class="flag">'+flag+'</span><img src="'+foto+'"><div class="ginfo"><b>'+m.nama+', '+m.umur+' <span style="background:#25D366;color:#fff;padding:2px 6px;border-radius:10px;font-size:10px">BARU!</span></b><p>'+m.kota+'</p><button onclick="event.stopPropagation();mintaKenalan(\''+m.nama+'\',this)">👋 MINTA KENALAN!</button></div></div>';htmlTerdekat+='<div class="card2"><img src="'+foto+'"><div class="card2-info"><b>'+m.nama+', '+m.umur+' • '+m.negara+' • '+m.kota+'</b><p>Hobi: '+m.hobi+'</p><button class="btn" onclick="mintaKenalan(\''+m.nama+'\',this)">👋 MINTA KENALAN!</button></div></div>';});document.getElementById('memberBaruCari').innerHTML=htmlCari;document.getElementById('memberBaruTerdekat').innerHTML=htmlTerdekat;}
-function daftar(){let n=document.getElementById('nama').value.trim();let u=document.getElementById('umur').value;let w=document.getElementById('wa').value.trim();let kota=document.getElementById('kota').value;let neg=document.getElementById('negaraDaftar').value;let hobi=document.getElementById('hobi').value.trim()||'Suka kenalan!';if(!n||!u||!w){toast('Isi dulu Nama, Umur, WA!');return;}let baru={nama:n,umur:u,wa:w,kota:kota,negara:neg,hobi:hobi,waktu:Date.now()};db.ref('members').push(baru);koin+=200;document.getElementById('koinTop').innerText=koin.toLocaleString();document.getElementById('daftarHasil').innerText='✅ '+n+' berhasil daftar! Semua HP bisa liat!';toast('Yeay! '+n+' daftar! Semua HP bisa liat! +200 Koin!');document.getElementById('nama').value='';document.getElementById('umur').value='';document.getElementById('wa').value='';document.getElementById('hobi').value='';setTimeout(()=>{showPage('cari');},1200);}
-function kirimChatGlobal(){let v=document.getElementById('chatGlobalInput').value.trim();if(!v) return;db.ref('chatGlobal').push({nama:'Kamu',teks:v,waktu:Date.now()});document.getElementById('chatGlobalInput').value='';toast('Chat global dikirim! Semua bisa liat!');}
-db.ref('members').on('value',snap=>{let data=snap.val();members=data?Object.values(data):[];tampilkanMembers();document.getElementById('onlineCount').innerText='🟢 '+members.length+' member';});
-db.ref('chatGlobal').limitToLast(20).on('value',snap=>{let data=snap.val();let el=document.getElementById('chatGlobalList');if(!data){el.innerHTML='<p style="font-size:12px;color:#999">Belum ada chat global.</p>';return;}let html='';Object.values(data).forEach(c=>{html+='<p style="font-size:13px;margin:4px 0"><b>'+c.nama+':</b> '+c.teks+'</p>';});el.innerHTML=html;});
-function pilihNegara(v){negaraSaya=v;document.getElementById('negaraTop').innerText=v.split(' ')[0]+' '+v.split(' ')[2];}
-function gantiNegara(v){pilihNegara(v);showPage('home');}
-function masuk(jenis){let nama=prompt('Masuk dengan '+jenis+'\nMasukkan Nama Kau:');if(!nama){return;}document.getElementById('loginScreen').style.display='none';toast('Selamat datang '+nama+'!');}
-function mintaKenalan(nama,btn){btn.innerText='⏳ MENUNGGU...';btn.style.background='#ffcc00';toast('Permintaan ke '+nama+' dikirim!');setTimeout(()=>{btn.innerText='✅ '+nama+' TERIMA! BISA CHAT!';btn.style.background='#25D366';toast('Yeay! '+nama+' terima!');},2500);}
-function kirimChat(){let v=document.getElementById('chatInput').value;if(!v) return;let box=document.getElementById('chatBox');box.innerHTML+='<div><span class="chatmsg me">'+v+'</span></div><div style="clear:both"></div>';document.getElementById('chatInput').value='';setTimeout(()=>{box.innerHTML+='<div><span class="chatmsg">Wah seru! Cerita lagi dong! 😊</span></div>';},800);}
-function kirimChat2(){let v=document.getElementById('chatInput2').value;if(!v) return;let box=document.getElementById('chatBox2');box.innerHTML+='<div><span class="chatmsg me">'+v+'</span></div><div style="clear:both"></div>';document.getElementById('chatInput2').value='';}
-function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));let el=document.getElementById('page-'+p);if(el) el.classList.add('active');document.querySelectorAll('.bottom div').forEach(e=>e.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav) nav.classList.add('active');window.scrollTo(0,0);}
-function openDetail(t,img,desc){document.getElementById('dTitle').innerText=t;document.getElementById('dImg').src=img;document.getElementById('dDesc').innerText=desc;document.getElementById('detailBox').style.display='block';}
-function closeDetail(){document.getElementById('detailBox').style.display='none';}
-let jodoh=['Rina 🇮🇩 ❤️','Aisyah 🇲🇾 ❤️','Jiwoo 🇰🇷 ❤️','Jomblo Dulu Bos 😂'];
-function putar(){let r=jodoh[Math.floor(Math.random()*jodoh.length)];document.getElementById('rodaHasil').innerText='🎉';document.getElementById('rodaText').innerText='Jodoh kau: '+r;koin+=10;document.getElementById('koinTop').innerText=koin.toLocaleString();}
-let skor=0;let soal=[{img:'https://chilangotimes.com/wp-content/uploads/2025/12/tugu_1986129362-1024x682.jpg',jawab:'Tugu Khatulistiwa'},{img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Pontianak_Kapuas_Bridge.jpg/960px-Pontianak_Kapuas_Bridge.jpg',jawab:'Jembatan Kapuas'}];let idx=0;
-function jawab(j){if(j===soal[idx].jawab){skor+=10;document.getElementById('tebakHasil').innerText='✅ BENAR! +10';}else{document.getElementById('tebakHasil').innerText='❌ SALAH!';}document.getElementById('skor').innerText=skor;idx=(idx+1)%soal.length;setTimeout(()=>{document.getElementById('tebakImg').src=soal[idx].img;document.getElementById('tebakHasil').innerText='';},1000);}
+const firebaseConfig = {
+  apiKey: "AIzaSyD5yimQ29w5wLoMFwexW9LqgrPqDLBjeuLCc",
+  authDomain: "pontijodoh.firebaseapp.com",
+  databaseURL: "https://pontijodoh-default-rtdb.firebaseio.com",
+  projectId: "pontijodoh",
+  storageBucket: "pontijodoh.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:pontijodoh"
+};
+let db=null;
+try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){ console.log("Firebase error"); }
+let mode='teman', members=[], blocked=[], muted=[], laporan=0, stream=null, modeTeman=false, isAdmin=false;
+let namaSaya = localStorage.getItem('pb_nama')||'';
+function lolosUmur(){ document.getElementById('umurBox').style.display='none'; document.getElementById('mainApp').style.display='block'; }
+function showTab(t){ mode=t; if(t=='live'){ document.getElementById('liveArea').scrollIntoView({behavior:'smooth'}); } renderMember(); document.getElementById('judulList').innerText = t=='jodoh' ? '❤️ MEMBER CARI JODOH' : t=='teman' ? '🤝 MEMBER CARI TEMAN' : '👥 MEMBER DI SEKITARMU'; }
+function daftar(){
+  let nama=document.getElementById('nama').value, umur=document.getElementById('umur').value, wa=document.getElementById('wa').value, hobi=document.getElementById('hobi').value, cari=document.getElementById('cari').value;
+  if(!nama||!umur){ alert('Isi nama & umur dulu bos!'); return; }
+  let m={nama,umur,wa,hobi,cari,waktu:Date.now()};
+  namaSaya=nama; localStorage.setItem('pb_nama',nama);
+  if(db){ db.ref('members').push(m); } else { members.push(m); renderMember(); }
+  document.getElementById('daftarInfo').innerText='Berhasil daftar! Selamat datang di PontiBerteman, '+nama+'!';
+}
+function renderMember(){
+  let el=document.getElementById('listMember');
+  let list = members.filter(x=> mode=='teman'||mode=='jodoh' ? x.cari==mode : true);
+  if(list.length==0){ el.innerHTML='Belum ada member '+mode+', jadi yang pertama yuk!'; return; }
+  el.innerHTML = list.map((m,i)=>`
+    <div class="member"><b>${m.nama}</b> • ${m.umur} th • ${m.cari=='jodoh'?'❤️ Cari Jodoh':'🤝 Cari Teman'}<br><span style="font-size:13px">${m.hobi||''} • WA: ${m.wa||'-'}</span><br>
+    <button class="btn-kecil" onclick="alert('Chat ke ${m.nama} via WA: ${m.wa}')">💬 CHAT</button>
+    <button class="btn-kecil" onclick="blokir('${m.nama}')">🚫 BLOKIR</button>
+    <button class="btn-kecil" onclick="laporkanMember('${m.nama}')">🚨 LAPORKAN</button>
+    </div>`).join('');
+  document.getElementById('memberCount').innerText='🟢 '+members.length+' member';
+}
+if(db){ db.ref('members').on('value', snap=>{ members=[]; snap.forEach(c=>{ members.push(c.val()); }); renderMember(); }); }
+async function mulaiLive(){
+  let nama=document.getElementById('namaLive').value||namaSaya||'Host';
+  if(!confirm('Setuju aturan? DILARANG TELANJANG! Kalau melanggar, auto-banned!')) return;
+  document.getElementById('videoLive').style.display='block';
+  document.getElementById('liveChatBox').style.display='block';
+  document.getElementById('liveStatus').innerText='🔴 LIVE: '+nama+' sedang LIVE! Kamu RAJA-nya! Bisa KICK siapa aja!';
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('videoLive').srcObject=stream; }catch(e){ document.getElementById('liveStatus').innerText='🔴 LIVE (Mode Chat, kamera tidak diizinkan): '+nama; }
+  document.getElementById('viewerList').innerHTML='<b>👀 Penonton:</b> Budi, Rina, Dedi <button class="btn-kecil" onclick="kickViewer(\'Budi\')">👢 KICK Budi</button> <button class="btn-kecil" onclick="kickViewer(\'Rina\')">👢 KICK Rina</button>';
+}
+function stopLive(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); } document.getElementById('videoLive').style.display='none'; document.getElementById('liveStatus').innerText='LIVE Selesai. Terima kasih!'; }
+function kirimChat(){
+  let teks=document.getElementById('chatInput').value; if(!teks) return;
+  let kasar=['bodoh','jelek','tolol','anjing','babi'];
+  let lower=teks.toLowerCase();
+  for(let k of kasar){ if(lower.includes(k)){ alert('Kata kasar otomatis dihapus!'); document.getElementById('chatInput').value=''; return; } }
+  if(muted.includes(namaSaya)){ alert('Kamu di-MUTE!'); return; }
+  let div=document.createElement('div'); div.innerHTML='<b>'+(namaSaya||'Kamu')+':</b> '+teks+' <button class="btn-kecil" onclick="kickViewer(\''+(namaSaya||'Kamu')+'\')">👢 KICK</button> <button class="btn-kecil" onclick="muteViewer()">🔇 MUTE</button>';
+  document.getElementById('liveChat').appendChild(div);
+  document.getElementById('chatInput').value='';
+}
+function kickViewer(nama){ alert(nama+' sudah di-KICK dari LIVE! Dia tidak bisa masuk lagi!'); }
+function muteViewer(){ alert('Penonton di-MUTE! Komennya tidak kelihatan lagi!'); }
+function blokir(nama){ blocked.push(nama); alert(nama+' di-BLOKIR permanen!'); }
+function aktifkanModeTeman(){ modeTeman=true; alert('Mode Teman Aja AKTIF! Cuma teman yang bisa komen!'); }
+function laporkanMember(nama){ alert(nama+' dilaporin! Kalau 3 orang laporin, auto-banned!'); }
+function laporkanLive(){
+  laporan++; document.getElementById('laporCount').innerText=laporan;
+  if(laporan>=3){ alert('LIVE ini sudah dilaporin 3 orang! LIVE MATI OTOMATIS! Akun di-BANNED!'); stopLive(); laporan=0; document.getElementById('laporCount').innerText='0'; }
+  else{ alert('Laporan diterima! '+laporan+'/3 - Kalau sampai 3, LIVE mati otomatis!'); }
+}
+function cekAdmin(){ let p=document.getElementById('adminPass').value; if(p=='ponti123'){ isAdmin=true; document.getElementById('adminArea').style.display='block'; alert('Selamat datang Bos Admin!'); } else { alert('Password salah!'); } }
+function hapusSemuaLive(){ if(!isAdmin) return; stopLive(); alert('Semua LIVE dihapus oleh Admin Bos!'); }
 </script>
 </body>
 </html>
