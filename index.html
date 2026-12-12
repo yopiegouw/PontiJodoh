@@ -13,7 +13,7 @@ body{background:#fff;padding-bottom:90px}
 .page{display:none;padding:10px}
 .page.active{display:block}
 .story{display:flex;gap:12px;overflow-x:auto;padding:8px 2px}
-.story div{text-align:center;min-width:68px}
+.story div{text-align:center;min-width:68px;cursor:pointer}
 .story img{width:62px;height:62px;border-radius:50%;border:3px solid #ff2e88;object-fit:cover}
 .story p{font-size:11px;margin-top:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
@@ -51,12 +51,12 @@ body{background:#fff;padding-bottom:90px}
 <div class="top"><b>PontiJodoh</b><span>🪙 1.250 • 🔔</span></div>
 <div class="page active" id="page-home">
 <div class="story">
-<div><img src="cover.jpg.jpg"><p>Kamu</p></div>
-<div><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=200"><p>Rina</p></div>
-<div><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=200"><p>Sari</p></div>
-<div><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=200"><p>Dewi</p></div>
-<div><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200"><p>Andi</p></div>
-<div><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=200"><p>Putri</p></div>
+<div onclick="openDetail('Kamu - Yopie Gouw','cover.jpg.jpg','Ini profil kau bos! Pendiri PontiJodoh, Pontianak!')"><img src="cover.jpg.jpg"><p>Kamu</p></div>
+<div onclick="openDetail('Rina, 23 - Pontianak','https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600','Rina suka jalan sore di tepi Kapuas, suka sunset, suka ngopi! Lagi Online!')"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=200"><p>Rina</p></div>
+<div onclick="openDetail('Sari, 25 - Singkawang','https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600','Sari suka pantai Pasir Panjang, suka kuliner Pontianak!')"><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=200"><p>Sari</p></div>
+<div onclick="openDetail('Dewi, 22 - Pontianak','https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600','Dewi suka piknik romantis, suka foto-foto di taman!')"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=200"><p>Dewi</p></div>
+<div onclick="openDetail('Andi, 27 - Kubu Raya','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600','Andi suka motoran keliling Kalbar, suka wisata!')"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200"><p>Andi</p></div>
+<div onclick="openDetail('Putri, 24 - Pontianak','https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600','Putri suka healing di Danau Sentarum, suka pemandangan!')"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=200"><p>Putri</p></div>
 </div>
 <h3 style="padding:8px 2px">🔴 Live Sekarang - Pontianak</h3>
 <div class="grid">
