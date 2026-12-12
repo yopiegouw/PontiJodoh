@@ -2,159 +2,184 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PontiBerteman - Teman & Jodoh Pontianak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PontiBerteman 🌍 - International</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#FFF7ED;padding-bottom:80px}
-.header{background:#FF7A00;color:#fff;text-align:center;padding:20px 10px}
-.header img{width:95px;height:95px;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#fff}
-.btn{display:block;width:92%;margin:10px auto;padding:15px;border-radius:15px;border:none;font-size:17px;font-weight:bold;cursor:pointer}
-.btn-teman{background:#FF7A00;color:#fff}.btn-jodoh{background:#FF4D6D;color:#fff}.btn-live{background:#111;color:#fff}.btn-kecil{background:#eee;padding:8px 12px;border-radius:10px;border:none;margin:3px;cursor:pointer}
-.card{background:#fff;margin:10px;padding:15px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-input,select{width:95%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ddd}
-.member{border-bottom:1px solid #eee;padding:10px 0}
-.liveBox{border:2px solid red;border-radius:15px;padding:10px;background:#FFF0F0}
-video{width:100%;border-radius:15px;background:#000}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ddd;font-weight:bold}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#FFF7ED;padding-bottom:95px;color:#222}
+.top{background:linear-gradient(135deg,#FF7A00,#FF4D6D,#7A5CFF);color:#fff;text-align:center;padding:16px 10px 12px;position:sticky;top:0;z-index:10}
+.top img{width:72px;height:72px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff}
+.btn{display:block;width:92%;margin:10px auto;padding:15px;border-radius:16px;border:none;font-size:16px;font-weight:bold;cursor:pointer}
+.card{background:#fff;margin:10px;padding:15px;border-radius:18px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #e5e5e5;background:#fafafa;font-size:15px}
+.kecil{background:#F1F1F1;padding:9px 14px;border-radius:20px;border:none;margin:3px;cursor:pointer;font-size:14px}.kecil.on{background:#FF7A00;color:#fff}
+.room{background:#111;color:#fff;border-radius:18px;padding:14px;margin:10px}
+.chatBox{background:#f1f1f1;color:#111;border-radius:12px;padding:10px;max-height:190px;overflow:auto;font-size:14px}
+video{width:100%;border-radius:14px;background:#000;display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:2px solid #FF7A00;text-align:center;z-index:30}
+.nav div{font-size:12px;cursor:pointer;padding:6px 12px;border-radius:12px;color:#777}.nav div.on{background:#FFF0E0;color:#FF7A00;font-weight:bold}.nav b{font-size:23px;display:block}
+.menuItem{padding:15px 0;border-bottom:1px solid #eee;font-size:16px;cursor:pointer;display:flex;justify-content:space-between}
+.scrollX{display:flex;overflow-x:auto;gap:10px;padding:6px 2px}.scrollX div{min-width:125px;background:#FFE8D0;padding:12px;border-radius:14px;text-align:center;cursor:pointer;flex-shrink:0}
+.badge{background:red;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px}
 </style>
 </head>
 <body>
-<div class="header">
-<img src="https://yopiegouw.github.io/PontiJodoh/logo.jpg" onerror="this.src='https://via.placeholder.com/95'">
-<h1 style="margin:5px">PontiBerteman</h1>
-<p style="margin:0">Berteman & Berjejaring di Pontianak</p>
-<p id="memberCount">🟢 0 member</p>
-<p style="font-size:12px">Tugu Khatulistiwa • Pontianak</p>
+<div class="top">
+<img src="IMG-20261212-WA6763.jpg" onerror="this.onerror=null;this.src='logo.jpg'">
+<h2>PontiBerteman 🌍</h2>
+<p><span data-t="subtitle">Dari Pontianak Untuk Dunia</span> • <span id="memberCount">0 member</span> • <span id="namaTop">Belum daftar</span></p>
+<div style="margin-top:8px">
+<select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:8px;border-radius:20px;border:none;font-weight:bold">
+<option value="auto">🌍 Auto / Otomatis</option>
+<option value="id">🇮🇩 Indonesia</option>
+<option value="en">🇺🇸 English</option>
+<option value="ms">🇲🇾 Melayu / Malay</option>
+<option value="zh">🇨🇳 中文 / Chinese</option>
+<option value="th">🇹🇭 ไทย / Thai</option>
+<option value="tl">🇵🇭 Filipino</option>
+<option value="vi">🇻🇳 Tiếng Việt</option>
+<option value="ja">🇯🇵 日本語</option>
+<option value="ko">🇰🇷 한국어</option>
+<option value="ar">🇸🇦 العربية</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+<button class="kecil" style="background:#fff" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+<button class="kecil" style="background:#fff" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">⬇️</button>
 </div>
-<div id="umurBox" class="card" style="text-align:center">
-<h2>Kamu Umur 17+ ?</h2>
-<p>App ini khusus 17 tahun ke atas. Dilarang telanjang, dilarang kata kasar!</p>
-<button class="btn btn-teman" onclick="lolosUmur()">IYA, AKU 17+ ✅</button>
-<button class="btn" onclick="alert('Maaf, belum bisa masuk ya!')">BELUM 17</button>
+<p id="tagline" style="font-size:12px">From Pontianak To The World!</p>
+<p id="autoLangInfo" style="font-size:11px;opacity:.9"></p>
 </div>
-<div id="mainApp" style="display:none">
-<div class="card" style="background:#FFF3CD">
-<b>📜 ATURAN PONTIBERTEMAN</b>
-<p style="font-size:13px">1. DILARANG TELANJANG!<br>2. DILARANG KATA KASAR!<br>3. Dilaporin 3 orang = LIVE mati otomatis + Auto-Banned!<br>4. Yang LIVE bisa KICK, MUTE, BLOKIR!</p>
+<div id="page-home">
+<div class="scrollX">
+<div onclick="showPage('room')">🔴 Room Live<br><small>Live Room ➡️</small></div>
+<div onclick="showPage('momen')">📸 Momen<br><small>Moments ➡️</small></div>
+<div onclick="filterMember('teman')">🤝 <span data-t="findFriends">Cari Teman</span></div>
+<div onclick="filterMember('jodoh')">❤️ <span data-t="findLove">Cari Jodoh</span></div>
+<div onclick="filterNegara('all')">🌍 <span data-t="all">Semua</span></div>
 </div>
-<button class="btn btn-teman" onclick="showTab('teman')">🤝 CARI TEMAN</button>
-<button class="btn btn-jodoh" onclick="showTab('jodoh')">❤️ CARI JODOH</button>
-<button class="btn btn-live" onclick="showTab('live')">🔴 LIVE SEKARANG</button>
+<div class="card" style="background:#FFF3CD"><b>📜 <span data-t="rules">Aturan</span>:</b><br><span style="font-size:13px" data-t="rulesText">Dilarang telanjang! Dilarang kata kasar! Dilaporin 3x = Room tutup otomatis! Yang Live bisa KICK, MUTE, BLOKIR!</span></div>
+<div class="card"><h3 style="margin:0">🤝 <span data-t="joinTitle">Gabung PontiBerteman</span></h3><p style="font-size:13px;color:#666" data-t="joinDesc">Daftar 10 detik aja!</p>
+<input id="nama" placeholder="Nama kamu / Your Name">
+<input id="umur" type="number" placeholder="Umur / Age - 17+">
+<select id="negara"><option value="Indonesia">🇮🇩 Indonesia - Pontianak</option><option value="Malaysia">🇲🇾 Malaysia</option><option value="Singapore">🇸🇬 Singapore</option><option value="USA">🇺🇸 USA</option><option value="China">🇨🇳 China</option><option value="Philippines">🇵🇭 Philippines</option><option value="Thailand">🇹🇭 Thailand</option><option value="Vietnam">🇻🇳 Vietnam</option><option value="Japan">🇯🇵 Japan</option><option value="Korea">🇰🇷 Korea</option><option value="Other">🌍 Other / Lainnya</option></select>
+<input id="wa" placeholder="WhatsApp / WA">
+<input id="hobi" placeholder="Hobi / Hobby">
+<select id="cari"><option value="teman">🤝 Cari Teman / Find Friends</option><option value="jodoh">❤️ Cari Jodoh / Find Love</option></select>
+<button class="btn" style="background:#FF7A00;color:#fff" onclick="daftar()"><span data-t="joinBtn">GABUNG / JOIN NOW ✅</span></button>
+<p id="daftarInfo" style="font-size:13px;color:green"></p></div>
+<div class="card"><h3 style="margin:0">👥 <span data-t="members">Member Dunia</span> 🌍 <button class="kecil on" onclick="filterNegara('all')">🌍 <span data-t="all">Semua</span></button><button class="kecil" onclick="filterNegara('Indonesia')">🇮🇩 Indo</button><button class="kecil" onclick="filterNegara('Malaysia')">🇲🇾 Malay</button><button class="kecil" onclick="filterNegara('USA')">🇺🇸 USA</button></h3><div id="listMember">Loading...</div></div>
+</div>
+<div id="page-momen" style="display:none">
+<div class="card"><h3>📸 Momen 🌍</h3><input id="momenText" placeholder="Lagi apa? What are you doing?"><button class="kecil" onclick="postMomen()">POST MOMEN ✅</button><div id="listMomen"><div><b>Admin 🌍:</b> <span data-t="welcome">Selamat datang! Welcome!</span> ❤️<br><button class="kecil" onclick="like(this)">❤️ Like</button><button class="kecil" onclick="komenMomen()">💬 Comment</button><button class="kecil" onclick="bagikan()">↗ Share</button><hr></div></div></div>
+</div>
+<div id="page-room" style="display:none">
+<div class="card"><h3>🔴 Room Live - International</h3><p style="font-size:13px;color:#666" data-t="roomDesc">Kamu yang Live = Raja-nya! You are the King!</p><input id="namaLive" placeholder="Nama kamu / Your Name"><button class="btn" style="background:#111;color:#fff" onclick="mulaiLive()">BUAT ROOM / CREATE ROOM 🔴</button><button class="kecil" onclick="aktifkanModeTeman()">🛡️ <span data-t="friendsOnly">Mode Teman Aja</span></button></div>
+<div class="room" id="liveRoom" style="display:none"><b id="liveTitle">🔴 LIVE - Host</b><p style="font-size:12px">ID: 10989172 • <span id="viewerCount">3</span> watching • 🌍 International</p>
+<video id="videoLive" autoplay muted playsinline></video>
+<div style="display:flex;gap:10px;margin-top:8px"><div style="flex:1"><div class="chatBox" id="liveChat"><div>Ypser joined</div><div>pedres: Ijin naik kk</div><div>Sarah (USA): Hello from USA! 👋</div><div>Li Wei (China): 你好! Hello!</div></div><input id="chatInput" placeholder="Katakan sesuatu... / Say something..." style="background:#fff"></div>
+<div style="min-width:105px"><button class="kecil" style="width:100%" onclick="naikMic()">+ Join</button><button class="kecil" style="width:100%" onclick="naikMic()">🎤 Mic</button><button class="kecil" style="width:100%" onclick="laporkanLive()">🚨 Report</button><button class="kecil" style="width:100%" onclick="kickViewer('pedres')">👢 Kick</button><button class="kecil" style="width:100%" onclick="muteViewer()">🔇 Mute</button><button class="kecil" style="width:100%" onclick="alert('Gift sent! 🎁')">🎁 Gift</button></div></div>
+<button class="kecil" style="background:#FF7A00;color:#fff" onclick="kirimChat()">SEND / KIRIM ✅</button><button class="kecil" onclick="stopLive()">CLOSE / TUTUP ❌</button><p style="font-size:12px">Reported <span id="laporCount">0</span>/3 = Auto close!</p></div>
+<div class="card"><b>Other Rooms - Swipe ➡️</b><div class="scrollX"><div onclick="mulaiLive()">🌸 Matchaa<br><small>🇮🇩 Indonesia • Live</small></div><div onclick="mulaiLive()">🌸 Sarah<br><small>🇺🇸 USA • Live</small></div><div onclick="mulaiLive()">🎤 Ahmad<br><small>🇲🇾 Malaysia • Live</small></div><div onclick="mulaiLive()">🎤 Li Wei<br><small>🇨🇳 China • Live</small></div><div onclick="mulaiLive()">🎤 Mei<br><small>🇸🇬 Singapore • Live</small></div></div></div>
+</div>
+<div id="page-pesan" style="display:none">
+<div class="card"><h3>💬 Pesan / Messages <span class="badge">2</span></h3>
+<div style="border-bottom:1px solid #eee;padding:12px 0"><b>Admin 🌍</b><br><small>Welcome! Selamat datang!</small><br><button class="kecil" onclick="bukaPesan('Admin')">💬 Open ➡️</button></div>
+<div style="border-bottom:1px solid #eee;padding:12px 0"><b>Sarah (USA)</b><br><small>Hello! 👋</small><br><button class="kecil" onclick="bukaPesan('Sarah')">💬 Open ➡️</button></div>
+<div id="chatPesan" style="display:none"><div id="isiPesan" style="background:#FFF7ED;padding:10px;border-radius:12px"></div><input id="pesanInput" placeholder="Write message..."><button class="kecil" style="background:#FF7A00;color:#fff" onclick="kirimPesan()">SEND ✅</button></div>
+</div>
+</div>
+<div id="page-saya" style="display:none">
+<div class="card"><h3>👤 <span data-t="myProfile">Profil Saya</span></h3><p id="profilSaya">Belum daftar - Not joined</p>
+<button class="kecil" onclick="editProfil()">✏️ Edit</button><button class="kecil" onclick="alert('Photo changed!')">📷 Photo</button><button class="kecil" onclick="keluar()">🚪 Logout</button></div>
 <div class="card">
-<h3>DAFTAR JADI MEMBER</h3>
-<input id="nama" placeholder="Nama kamu">
-<input id="umur" type="number" placeholder="Umur">
-<input id="wa" placeholder="No WA">
-<input id="hobi" placeholder="Hobi / Cari apa?">
-<select id="cari"><option value="teman">Mau Cari Teman</option><option value="jodoh">Mau Cari Jodoh</option></select>
-<button class="btn btn-teman" onclick="daftar()">DAFTAR SEKARANG!</button>
-<p id="daftarInfo" style="font-size:12px;color:green"></p>
+<div class="menuItem" onclick="showPage('momen')"><span>🎮 <span data-t="games">Permainan</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Event Center!')"><span>📅 <span data-t="event">Pusat Event</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Shop!')"><span>🏪 <span data-t="shop">Toko</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Backpack!')"><span>🎒 <span data-t="backpack">Ransel</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Level!')"><span>⭐ <span data-t="level">Level Saya</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="bagikan()"><span>↗ <span data-t="share">Bagikan</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Support!')"><span>🎧 <span data-t="support">Layanan</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Safety!')"><span>🛡️ <span data-t="safety">Pusat Keamanan</span></span><span>➡️</span></div>
+<div class="menuItem" onclick="alert('Settings!')"><span>⚙️ <span data-t="settings">Pengaturan</span></span><span>➡️</span></div>
 </div>
-<div class="card">
-<h3 id="judulList">👥 MEMBER DI SEKITARMU</h3>
-<div id="listMember">Belum ada member, jadi yang pertama yuk!</div>
+<div class="card"><h3>👑 Admin Bos</h3><input id="adminPass" type="password" placeholder="Password Admin"><button class="kecil" onclick="cekAdmin()">MASUK ADMIN ✅</button><div id="adminArea" style="display:none"><button class="kecil" style="background:red;color:#fff" onclick="hapusSemuaLive()">DELETE ALL LIVE</button></div></div>
+<div class="card" style="text-align:center;font-size:12px;color:#888">PontiBerteman 🌍 v3.0 • Auto Language • Dari Pontianak Untuk Dunia ❤️</div>
 </div>
-<div class="card" id="liveArea">
-<h3>🔴 LIVE PONTIBERTEMAN</h3>
-<p style="font-size:13px">Kamu yang LIVE = RAJA-nya! Bisa KICK, MUTE, BLOKIR!</p>
-<input id="namaLive" placeholder="Nama kamu yang LIVE">
-<button class="btn btn-live" onclick="mulaiLive()">MULAI LIVE 🎥</button>
-<button class="btn" onclick="stopLive()">STOP LIVE</button>
-<video id="videoLive" autoplay muted playsinline style="display:none"></video>
-<div id="liveStatus" style="font-size:13px;margin:5px 0"></div>
-<div id="liveChatBox" class="liveBox" style="display:none">
-<b>💬 KOMEN LIVE:</b>
-<div id="liveChat" style="max-height:150px;overflow:auto"></div>
-<input id="chatInput" placeholder="Tulis komen...">
-<button class="btn-kecil" onclick="kirimChat()">KIRIM</button>
-<button class="btn-kecil" onclick="aktifkanModeTeman()">🛡️ MODE TEMAN AJA</button>
-<p style="font-size:12px">Dilaporin <span id="laporCount">0</span>/3 = LIVE MATI OTOMATIS!</p>
-<button class="btn-kecil" style="background:#FF4D6D;color:white" onclick="laporkanLive()">🚨 LAPORKAN LIVE INI</button>
+<div class="nav">
+<div id="nav-home" class="on" onclick="showPage('home')"><b>🏠</b><span data-t="home">Home</span></div>
+<div id="nav-momen" onclick="showPage('momen')"><b>📸</b><span data-t="momen">Momen</span></div>
+<div id="nav-room" onclick="showPage('room')"><b>⭐</b><span data-t="room">Room</span></div>
+<div id="nav-pesan" onclick="showPage('pesan')"><b>💬</b><span data-t="messages">Pesan</span></div>
+<div id="nav-saya" onclick="showPage('saya')"><b>👤</b><span data-t="me">Saya</span></div>
 </div>
-<div id="viewerList"></div>
-</div>
-<div class="card">
-<h3>👑 ADMIN BOS</h3>
-<input id="adminPass" type="password" placeholder="Password Admin">
-<button class="btn-kecil" onclick="cekAdmin()">MASUK ADMIN</button>
-<div id="adminArea" style="display:none">
-<p style="font-size:13px;color:red">Kamu ADMIN! Bisa hapus LIVE!</p>
-<button class="btn-kecil" style="background:red;color:white" onclick="hapusSemuaLive()">HAPUS SEMUA LIVE</button>
-</div>
-</div>
-</div>
-<div class="nav"><span onclick="showTab('teman')">🏠 Beranda</span><span onclick="showTab('teman')">🤝 Teman</span><span onclick="showTab('jodoh')">❤️ Jodoh</span><span onclick="showTab('live')">🔴 Live</span><span>👤 Profil</span></div>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyD5yimQ29w5wLoMFwexW9LqgrPqDLBjeuLCc",
-  authDomain: "pontijodoh.firebaseapp.com",
-  databaseURL: "https://pontijodoh-default-rtdb.firebaseio.com",
-  projectId: "pontijodoh",
-  storageBucket: "pontijodoh.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:pontijodoh"
+const LANG = {
+id:{subtitle:"Dari Pontianak Untuk Dunia",findFriends:"Cari Teman",findLove:"Cari Jodoh",all:"Semua",rules:"Aturan",rulesText:"Dilarang telanjang! Dilarang kata kasar! Dilaporin 3x = Room tutup otomatis! Yang Live bisa KICK, MUTE, BLOKIR!",joinTitle:"Gabung PontiBerteman",joinDesc:"Daftar 10 detik aja!",joinBtn:"GABUNG / JOIN NOW ✅",members:"Member Dunia",welcome:"Selamat datang! Welcome!",roomDesc:"Kamu yang Live = Raja-nya! You are the King!",friendsOnly:"Mode Teman Aja",myProfile:"Profil Saya",games:"Permainan",event:"Pusat Event",shop:"Toko",backpack:"Ransel",level:"Level Saya",share:"Bagikan",support:"Layanan",safety:"Pusat Keamanan",settings:"Pengaturan",home:"Home",momen:"Momen",room:"Room",messages:"Pesan",me:"Saya"},
+en:{subtitle:"From Pontianak To The World",findFriends:"Find Friends",findLove:"Find Love",all:"All",rules:"Rules",rulesText:"No nudity! No rude words! Reported 3x = Room auto-close! Host can KICK, MUTE, BLOCK!",joinTitle:"Join PontiBerteman",joinDesc:"Join in 10 seconds!",joinBtn:"JOIN NOW ✅",members:"World Members",welcome:"Welcome!",roomDesc:"You are the King! You can KICK, MUTE, BLOCK!",friendsOnly:"Friends Only Mode",myProfile:"My Profile",games:"Games",event:"Event Center",shop:"Shop",backpack:"Backpack",level:"My Level",share:"Share",support:"Support",safety:"Safety Center",settings:"Settings",home:"Home",momen:"Moments",room:"Room",messages:"Messages",me:"Me"},
+ms:{subtitle:"Dari Pontianak Untuk Dunia",findFriends:"Cari Kawan",findLove:"Cari Jodoh",all:"Semua",rules:"Peraturan",rulesText:"Dilarang bogel! Dilarang kata kesat! Dilapor 3x = Room tutup auto! Host boleh KICK, MUTE, BLOCK!",joinTitle:"Sertai PontiBerteman",joinDesc:"Daftar 10 saat sahaja!",joinBtn:"SERTAI SEKARANG ✅",members:"Ahli Dunia",welcome:"Selamat datang!",roomDesc:"Anda Raja-nya! Boleh KICK, MUTE, BLOCK!",friendsOnly:"Mod Kawan Sahaja",myProfile:"Profil Saya",games:"Permainan",event:"Pusat Acara",shop:"Kedai",backpack:"Beg",level:"Tahap Saya",share:"Kongsi",support:"Bantuan",safety:"Pusat Keselamatan",settings:"Tetapan",home:"Home",momen:"Momen",room:"Room",messages:"Mesej",me:"Saya"},
+zh:{subtitle:"从坤甸走向世界",findFriends:"找朋友",findLove:"找对象",all:"全部",rules:"规则",rulesText:"禁止裸露! 禁止脏话! 被举报3次 = 房间自动关闭! 主播可以踢人,禁言,拉黑!",joinTitle:"加入 PontiBerteman",joinDesc:"10秒加入!",joinBtn:"立即加入 ✅",members:"世界会员",welcome:"欢迎!",roomDesc:"你是国王! 可以踢人,禁言,拉黑!",friendsOnly:"仅朋友模式",myProfile:"我的资料",games:"游戏",event:"活动中心",shop:"商店",backpack:"背包",level:"我的等级",share:"分享",support:"客服",safety:"安全中心",settings:"设置",home:"首页",momen:"动态",room:"房间",messages:"消息",me:"我的"},
+th:{subtitle:"จาก Pontianak สู่โลก",findFriends:"หาเพื่อน",findLove:"หาคู่",all:"ทั้งหมด",rules:"กฎ",rulesText:"ห้ามเปลือย! ห้ามคำหยาบ! ถูกรายงาน 3 ครั้ง = ห้องปิดอัตโนมัติ!",joinTitle:"เข้าร่วม PontiBerteman",joinDesc:"สมัคร 10 วินาที!",joinBtn:"เข้าร่วมเลย ✅",members:"สมาชิกทั่วโลก",welcome:"ยินดีต้อนรับ!",roomDesc:"คุณคือราชา! สามารถเตะ, ปิดเสียง, บล็อก!",friendsOnly:"โหมดเพื่อนเท่านั้น",myProfile:"โปรไฟล์ของฉัน",games:"เกม",event:"ศูนย์กิจกรรม",shop:"ร้านค้า",backpack:"กระเป๋า",level:"ระดับของฉัน",share:"แชร์",support:"ช่วยเหลือ",safety:"ศูนย์ความปลอดภัย",settings:"การตั้งค่า",home:"หน้าแรก",momen:"โมเมนต์",room:"ห้อง",messages:"ข้อความ",me:"ฉัน"},
+tl:{subtitle:"Mula Pontianak Para Sa Mundo",findFriends:"Maghanap ng Kaibigan",findLove:"Maghanap ng Pag-ibig",all:"Lahat",rules:"Mga Panuntunan",rulesText:"Bawal hubad! Bawal bastos! 3 reports = Auto close!",joinTitle:"Sumali sa PontiBerteman",joinDesc:"Sumali sa 10 segundo!",joinBtn:"SUMALI NA ✅",members:"Mga Miyembro sa Mundo",welcome:"Maligayang pagdating!",roomDesc:"Ikaw ang Hari! Pwede mag-KICK, MUTE, BLOCK!",friendsOnly:"Friends Only Mode",myProfile:"Aking Profile",games:"Mga Laro",event:"Event Center",shop:"Tindahan",backpack:"Backpack",level:"Aking Level",share:"Ibahagi",support:"Suporta",safety:"Safety Center",settings:"Mga Setting",home:"Home",momen:"Moments",room:"Room",messages:"Mga Mensahe",me:"Ako"},
+vi:{subtitle:"Từ Pontianak Ra Thế Giới",findFriends:"Tìm Bạn",findLove:"Tìm Tình Yêu",all:"Tất Cả",rules:"Quy Tắc",rulesText:"Cấm khỏa thân! Cấm chửi thề! Bị báo cáo 3 lần = Phòng tự đóng!",joinTitle:"Tham Gia PontiBerteman",joinDesc:"Tham gia trong 10 giây!",joinBtn:"THAM GIA NGAY ✅",members:"Thành Viên Thế Giới",welcome:"Chào mừng!",roomDesc:"Bạn là Vua! Có thể KICK, MUTE, BLOCK!",friendsOnly:"Chế Độ Bạn Bè",myProfile:"Hồ Sơ Của Tôi",games:"Trò Chơi",event:"Trung Tâm Sự Kiện",shop:"Cửa Hàng",backpack:"Ba Lô",level:"Cấp Độ Của Tôi",share:"Chia Sẻ",support:"Hỗ Trợ",safety:"Trung Tâm An Toàn",settings:"Cài Đặt",home:"Trang Chủ",momen:"Khoảnh Khắc",room:"Phòng",messages:"Tin Nhắn",me:"Tôi"},
+ja:{subtitle:"ポンティアナックから世界へ",findFriends:"友達を探す",findLove:"恋人を探す",all:"全部",rules:"ルール",rulesText:"露出禁止! 暴言禁止! 通報3回 = ルーム自動閉鎖!",joinTitle:"PontiBertemanに参加",joinDesc:"10秒で参加!",joinBtn:"今すぐ参加 ✅",members:"世界のメンバー",welcome:"ようこそ!",roomDesc:"あなたは王様! KICK, MUTE, BLOCKできます!",friendsOnly:"友達限定モード",myProfile:"マイプロフィール",games:"ゲーム",event:"イベントセンター",shop:"ショップ",backpack:"リュック",level:"マイレベル",share:"シェア",support:"サポート",safety:"安全センター",settings:"設定",home:"ホーム",momen:"モーメント",room:"ルーム",messages:"メッセージ",me:"私"},
+ko:{subtitle:"폰티아낙에서 세계로",findFriends:"친구 찾기",findLove:"연인 찾기",all:"전체",rules:"규칙",rulesText:"노출 금지! 욕설 금지! 신고 3회 = 방 자동 종료!",joinTitle:"PontiBerteman 가입",joinDesc:"10초 만에 가입!",joinBtn:"지금 가입 ✅",members:"세계 회원",welcome:"환영합니다!",roomDesc:"당신은 왕! KICK, MUTE, BLOCK 가능!",friendsOnly:"친구 전용 모드",myProfile:"내 프로필",games:"게임",event:"이벤트 센터",shop:"상점",backpack:"가방",level:"내 레벨",share:"공유",support:"고객 지원",safety:"안전 센터",settings:"설정",home:"홈",momen:"모멘트",room:"룸",messages:"메시지",me:"나"},
+ar:{subtitle:"من بونتياناك إلى العالم",findFriends:"البحث عن أصدقاء",findLove:"البحث عن الحب",all:"الكل",rules:"القواعد",rulesText:"ممنوع العري! ممنوع الكلام البذيء! 3 بلاغات = إغلاق تلقائي!",joinTitle:"انضم إلى PontiBerteman",joinDesc:"انضم في 10 ثوان!",joinBtn:"انضم الآن ✅",members:"أعضاء العالم",welcome:"أهلا وسهلا!",roomDesc:"أنت الملك! يمكنك الطرد والكتم والحظر!",friendsOnly:"وضع الأصدقاء فقط",myProfile:"ملفي",games:"ألعاب",event:"مركز الفعاليات",shop:"متجر",backpack:"حقيبة",level:"مستواي",share:"مشاركة",support:"الدعم",safety:"مركز الأمان",settings:"الإعدادات",home:"الرئيسية",momen:"اللحظات",room:"الغرفة",messages:"الرسائل",me:"أنا"},
+es:{subtitle:"De Pontianak Al Mundo",findFriends:"Buscar Amigos",findLove:"Buscar Amor",all:"Todos",rules:"Reglas",rulesText:"¡Sin desnudos! ¡Sin groserías! ¡3 reportes = Cierre automático!",joinTitle:"Únete a PontiBerteman",joinDesc:"¡Únete en 10 segundos!",joinBtn:"ÚNETE AHORA ✅",members:"Miembros del Mundo",welcome:"¡Bienvenido!",roomDesc:"¡Eres el Rey! ¡Puedes expulsar, silenciar, bloquear!",friendsOnly:"Solo Amigos",myProfile:"Mi Perfil",games:"Juegos",event:"Centro de Eventos",shop:"Tienda",backpack:"Mochila",level:"Mi Nivel",share:"Compartir",support:"Soporte",safety:"Centro de Seguridad",settings:"Ajustes",home:"Inicio",momen:"Momentos",room:"Sala",messages:"Mensajes",me:"Yo"}
 };
-let db=null;
-try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){ console.log("Firebase error"); }
-let mode='teman', members=[], blocked=[], muted=[], laporan=0, stream=null, modeTeman=false, isAdmin=false;
-let namaSaya = localStorage.getItem('pb_nama')||'';
-function lolosUmur(){ document.getElementById('umurBox').style.display='none'; document.getElementById('mainApp').style.display='block'; }
-function showTab(t){ mode=t; if(t=='live'){ document.getElementById('liveArea').scrollIntoView({behavior:'smooth'}); } renderMember(); document.getElementById('judulList').innerText = t=='jodoh' ? '❤️ MEMBER CARI JODOH' : t=='teman' ? '🤝 MEMBER CARI TEMAN' : '👥 MEMBER DI SEKITARMU'; }
-function daftar(){
-  let nama=document.getElementById('nama').value, umur=document.getElementById('umur').value, wa=document.getElementById('wa').value, hobi=document.getElementById('hobi').value, cari=document.getElementById('cari').value;
-  if(!nama||!umur){ alert('Isi nama & umur dulu bos!'); return; }
-  let m={nama,umur,wa,hobi,cari,waktu:Date.now()};
-  namaSaya=nama; localStorage.setItem('pb_nama',nama);
-  if(db){ db.ref('members').push(m); } else { members.push(m); renderMember(); }
-  document.getElementById('daftarInfo').innerText='Berhasil daftar! Selamat datang di PontiBerteman, '+nama+'!';
+let currentLang='id';
+function applyLang(l){
+  if(!LANG[l]) l='en'; currentLang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{ let k=el.getAttribute('data-t'); if(LANG[l][k]) el.innerText=LANG[l][k]; });
+  document.getElementById('langSelect').value=l;
 }
-function renderMember(){
-  let el=document.getElementById('listMember');
-  let list = members.filter(x=> mode=='teman'||mode=='jodoh' ? x.cari==mode : true);
-  if(list.length==0){ el.innerHTML='Belum ada member '+mode+', jadi yang pertama yuk!'; return; }
-  el.innerHTML = list.map((m,i)=>`
-    <div class="member"><b>${m.nama}</b> • ${m.umur} th • ${m.cari=='jodoh'?'❤️ Cari Jodoh':'🤝 Cari Teman'}<br><span style="font-size:13px">${m.hobi||''} • WA: ${m.wa||'-'}</span><br>
-    <button class="btn-kecil" onclick="alert('Chat ke ${m.nama} via WA: ${m.wa}')">💬 CHAT</button>
-    <button class="btn-kecil" onclick="blokir('${m.nama}')">🚫 BLOKIR</button>
-    <button class="btn-kecil" onclick="laporkanMember('${m.nama}')">🚨 LAPORKAN</button>
-    </div>`).join('');
-  document.getElementById('memberCount').innerText='🟢 '+members.length+' member';
+function setLang(l){
+  if(l=='auto'){ autoDetectLang(); return; }
+  localStorage.setItem('pb_lang',l); applyLang(l);
+  alert('Bahasa diganti! Language changed! 语言已切换! - '+l);
 }
-if(db){ db.ref('members').on('value', snap=>{ members=[]; snap.forEach(c=>{ members.push(c.val()); }); renderMember(); }); }
-async function mulaiLive(){
-  let nama=document.getElementById('namaLive').value||namaSaya||'Host';
-  if(!confirm('Setuju aturan? DILARANG TELANJANG! Kalau melanggar, auto-banned!')) return;
-  document.getElementById('videoLive').style.display='block';
-  document.getElementById('liveChatBox').style.display='block';
-  document.getElementById('liveStatus').innerText='🔴 LIVE: '+nama+' sedang LIVE! Kamu RAJA-nya! Bisa KICK siapa aja!';
-  try{ stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('videoLive').srcObject=stream; }catch(e){ document.getElementById('liveStatus').innerText='🔴 LIVE (Mode Chat, kamera tidak diizinkan): '+nama; }
-  document.getElementById('viewerList').innerHTML='<b>👀 Penonton:</b> Budi, Rina, Dedi <button class="btn-kecil" onclick="kickViewer(\'Budi\')">👢 KICK Budi</button> <button class="btn-kecil" onclick="kickViewer(\'Rina\')">👢 KICK Rina</button>';
+function autoDetectLang(){
+  let saved=localStorage.getItem('pb_lang');
+  if(saved && LANG[saved]){ applyLang(saved); return; }
+  let nav=(navigator.language||'id').toLowerCase();
+  let map={id:'id',in:'id',en:'en',ms:'ms',my:'ms',zh:'zh',cn:'zh',th:'th',tl:'tl',fil:'tl',vi:'vi',ja:'ja',jp:'ja',ko:'ko',kr:'ko',ar:'ar',es:'es'};
+  let code='id';
+  for(let k in map){ if(nav.startsWith(k)){ code=map[k]; break; } }
+  applyLang(code);
+  let names={id:'Indonesia 🇮🇩',en:'English 🇺🇸',ms:'Melayu 🇲🇾',zh:'中文 🇨🇳',th:'Thai 🇹🇭',tl:'Filipino 🇵🇭',vi:'Vietnam 🇻🇳',ja:'Japanese 🇯🇵',ko:'Korean 🇰🇷',ar:'Arabic 🇸🇦',es:'Spanish 🇪🇸'};
+  document.getElementById('autoLangInfo').innerText='🌍 Auto Bahasa terdeteksi: '+(names[code]||code)+' - Otomatis dari HP kamu! Auto detected from your phone!';
 }
-function stopLive(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); } document.getElementById('videoLive').style.display='none'; document.getElementById('liveStatus').innerText='LIVE Selesai. Terima kasih!'; }
-function kirimChat(){
-  let teks=document.getElementById('chatInput').value; if(!teks) return;
-  let kasar=['bodoh','jelek','tolol','anjing','babi'];
-  let lower=teks.toLowerCase();
-  for(let k of kasar){ if(lower.includes(k)){ alert('Kata kasar otomatis dihapus!'); document.getElementById('chatInput').value=''; return; } }
-  if(muted.includes(namaSaya)){ alert('Kamu di-MUTE!'); return; }
-  let div=document.createElement('div'); div.innerHTML='<b>'+(namaSaya||'Kamu')+':</b> '+teks+' <button class="btn-kecil" onclick="kickViewer(\''+(namaSaya||'Kamu')+'\')">👢 KICK</button> <button class="btn-kecil" onclick="muteViewer()">🔇 MUTE</button>';
-  document.getElementById('liveChat').appendChild(div);
-  document.getElementById('chatInput').value='';
-}
-function kickViewer(nama){ alert(nama+' sudah di-KICK dari LIVE! Dia tidak bisa masuk lagi!'); }
-function muteViewer(){ alert('Penonton di-MUTE! Komennya tidak kelihatan lagi!'); }
-function blokir(nama){ blocked.push(nama); alert(nama+' di-BLOKIR permanen!'); }
-function aktifkanModeTeman(){ modeTeman=true; alert('Mode Teman Aja AKTIF! Cuma teman yang bisa komen!'); }
-function laporkanMember(nama){ alert(nama+' dilaporin! Kalau 3 orang laporin, auto-banned!'); }
-function laporkanLive(){
-  laporan++; document.getElementById('laporCount').innerText=laporan;
-  if(laporan>=3){ alert('LIVE ini sudah dilaporin 3 orang! LIVE MATI OTOMATIS! Akun di-BANNED!'); stopLive(); laporan=0; document.getElementById('laporCount').innerText='0'; }
-  else{ alert('Laporan diterima! '+laporan+'/3 - Kalau sampai 3, LIVE mati otomatis!'); }
-}
-function cekAdmin(){ let p=document.getElementById('adminPass').value; if(p=='ponti123'){ isAdmin=true; document.getElementById('adminArea').style.display='block'; alert('Selamat datang Bos Admin!'); } else { alert('Password salah!'); } }
-function hapusSemuaLive(){ if(!isAdmin) return; stopLive(); alert('Semua LIVE dihapus oleh Admin Bos!'); }
+const firebaseConfig = { apiKey: "AIzaSyD5yimQ29w5wLoMFwexW9LqgrPqDLBjeuLCc", authDomain: "pontijodoh.firebaseapp.com", databaseURL: "https://pontijodoh-default-rtdb.firebaseio.com", projectId: "pontijodoh", storageBucket: "pontijodoh.appspot.com", messagingSenderId: "123456789", appId: "1:123456789:web:pontijodoh" };
+let db=null; try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){}
+let members=[], filter='all', filterN='all', laporan=0, namaSaya=localStorage.getItem('pb_nama')||'', stream=null, muted=[], isAdmin=false;
+function showPage(p){ ['home','momen','room','pesan','saya'].forEach(x=>{ document.getElementById('page-'+x).style.display=x==p?'block':'none'; document.getElementById('nav-'+x).classList.toggle('on',x==p); }); window.scrollTo({top:0,behavior:'smooth'}); }
+function filterMember(f){ filter=f; renderMember(); showPage('home'); }
+function filterNegara(n){ filterN=n; renderMember(); showPage('home'); }
+function daftar(){ let nama=document.getElementById('nama').value.trim(), umur=document.getElementById('umur').value, wa=document.getElementById('wa').value, hobi=document.getElementById('hobi').value, cari=document.getElementById('cari').value, negara=document.getElementById('negara').value; if(!nama||!umur){alert('Isi nama & umur dulu! Fill name & age!');return;} if(umur<17){alert('Maaf, khusus 17+ ya! 17+ only!');return;} let m={nama,umur,wa,hobi,cari,negara,waktu:Date.now()}; namaSaya=nama; localStorage.setItem('pb_nama',nama); document.getElementById('namaTop').innerText=nama; if(db) db.ref('members').push(m); else {members.push(m); renderMember();} document.getElementById('daftarInfo').innerText='Berhasil! Welcome '+nama+' from '+negara+'!'; document.getElementById('profilSaya').innerText=nama+' • '+umur+' • '+negara+' • '+(hobi||''); }
+function renderMember(){ let el=document.getElementById('listMember'); let list=members.filter(m=>(filter=='all'?true:m.cari==filter)&&(filterN=='all'?true:(m.negara==filterN||(!m.negara&&filterN=='Indonesia')))); if(list.length==0){el.innerHTML='Belum ada member / No member yet!';return;} el.innerHTML=list.map(m=>`<div style="border-bottom:1px solid #eee;padding:10px 0"><b>${m.nama}</b> • ${m.umur} • ${m.negara||'Indonesia'} • ${m.cari=='jodoh'?'❤️ Love':'🤝 Friends'}<br><span style="font-size:13px;color:#666">${m.hobi||''} • WA: ${m.wa||'-'}</span><br><button class="kecil" onclick="bukaPesan('${m.nama}')">💬 Chat</button> <button class="kecil" onclick="showPage('room')">🔴 Live</button> <button class="kecil" onclick="blokir('${m.nama}')">🚫 Block</button> <button class="kecil" onclick="laporkanMember('${m.nama}')">🚨 Report</button></div>`).join(''); document.getElementById('memberCount').innerText=members.length+' member'; }
+if(db){ db.ref('members').on('value', snap=>{ members=[]; snap.forEach(c=>members.push(c.val())); renderMember(); }); }
+function postMomen(){ let t=document.getElementById('momenText').value.trim(); if(!t) return; let d=document.createElement('div'); d.innerHTML='<b>'+(namaSaya||'Kamu')+':</b> '+t+'<br><button class="kecil" onclick="like(this)">❤️ Like</button><button class="kecil" onclick="komenMomen()">💬 Comment</button><button class="kecil" onclick="bagikan()">↗ Share</button><hr>'; document.getElementById('listMomen').prepend(d); document.getElementById('momenText').value=''; }
+function like(btn){ btn.innerText='❤️ Liked!'; }
+function komenMomen(){ let k=prompt('Write comment:'); if(k) alert('Sent: '+k); }
+function bagikan(){ alert('Link shared! https://yopiegouw.github.io/PontiJodoh/'); }
+async function mulaiLive(){ let n=document.getElementById('namaLive').value||namaSaya||'Host'; if(!confirm('Setuju aturan? No nudity!')) return; document.getElementById('liveRoom').style.display='block'; document.getElementById('liveTitle').innerText='🔴 LIVE - '+n+' 🌍'; document.getElementById('videoLive').style.display='block'; try{ stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('videoLive').srcObject=stream; }catch(e){} document.getElementById('liveRoom').scrollIntoView({behavior:'smooth'}); }
+function stopLive(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); } document.getElementById('videoLive').style.display='none'; document.getElementById('liveRoom').style.display='none'; alert('Room closed!'); }
+function naikMic(){ alert('You are on mic! 🎤'); }
+function kirimChat(){ let t=document.getElementById('chatInput').value.trim(); if(!t) return; let d=document.createElement('div'); d.innerText=(namaSaya||'Kamu')+': '+t; document.getElementById('liveChat').appendChild(d); document.getElementById('chatInput').value=''; }
+function kickViewer(n){ alert(n+' kicked!'); }
+function muteViewer(){ alert('Muted!'); }
+function blokir(n){ alert(n+' blocked!'); }
+function aktifkanModeTeman(){ alert('Friends Only Mode ON!'); }
+function laporkanMember(n){ alert(n+' reported!'); }
+function laporkanLive(){ laporan++; document.getElementById('laporCount').innerText=laporan; if(laporan>=3){ alert('Reported 3x! Auto close!'); stopLive(); laporan=0; document.getElementById('laporCount').innerText='0'; } else alert('Report '+laporan+'/3'); }
+function bukaPesan(n){ showPage('pesan'); document.getElementById('chatPesan').style.display='block'; document.getElementById('isiPesan').innerHTML='<b>Chat with '+n+'</b>'; }
+function kirimPesan(){ let t=document.getElementById('pesanInput').value.trim(); if(!t) return; let d=document.createElement('div'); d.innerText='Kamu: '+t; document.getElementById('isiPesan').appendChild(d); document.getElementById('pesanInput').value=''; }
+function editProfil(){ let n=prompt('New name:',namaSaya); if(n){ namaSaya=n; localStorage.setItem('pb_nama',n); document.getElementById('namaTop').innerText=n; document.getElementById('profilSaya').innerText=n; } }
+function keluar(){ localStorage.removeItem('pb_nama'); namaSaya=''; document.getElementById('profilSaya').innerText='Not joined'; document.getElementById('namaTop').innerText='Not joined'; }
+function cekAdmin(){ let p=document.getElementById('adminPass').value; if(p=='ponti123'){ isAdmin=true; document.getElementById('adminArea').style.display='block'; alert('Welcome Boss Admin!'); } else alert('Wrong password!'); }
+function hapusSemuaLive(){ if(!isAdmin) return; stopLive(); alert('All LIVE deleted!'); }
+if(namaSaya){ document.getElementById('namaTop').innerText=namaSaya; document.getElementById('profilSaya').innerText=namaSaya; }
+autoDetectLang();
 </script>
 </body>
 </html>
