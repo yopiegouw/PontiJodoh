@@ -3,52 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PontiJodoh</title>
+<title>PontiJodoh - Pontianak</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff7e6;padding-bottom:50px}
-.top{background:linear-gradient(90deg,#ff2e88,#ff8a00);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
-.top h1{font-size:30px}
-.profil{padding:18px}
-.profil-foto{width:130px;height:130px;border-radius:50%;border:4px solid #ff2e88;object-fit:cover}
-.profil h2{font-size:26px;margin-top:12px}
-.profil p{font-size:17px}
-.judul{padding:18px 14px 8px;font-size:20px}
-.card{margin:0 12px 18px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.card img{width:100%;height:320px;object-fit:cover;display:block}
-.card-info{padding:14px}
-.card-info b{font-size:18px}
-.card-info p{font-size:14px;color:#666;margin-top:4px}
-.card-info button{width:100%;margin-top:10px;padding:13px;background:#ff5a1f;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:16px}
-.jodoh{margin:0 12px 12px;background:#fff;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center}
-.jodoh img{width:70px;height:70px;border-radius:50%;object-fit:cover}
-.jodoh button{margin-left:auto;background:#ff5a5f;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+body{background:#fff7e6;padding-bottom:90px}
+.top{background:linear-gradient(90deg,#ff2e88,#ff8a00);color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{font-size:32px;letter-spacing:1px}
+.top p{font-size:13px}
+.profil{padding:20px;text-align:center;background:#fff;margin:14px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.profil img{width:140px;height:140px;border-radius:50%;border:5px solid #ff2e88;object-fit:cover}
+.profil h2{font-size:26px;margin-top:10px}
+.profil p{color:#666;font-size:16px}
+.btn{width:100%;padding:15px;background:#ff2e88;color:#fff;border:0;border-radius:14px;font-weight:bold;font-size:17px;margin-top:12px}
+.judul{padding:22px 14px 10px;font-size:22px;font-weight:bold}
+.card{background:#fff;margin:0 14px 20px;border-radius:22px;overflow:hidden;box-shadow:0 5px 16px rgba(0,0,0,.1)}
+.card img{width:100%;height:360px;object-fit:cover;display:block}
+.card-info{padding:16px}
+.card-info b{font-size:20px}
+.card-info p{color:#666;font-size:15px;margin-top:6px;line-height:1.5}
+.card-info button{width:100%;padding:14px;background:#ff5a1f;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:16px;margin-top:12px}
+.form{background:#fff;margin:14px;border-radius:22px;padding:18px;box-shadow:0 5px 16px rgba(0,0,0,.1)}
+.form h2{font-size:22px;margin-bottom:12px}
+.form input,.form select{width:100%;padding:14px;margin-bottom:12px;border:2px solid #eee;border-radius:12px;font-size:16px}
+.form button{width:100%;padding:15px;background:#25D366;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:17px}
+.detail{display:none;position:fixed;inset:0;background:#fff;z-index:50;overflow-y:auto;padding-bottom:100px}
+.detail img{width:100%;height:380px;object-fit:cover}
+.detail-info{padding:18px}
+.detail-info h2{font-size:24px}
+.detail-info p{color:#444;font-size:16px;line-height:1.6;margin-top:10px}
+.close{position:fixed;top:14px;right:14px;background:#fff;border:0;font-size:22px;padding:8px 14px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:60}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:20}
 .bottom div{text-align:center;font-size:13px}
 </style>
 </head>
 <body>
-<div class="top"><h1>PONTIJODOH</h1><div>🔔 ❤️</div></div>
+<div class="top"><h1>PONTIJODOH</h1><p>PONTIANAK • KALIMANTAN BARAT ❤️</p></div>
 
+<!-- FOTO KAU CUMA 1 DI SINI -->
 <div class="profil">
-<p style="font-size:24px;font-weight:bold">👤 Profil Saya</p>
-<img class="profil-foto" src="cover.jpg.jpg">
+<img src="cover.jpg.jpg">
 <h2>Yopie Gouw</h2>
-<p>Pontianak, Kalbar</p>
+<p>Pontianak, Kalbar • Pendiri PontiJodoh</p>
+<button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">📝 DAFTAR JADI MEMBER</button>
 </div>
 
-<h2 class="judul">📸 Foto Kawan - Scroll Ke Bawah 👇</h2>
+<h2 class="judul">🏛️ Wisata Kalbar - Klik Fotonya!</h2>
 
-<div class="card"><img src="cover.jpg.jpg"><div class="card-info"><b>Yopie Gouw - Pontianak</b><p>Foto ramai banyak suku - Dayak, Melayu, Tionghoa, Satu Kota!</p><button>Kenalan ❤️</button></div></div>
+<div class="card" onclick="openDetail('Tugu Khatulistiwa','https://images.unsplash.com/photo-1570789210967-2cac24afeb00?w=900','Tugu Khatulistiwa adalah ikon Pontianak, tepat di garis khatulistiwa 0 derajat. Tempat paling wajib dikunjungi kalau ke Pontianak! Cocok buat foto berdua sama ayang, apalagi pas sore hari.')">
+<img src="https://images.unsplash.com/photo-1570789210967-2cac24afeb00?w=900">
+<div class="card-info"><b>📍 Tugu Khatulistiwa</b><p>Ikon Pontianak, garis 0 derajat! Wajib foto di sini!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
-<div class="card"><img src="IMG-20261211-WA2349.jpg"><div class="card-info"><b>Pantai Pasir Panjang - Singkawang</b><p>Pantai paling hits buat jalan sama ayang!</p><button>Lihat Pantai</button></div></div>
+<div class="card" onclick="openDetail('Jembatan Kapuas','https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900','Jembatan Kapuas 1 adalah jembatan kebanggaan Pontianak, menghubungkan Pontianak Kota dan Pontianak Timur. Malam hari lampunya cantik banget, cocok buat jalan sore berdua!')">
+<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900">
+<div class="card-info"><b>🌉 Jembatan Kapuas 1</b><p>Jembatan kebanggaan Pontianak, cantik banget malam hari!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
-<div class="card"><img src="IMG-20261112-WA0004.jpg"><div class="card-info"><b>Danau Sentarum - Kapuas Hulu</b><p>Danau cantik, cocok buat healing berdua!</p><button>Lihat Danau</button></div></div>
+<div class="card" onclick="openDetail('Pantai Pasir Panjang','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900','Pantai Pasir Panjang di Singkawang, pantai pasir putih paling hits di Kalbar. Pasirnya lembut, ombaknya tenang, cocok buat piknik romantis berdua!')">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900">
+<div class="card-info"><b>🏖️ Pantai Pasir Panjang - Singkawang</b><p>Pantai pasir putih, paling hits buat jalan sama ayang!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
-<h2 class="judul">❤️ Jodoh Terdekat</h2>
-<div class="jodoh"><img src="cover.jpg.jpg"><div><b>Siska, 23 • Pontianak Kota</b><br><span>Mahasiswi • Suka Nongkrong</span></div><button>Kenalan</button></div>
-<div class="jodoh"><img src="cover.jpg.jpg"><div><b>Rizky, 25 • Siantan</b><br><span>Serius Cari Istri</span></div><button>Kenalan</button></div>
+<div class="card" onclick="openDetail('Danau Sentarum','https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900','Danau Sentarum di Kapuas Hulu, danau musiman yang indah banget. Airnya jernih, pemandangannya masih alami, cocok buat healing berdua jauh dari keramaian!')">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900">
+<div class="card-info"><b>🌿 Danau Sentarum - Kapuas Hulu</b><p>Danau cantik, healing berdua jauh dari ramai!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
-<div class="bottom"><div>🏠<br>Beranda</div><div>🔍<br>Cari</div><div>❤️<br>Suka</div><div>💬<br>Chat</div><div>👤<br>Profil</div></div>
+<div class="card" onclick="openDetail('Bukit Kelam','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900','Bukit Kelam di Sintang, bukit batu raksasa tertinggi di dunia! Pemandangannya luar biasa dari atas, cocok buat yang suka petualangan bareng pasangan!')">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900">
+<div class="card-info"><b>⛰️ Bukit Kelam - Sintang</b><p>Bukit batu raksasa, petualangan bareng pasangan!</p><button>LIHAT DETAIL ➡️</button></div></div>
+
+<h2 class="judul">💑 Orang Romantis Sedang Santai</h2>
+
+<div class="card" onclick="openDetail('Pasangan Santai Sore','https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900','Pasangan yang lagi santai sore di tepi sungai Kapuas. Duduk berdua, ngobrol santai, liat sunset. Ini yang dicari banyak orang Pontianak!')">
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900">
+<div class="card-info"><b>💑 Pasangan Santai Sore - Tepi Kapuas</b><p>Duduk berdua, liat sunset, paling romantis!</p><button>LIHAT DETAIL ➡️</button></div></div>
+
+<div class="card" onclick="openDetail('Ngopi Berdua','https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=900','Ngopi berdua di kafe Pontianak, ngobrol sampai lupa waktu. Kafe di Pontianak sekarang banyak yang romantis, cocok buat kencan pertama!')">
+<img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=900">
+<div class="card-info"><b>☕ Ngopi Berdua - Kafe Pontianak</b><p>Ngobrol sampai lupa waktu, kencan pertama!</p><button>LIHAT DETAIL ➡️</button></div></div>
+
+<div class="card" onclick="openDetail('Piknik Romantis','https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900','Piknik romantis di taman, santai-santai sambil makan jajanan Pontianak. Sederhana tapi bikin dekat!')">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900">
+<div class="card-info"><b>🧺 Piknik Romantis - Taman Pontianak</b><p>Santai sambil makan jajanan Pontianak berdua!</p><button>LIHAT DETAIL ➡️</button></div></div>
+
+<!-- FORM -->
+<div class="form" id="form">
+<h2>📝 Form Daftar PontiJodoh</h2>
+<input id="nama" placeholder="Nama Lengkap">
+<input id="umur" type="number" placeholder="Umur (misal: 24)">
+<select id="kota"><option>Pontianak Kota</option><option>Siantan</option><option>Kubu Raya</option><option>Singkawang</option><option>Sintang</option><option>Kapuas Hulu</option><option>Lainnya</option></select>
+<input id="wa" placeholder="Nomor WA (misal: 0812xxxx)">
+<button onclick="daftar()">DAFTAR SEKARANG VIA WA ✅</button>
+<p style="text-align:center;font-size:13px;color:#888;margin-top:10px">Data aman, hanya untuk kenalan sesama member Pontianak</p>
+</div>
+
+<!-- DETAIL POPUP -->
+<div class="detail" id="detailBox">
+<button class="close" onclick="closeDetail()">✕</button>
+<img id="dImg" src="">
+<div class="detail-info"><h2 id="dTitle"></h2><p id="dDesc"></p><button class="btn" onclick="closeDetail()">⬅️ KEMBALI</button></div>
+</div>
+
+<div class="bottom"><div>🏠<br>Beranda</div><div>🔍<br>Cari</div><div onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">📝<br>Daftar</div><div>💬<br>Chat</div><div>👤<br>Profil</div></div>
+
+<script>
+function openDetail(t,img,desc){
+document.getElementById('dTitle').innerText=t;
+document.getElementById('dImg').src=img;
+document.getElementById('dDesc').innerText=desc;
+document.getElementById('detailBox').style.display='block';
+window.scrollTo(0,0);
+}
+function closeDetail(){document.getElementById('detailBox').style.display='none';}
+function daftar(){
+let n=document.getElementById('nama').value;
+let u=document.getElementById('umur').value;
+let k=document.getElementById('kota').value;
+let w=document.getElementById('wa').value;
+if(!n||!u||!w){alert('Isi dulu Nama, Umur, dan WA nya bos!');return;}
+alert('Makasih '+n+'! Pendaftaran berhasil! Admin PontiJodoh akan hubungi WA kau!');
+}
+</script>
 </body>
 </html>
