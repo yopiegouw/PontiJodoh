@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff7e6;padding-bottom:90px}
 .top{background:linear-gradient(90deg,#ff2e88,#ff8a00);color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
-.top h1{font-size:32px;letter-spacing:1px}
+.top h1{font-size:32px}
 .top p{font-size:13px}
 .profil{padding:20px;text-align:center;background:#fff;margin:14px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .profil img{width:140px;height:140px;border-radius:50%;border:5px solid #ff2e88;object-fit:cover}
@@ -39,7 +39,6 @@ body{background:#fff7e6;padding-bottom:90px}
 <body>
 <div class="top"><h1>PONTIJODOH</h1><p>PONTIANAK • KALIMANTAN BARAT ❤️</p></div>
 
-<!-- FOTO KAU CUMA 1 DI SINI -->
 <div class="profil">
 <img src="cover.jpg.jpg">
 <h2>Yopie Gouw</h2>
@@ -53,8 +52,8 @@ body{background:#fff7e6;padding-bottom:90px}
 <img src="https://images.unsplash.com/photo-1570789210967-2cac24afeb00?w=900">
 <div class="card-info"><b>📍 Tugu Khatulistiwa</b><p>Ikon Pontianak, garis 0 derajat! Wajib foto di sini!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
-<div class="card" onclick="openDetail('Jembatan Kapuas','https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900','Jembatan Kapuas 1 adalah jembatan kebanggaan Pontianak, menghubungkan Pontianak Kota dan Pontianak Timur. Malam hari lampunya cantik banget, cocok buat jalan sore berdua!')">
-<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900">
+<div class="card" onclick="openDetail('Jembatan Kapuas','https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Pontianak_Kapuas_Bridge.jpg/960px-Pontianak_Kapuas_Bridge.jpg','Jembatan Kapuas 1 adalah jembatan kebanggaan Pontianak, menghubungkan Pontianak Kota dan Pontianak Timur. Malam hari lampunya cantik banget, cocok buat jalan sore berdua!')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Pontianak_Kapuas_Bridge.jpg/960px-Pontianak_Kapuas_Bridge.jpg">
 <div class="card-info"><b>🌉 Jembatan Kapuas 1</b><p>Jembatan kebanggaan Pontianak, cantik banget malam hari!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
 <div class="card" onclick="openDetail('Pantai Pasir Panjang','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900','Pantai Pasir Panjang di Singkawang, pantai pasir putih paling hits di Kalbar. Pasirnya lembut, ombaknya tenang, cocok buat piknik romantis berdua!')">
@@ -83,7 +82,6 @@ body{background:#fff7e6;padding-bottom:90px}
 <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900">
 <div class="card-info"><b>🧺 Piknik Romantis - Taman Pontianak</b><p>Santai sambil makan jajanan Pontianak berdua!</p><button>LIHAT DETAIL ➡️</button></div></div>
 
-<!-- FORM -->
 <div class="form" id="form">
 <h2>📝 Form Daftar PontiJodoh</h2>
 <input id="nama" placeholder="Nama Lengkap">
@@ -94,7 +92,6 @@ body{background:#fff7e6;padding-bottom:90px}
 <p style="text-align:center;font-size:13px;color:#888;margin-top:10px">Data aman, hanya untuk kenalan sesama member Pontianak</p>
 </div>
 
-<!-- DETAIL POPUP -->
 <div class="detail" id="detailBox">
 <button class="close" onclick="closeDetail()">✕</button>
 <img id="dImg" src="">
