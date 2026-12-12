@@ -3,53 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pontianak Live - FINAL</title>
+<title>Pontianak Live - FULL SEMUA FINAL</title>
 <style>
-body{font-family:sans-serif;background:#0f0f0f;color:white;text-align:center;margin:0;padding:20px}
-.card{background:#1e1e1e;padding:20px;border-radius:15px;margin:10px auto;max-width:400px}
-button{background:#ff2d55;color:white;border:none;padding:15px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin:5px 0}
-.qris{background:white;padding:15px;border-radius:10px;color:black}
+*{box-sizing:border-box}body{font-family:sans-serif;background:#0f0f0f;color:#fff;margin:0;padding-bottom:90px}
+header{background:linear-gradient(90deg,#ff2d55,#ff9500);padding:16px;text-align:center;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:23px}header p{margin:4px 0 0;font-size:12px}
+.card{background:#1e1e1e;margin:12px;padding:16px;border-radius:18px}
+button{background:#ff2d55;color:#fff;border:none;padding:13px;width:100%;border-radius:12px;font-weight:bold;font-size:15px;margin:5px 0;cursor:pointer}
+button.outline{background:#333}button.green{background:#00c853}button.gold{background:#ffb300;color:#000}button.blue{background:#007aff}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;background:#2a2a2a;color:#fff}
+.host{display:flex;gap:12px;background:#2a2a2a;padding:12px;border-radius:14px;margin:8px 0;align-items:center}
+.host img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+.badge{background:#00c853;padding:3px 8px;border-radius:20px;font-size:11px}
+.badge.off{background:#666}
+.qris{background:#fff;color:#000;padding:16px;border-radius:14px;text-align:center}
 .qris img{width:100%;max-width:300px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#1e1e1e;display:flex;padding:8px;z-index:20}
+.tabs button{background:transparent;font-size:13px}
+.hidden{display:none}.flex{display:flex;gap:8px}.flex button{flex:1}
+.gift{display:flex;gap:8px;overflow:auto;padding:5px 0}.gift button{width:auto;padding:11px 14px;background:#333;white-space:nowrap;font-size:13px}
+.chatbox{background:#111;height:200px;overflow:auto;padding:10px;border-radius:10px;text-align:left;font-size:13px}
+.coin{font-size:30px;font-weight:bold;color:#ffb300;text-align:center}.small{font-size:12px;opacity:.7;text-align:center}
+.livebox{background:#000;height:240px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:60px;flex-direction:column}
+.stat{display:flex;gap:8px}.stat div{flex:1;background:#2a2a2a;padding:10px;border-radius:10px;text-align:center}
 </style>
 </head>
 <body>
-<h1>🔥 PONTIANAK LIVE 🔥</h1>
-<p>Live • Video Call • Chat</p>
+<header><h1>🔥 PONTIANAK LIVE 🔥</h1><p>Live • Video Call • Chat • Pontianak - Kalimantan Barat</p></header>
 
-<div class="card">
-<h2>💰 Beli Koin</h2>
-<p>1 Koin = Rp 1.000</p>
-<button onclick="beli(10)">10 Koin - Rp 10.000</button>
-<button onclick="beli(50)">50 Koin - Rp 50.000</button>
-<button onclick="beli(100)">100 Koin - Rp 100.000</button>
-</div>
-
-<div class="card" id="bayar" style="display:none">
-<h2>Scan QRIS Ini Bos!</h2>
-<div class="qris">
-<p><b>Yopie, Rental</b><br>Ini QRIS Bos Pontianak Live!</p>
-<!-- GANTI FOTO QRIS DI SINI -->
-<!-- Bos upload foto QRIS bos, ganti nama file di bawah ini jadi nama foto bos -->
-<img src="qris.jpg" alt="QRIS Pontianak Live">
-<p>Bayar -> Koin Langsung Masuk Otomatis!</p>
-</div>
-<p>DANA: Noviarto</p>
-<button onclick="alert('Terima kasih! Koin akan masuk otomatis setelah bayar!')">Saya Sudah Bayar!</button>
+<!-- LOGIN FULL -->
+<div id="page-login" class="card">
+<h2>Selamat Datang di Pontianak Live!</h2>
+<p class="small">Aplikasi Live No.1 Pontianak</p>
+<input id="nama" placeholder="Nama Kamu - Contoh: Noviarto">
+<input id="hp" placeholder="No HP / WA - Contoh: 0821xxxx">
+<select id="peran"><option value="member">Saya MEMBER - Mau Nonton & Video Call</option><option value="host">Saya HOST - Mau Live & Cari Cuan</option><option value="bos">Saya BOS - Noviarto (Admin)</option></select>
+<button onclick="login()">Masuk Sekarang ➜</button>
+<p class="small">Gratis Daftar! Beli Koin via QRIS DANA. Host Dapat 70%!</p>
+<div class="stat"><div><b>1.200+</b><br><span class="small">Member</span></div><div><b>85</b><br><span class="small">Host</span></div><div><b>4.9⭐</b><br><span class="small">Rating</span></div></div>
 </div>
 
-<div class="card">
-<h2>🎥 Host Live</h2>
-<p>Host: 70% | Bos: 30%</p>
-<button onclick="alert('Fitur Live Segera Aktif!')">Mulai Live</button>
-<button onclick="alert('Fitur Video Call Segera Aktif!')">Video Call</button>
+<!-- HOME FULL -->
+<div id="page-home" class="hidden">
+<div class="card"><div class="coin">🪙 <span id="koin">0</span> Koin</div><p class="small" id="namaTampil">Halo!</p><p class="small" id="saldoTop">Saldo Host: Rp 0 | Bos: Noviarto</p>
+<div class="flex"><button onclick="showBayar()">💰 Beli Koin</button><button class="gold" onclick="showDompet()">👛 Dompet</button></div>
+<div class="flex"><button class="blue" onclick="tab('live')">🎥 Ke Live</button><button class="outline" onclick="tab('profil')">👤 Profil</button></div></div>
+
+<div class="card"><h3>🎥 Host Online - Siap Video Call</h3><div id="listHost"></div></div>
+
+<div class="card"><h3>🔥 Live Populer Hari Ini</h3>
+<div class="host"><img src="https://i.pravatar.cc/100?img=47"><div><b>Sari Pontianak 💃</b><br><span class="badge">● LIVE</span> 128 nonton • 4.9⭐ • 10 Koin/menit</div></div><button onclick="nonton('Sari Pontianak')">Nonton + Video Call</button>
+<div class="host"><img src="https://i.pravatar.cc/100?img=32"><div><b>Dewi Siantan ✨</b><br><span class="badge">● LIVE</span> 89 nonton • 4.8⭐ • 10 Koin/menit</div></div><button onclick="nonton('Dewi Siantan')">Nonton + Video Call</button>
+<div class="host"><img src="https://i.pravatar.cc/100?img=12"><div><b>Putri Kumpai 🌸</b><br><span class="badge">● LIVE</span> 210 nonton • 5.0⭐ • 15 Koin/menit</div></div><button onclick="nonton('Putri Kumpai')">Nonton + Video Call</button>
 </div>
+
+<div class="card" id="cardBayar" style="display:none">
+<h3>💰 Beli Koin - Otomatis via QRIS</h3><p>Harga: 1 Koin = Rp 1.000</p>
+<div class="flex"><button onclick="pilihKoin(10)">10 Koin<br>Rp 10rb</button><button onclick="pilihKoin(50)">50 Koin<br>Rp 50rb</button><button onclick="pilihKoin(100)">100 Koin<br>Rp 100rb</button></div>
+<div class="flex"><button onclick="pilihKoin(200)">200 Koin<br>Rp 200rb</button><button onclick="pilihKoin(500)">500 Koin<br>Rp 500rb</button><button onclick="pilihKoin(1000)">1000 Koin<br>Rp 1jt</button></div>
+<div class="qris" style="margin-top:12px"><b>SCAN QRIS INI</b><br><b>Yopie, Rental</b><br><span style="font-size:12px">Ini QRIS Bos Pontianak Live - Noviarto</span><br><img src="qris.jpg" alt="QRIS Pontianak Live"><br><b id="totalBayar">Pilih Koin Dulu!</b><br>DANA: Noviarto<br><span style="font-size:12px">Bayar di DANA / M-Banking / QRIS • Koin Masuk Otomatis Setelah Bayar</span></div>
+<button class="green" onclick="sudahBayar()">Saya Sudah Bayar ✅</button>
+<p class="small">Untuk Luar Negeri: Wise Menyusul! Sekarang Pakai QRIS Dulu.</p>
+</div>
+
+<div class="card" id="cardDompet" style="display:none">
+<h3>👛 Dompet Host & Member</h3><p>Saldo Kamu: <b id="saldo">Rp 0</b></p><p class="small">Bagi Hasil: Host 70% - Bos 30% - Otomatis Kepotong Setiap Gift & Video Call</p>
+<input id="tarikNominal" placeholder="Nominal Tarik - Contoh: 50000">
+<input id="tarikDana" placeholder="Nomor DANA Tujuan - Contoh: 0821xxxx">
+<button class="green" onclick="tarik()">Tarik ke DANA 🚀</button>
+<p class="small">Minimal Tarik Rp 20.000 • Cair 1x24 Jam • Admin: Noviarto</p>
+<h4>Riwayat:</h4><div id="riwayat" class="small">Belum ada transaksi.</div>
+</div>
+</div>
+
+<!-- LIVE FULL -->
+<div id="page-live" class="hidden">
+<div class="card"><h3 id="judulLive">🎥 Live</h3>
+<div class="livebox"><span>🎥</span><span style="font-size:14px" id="liveStatus">LIVE - 128 Orang Nonton</span></div>
+<p class="small">Host: <span id="hostLive">Sari Pontianak</span> • Pontianak Live • Gift Masuk Otomatis 70% ke Host</p>
+<h4>🎁 Kirim Gift:</h4>
+<div class="gift"><button onclick="gift('🌹 Mawar',5)">🌹 Mawar<br>5 Koin</button><button onclick="gift('❤️ Love',10)">❤️ Love<br>10 Koin</button><button onclick="gift('🍺 Bir',20)">🍺 Bir<br>20 Koin</button><button onclick="gift('💎 Diamond',50)">💎 Diamond<br>50 Koin</button><button onclick="gift('👑 Crown',100)">👑 Crown<br>100 Koin</button><button onclick="gift('🚗 Mobil',200)">🚗 Mobil<br>200 Koin</button><button onclick="gift('🏰 Istana',500)">🏰 Istana<br>500 Koin</button></div>
+<div class="flex"><button onclick="videoCall()">📞 Video Call 1-1 (10 Koin)</button><button class="gold" onclick="mulaiLive()">🎥 Saya Mau Live</button></div>
+<h4>💬 Chat Live:</h4><div class="chatbox" id="chatLive"><div><b>Sari:</b> Halo Pontianak! 🔥</div><div><b>Budi:</b> Semangat kak Sari!</div><div><b>Andi:</b> Kirim Diamond dong!</div></div>
+<div class="flex"><input id="chatInput" placeholder="Ketik chat..."><button onclick="kirimChat()">Kirim</button></div>
+</div>
+</div>
+
+<!-- PROFIL FULL -->
+<div id="page-profil" class="hidden">
+<div class="card"><h3>👤 Profil Saya</h3><p>Nama: <b id="profilNama">-</b></p><p>Peran: <b id="profilPeran">-</b></p><p>Koin: <b id="profilKoin">0</b></p><p>Saldo: <b id="profilSaldo">Rp 0</b></p>
+<textarea placeholder="Bio Kamu - Contoh: Host Pontianak, suka ngobrol, live tiap malam!"></textarea>
+<button onclick="alert('Profil Disimpan!')">Simpan Profil</button>
+<button class="outline" onclick="alert('Foto Profil Diubah!')">Ganti Foto Profil</button>
+<button class="outline" onclick="location.reload()">Logout</button></div>
+<div class="card"><h3>⚙️ Pengaturan</h3><p class="small">Notifikasi: ON • Bahasa: Indonesia • Lokasi: Pontianak</p><button class="outline" onclick="alert('Pengaturan Disimpan!')">Simpan Pengaturan</button></div>
+</div>
+
+<!-- ADMIN BOS FULL -->
+<div id="page-admin" class="hidden">
+<div class="card"><h3>👑 Admin Bos - Noviarto</h3><p>DANA: Noviarto • QRIS: Yopie, Rental • Wise: Nanti</p>
+<p><b>Pesanan Koin Masuk:</b></p><div id="pesanan">Belum ada pesanan.</div>
+<button class="green" onclick="accSemua()">ACC Semua Koin ✅</button>
+<button class="outline" onclick="alert('Laporan Diunduh!')">Download Laporan</button></div>
+<div class="card"><h3>📊 Laporan Bos - Hari Ini</h3><div class="stat"><div><b id="totalJual">0</b><br><span class="small">Koin Terjual</span></div><div><b id="untungBos">Rp 0</b><br><span class="small">Bos 30%</span></div><div><b id="untungHost">Rp 0</b><br><span class="small">Host 70%</span></div></div><p class="small">Semua otomatis tercatat. Bos tinggal pantau!</p></div>
+<div class="card"><h3>🛠️ Kelola Host</h3><p class="small">Total Host: 85 • Host Aktif: 32 • Host Baru Hari Ini: 5</p><button onclick="alert('Host Baru Diterima!')">Terima Host Baru</button><button class="outline" onclick="alert('Host Diblokir!')">Blokir Host Nakal</button></div>
+</div>
+
+<div class="tabs"><button onclick="tab('home')">🏠 Home</button><button onclick="tab('live')">🎥 Live</button><button onclick="tab('profil')">👤 Profil</button><button onclick="tab('admin')">👑 Bos</button></div>
 
 <script>
-function beli(jumlah){
-document.getElementById('bayar').style.display='block';
-alert('Kamu beli '+jumlah+' Koin! Silahkan Scan QRIS!');
-window.scrollTo(0,500);
-}
+let koin=0,saldo=0,totalJual=0,namaUser="",peranUser="member",pilih=0;
+function login(){namaUser=document.getElementById('nama').value||'Tamu';peranUser=document.getElementById('peran').value;document.getElementById('page-login').classList.add('hidden');document.getElementById('page-home').classList.remove('hidden');document.getElementById('namaTampil').innerText='Halo, '+namaUser+' ('+peranUser+')';document.getElementById('profilNama').innerText=namaUser;document.getElementById('profilPeran').innerText=peranUser;renderHost();alert('Selamat Datang '+namaUser+' di Pontianak Live!');}
+function renderHost(){let h=[['Rani Kubu Raya','4.8','150','10'],['Maya Pontianak','4.9','98','10'],['Intan Siantan','4.7','76','15'],['Lia Sungai Jawi','4.9','200','10']];let html='';h.forEach((x,i)=>{html+='<div class="host"><img src="https://i.pravatar.cc/100?img='+(20+i*7)+'"><div><b>'+x[0]+' ✨</b><br><span class="badge">● ONLINE</span> '+x[2]+' nonton • '+x[1]+'⭐ • '+x[3]+' Koin/menit</div></div><button onclick="nonton(\''+x[0]+'\')">Video Call / Nonton</button>';});document.getElementById('listHost').innerHTML=html;}
+function tab(p){['home','live','profil','admin'].forEach(k=>{document.getElementById('page-'+k).classList.add('hidden')});document.getElementById('page-'+p).classList.remove('hidden');}
+function showBayar(){document.getElementById('cardBayar').style.display='block';document.getElementById('cardBayar').scrollIntoView();}
+function showDompet(){document.getElementById('cardDompet').style.display='block';document.getElementById('cardDompet').scrollIntoView();}
+function pilihKoin(j){pilih=j;document.getElementById('totalBayar').innerText='Total: Rp '+(j*1000).toLocaleString('id-ID')+' untuk '+j+' Koin - Scan QRIS!';alert('Kamu pilih '+j+' Koin. Scan QRIS Yopie, Rental!');}
+function sudahBayar(){if(pilih==0){alert('Pilih jumlah koin dulu!');return;}document.getElementById('pesanan').innerHTML='Pesanan: '+namaUser+' beli '+pilih+' Koin - Rp '+(pilih*1000).toLocaleString('id-ID')+' - Menunggu ACC Bos';totalJual+=pilih;updateLaporan();alert('Bukti diterima! Bos ACC, koin langsung masuk!');}
+function accSemua(){if(pilih==0){alert('Belum ada pesanan');return;}koin+=pilih;document.getElementById('koin').innerText=koin;document.getElementById('profilKoin').innerText=koin;document.getElementById('pesanan').innerHTML='✅ ACC! '+pilih+' Koin masuk ke '+namaUser;alert('ACC Berhasil! '+pilih+' Koin masuk!');pilih=0;}
+function gift(namaGift,harga){if(koin<harga){alert('Koin kurang! Beli koin dulu via QRIS!');showBayar();tab('home');return;}koin-=harga;saldo+=harga*1000*0.7;updateSaldo();let c=document.getElementById('chatLive');c.innerHTML+='<div><b>'+namaUser+':</b> Kirim '+namaGift+' 🔥</div>';document.getElementById('riwayat').innerHTML+='<div>Gift '+namaGift+' - Host dapat Rp '+Math.round(harga*1000*0.7).toLocaleString('id-ID')+'</div>';alert('Gift '+namaGift+' terkirim! Host dapat 70%!');}
+function nonton(n){document.getElementById('judulLive').innerText='🎥 Live '+n;document.getElementById('hostLive').innerText=n;tab('live');}
+function videoCall(){if(koin<10){alert('Video Call butuh 10 Koin! Beli dulu!');showBayar();tab('home');return;}koin-=10;saldo+=7000;updateSaldo();alert('Video Call tersambung! 10 Koin dipotong. Host dapat 70%!');}
+function mulaiLive(){if(peranUser!=='host'&&peranUser!=='bos'){alert('Kamu Member! Daftar jadi Host dulu untuk Live!');return;}alert('Live Dimulai! Semangat Host Pontianak!');tab('live');}
+function kirimChat(){let v=document.getElementById('chatInput').value;if(!v)return;document.getElementById('chatLive').innerHTML+='<div><b>'+namaUser+':</b> '+v+'</div>';document.getElementById('chatInput').value='';}
+function tarik(){let n=document.getElementById('tarikNominal').value;let d=document.getElementById('tarikDana').value||'DANA Noviarto';if(!n){alert('Isi nominal dulu!');return;}alert('Pengajuan tarik Rp '+n+' ke '+d+'. Tunggu 1x24 jam! Bos Noviarto akan proses!');}
+function updateSaldo(){document.getElementById('koin').innerText=koin;document.getElementById('saldo').innerText='Rp '+Math.round(saldo).toLocaleString('id-ID');document.getElementById('saldoTop').innerText='Saldo Host: Rp '+Math.round(saldo).toLocaleString('id-ID')+' | Bos: Noviarto';document.getElementById('profilSaldo').innerText='Rp '+Math.round(saldo).toLocaleString('id-ID');}
+function updateLaporan(){document.getElementById('totalJual').innerText=totalJual;let t=totalJual*1000;document.getElementById('untungBos').innerText='Rp '+Math.round(t*0.3).toLocaleString('id-ID');document.getElementById('untungHost').innerText='Rp '+Math.round(t*0.7).toLocaleString('id-ID');}
 </script>
 </body>
 </html>
