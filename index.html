@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pontianak Live - MIMI Style + Auto Bahasa</title>
+<title>PontiBerteman</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff;padding-bottom:80px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fff;padding-bottom:90px;overflow-x:hidden}
 .top-tabs{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(to bottom,#ffe6f5,#fff);padding:14px 12px 8px;display:flex;gap:16px;align-items:center;overflow-x:auto;white-space:nowrap}
-.top-tabs span{font-size:19px;color:#888;cursor:pointer}.top-tabs span.active{font-size:23px;font-weight:900;color:#000;border-bottom:4px solid #a855f7;padding-bottom:2px}
+.top-tabs span{font-size:19px;color:#888;cursor:pointer;padding:4px}.top-tabs span.active{font-size:23px;font-weight:900;color:#000;border-bottom:4px solid #a855f7}
 .langrow{display:flex;gap:6px;padding:0 12px;margin-top:58px;align-items:center;overflow-x:auto}
-.langrow button{border:1px solid #eee;background:#fff;padding:6px 11px;border-radius:20px;font-size:13px;cursor:pointer;white-space:nowrap}
-.langrow button.active{background:#ff2d55;color:#fff;border-color:#ff2d55;font-weight:800}
+.langrow button{border:1px solid #eee;background:#fff;padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer}
+.langrow button.active{background:#ff2d55;color:#fff;border-color:#ff2d55}
 .page{display:none;padding:8px 12px 20px}.page.active{display:block}
-.banner{border-radius:16px;overflow:hidden;margin:10px 0;position:relative}
+.banner{border-radius:16px;overflow:hidden;margin:10px 0;position:relative;cursor:pointer}
 .banner img{width:100%;height:140px;object-fit:cover;display:block}
 .banner-txt{position:absolute;left:12px;bottom:12px;color:#fff;text-shadow:0 2px 8px #000}
 .banner-txt b{font-size:20px}.banner-txt p{font-size:12px}
@@ -25,10 +25,10 @@ body{background:#fff;padding-bottom:80px}
 .live-name{position:absolute;left:8px;right:8px;bottom:8px;color:#fff;font-weight:700;text-shadow:0 2px 6px #000}
 .card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
 .card h3{margin-bottom:6px}.card p{font-size:13px;color:#666;line-height:1.5}
-.btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin-top:8px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px;touch-action:manipulation}
 .pink{background:#ff2d55;color:#fff}.green{background:#00c853;color:#fff}.gold{background:#ffd700}.dark{background:#111;color:#fff}.blue{background:#2196f3;color:#fff}.purple{background:#a855f7;color:#fff}
 .wimg{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:8px}
-input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;margin:6px 0}
+input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;margin:6px 0;font-size:15px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #modal img{width:100%;max-height:75vh;object-fit:cover;border-radius:16px}
 #modal h2{color:#fff;margin:12px 0 6px;text-align:center}
@@ -40,28 +40,31 @@ input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;
 .live-top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:14px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);color:#fff}
 .live-host{position:absolute;left:14px;bottom:200px;z-index:20;color:#fff;text-shadow:0 2px 8px #000}
 .live-gift{position:absolute;right:12px;bottom:200px;z-index:20;display:flex;flex-direction:column;gap:10px}
-.live-gift button{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.5);font-size:22px}
+.live-gift button{width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.5);font-size:22px;cursor:pointer}
 .live-bottom{position:absolute;left:0;right:0;bottom:20px;z-index:20;padding:12px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);color:#fff}
-.live-actions{display:flex;gap:8px;margin-top:10px}.live-actions button{flex:1;padding:12px;border:none;border-radius:25px;font-weight:800}
+.live-actions{display:flex;gap:8px;margin-top:10px}.live-actions button{flex:1;padding:13px;border:none;border-radius:25px;font-weight:800;cursor:pointer}
 .game-box{background:#111;color:#fff;border-radius:16px;padding:14px;text-align:center;margin-bottom:12px}
 .game-box h2{font-size:28px;margin:8px 0}
-#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:25px;font-size:13px;z-index:1000;display:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:100;background:linear-gradient(to top,#ffe6f5,#fff);display:flex;align-items:center;justify-content:space-around;padding:6px 0 10px;border-top:1px solid #ffe6f5}
-.bottom button{background:none;border:none;font-size:24px;position:relative;padding:4px;cursor:pointer}
-.bottom button small{display:block;font-size:10px;color:#888}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:25px;font-size:13px;z-index:1000;display:none;max-width:90%;text-align:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:300;background:linear-gradient(to top,#ffe6f5,#fff);display:flex;align-items:flex-end;justify-content:space-around;padding:6px 0 10px;border-top:1px solid #ffe6f5}
+.bottom button{background:none;border:none;font-size:24px;position:relative;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+.bottom button small{display:block;font-size:11px;color:#888}
 .bottom button.active small{color:#000;font-weight:800}
-.center-btn{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#3b82f6);color:#fff;font-size:28px;box-shadow:0 4px 15px rgba(168,85,247,.5);margin-top:-28px;border:4px solid #fff}
-.notif{position:absolute;top:0;right:0;background:#ff2d55;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
-.msg-row{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #f5f5f5}
-.msg-ava{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;flex-shrink:0}
+.center-btn{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#3b82f6);color:#fff;font-size:28px;box-shadow:0 4px 15px rgba(168,85,247,.5);margin-top:-30px;border:4px solid #fff;cursor:pointer}
+.notif{position:absolute;top:0;right:2px;background:#ff2d55;color:#fff;font-size:10px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.msg-row{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #f5f5f5;cursor:pointer}
+.msg-ava{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
 .prof-head{display:flex;gap:14px;align-items:center;padding:10px 0}
 .prof-ava{width:70px;height:70px;border-radius:50%;background:#0284c7;color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;font-weight:800}
-.vip-banner{background:#fff7e6;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.vip-banner{background:#fff7e6;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin:12px 0;cursor:pointer}
 .two-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.two-grid div{border-radius:16px;padding:14px;color:#fff}
-.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;padding:14px 0}
-.menu-grid div{font-size:12px}.menu-grid span{font-size:28px;display:block;margin-bottom:4px}
-.rank-card{border-radius:16px;padding:14px;margin-bottom:12px}
+.two-grid div{border-radius:16px;padding:14px;color:#fff;cursor:pointer}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;padding:14px 0}
+.menu-grid button{background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:10px 4px;font-size:12px;cursor:pointer;touch-action:manipulation}
+.menu-grid button span{font-size:26px;display:block;margin-bottom:4px}
+.rank-card{border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer}
+.quick-row{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.quick-row button{flex-shrink:0;padding:9px 15px;border-radius:20px;border:1px solid #eee;background:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -69,11 +72,11 @@ input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;
 <div id="modal" onclick="closePhoto()"><img id="modalImg" src=""><h2 id="modalTitle"></h2><p id="modalDesc"></p><button onclick="closePhoto()">❌ Tutup</button></div>
 
 <div id="p-home" class="page active">
-<div class="top-tabs"><span data-t="following">Mengikuti</span><span class="active" data-t="popular">Populer</span><span data-t="new">Baru</span><span data-t="star">Bintang</span><span>PK</span><span>Party</span><span style="margin-left:auto">🔍 🏆</span></div>
+<div class="top-tabs"><span data-t="following" onclick="filterTab(this)">Mengikuti</span><span class="active" data-t="popular" onclick="filterTab(this)">Populer</span><span data-t="new" onclick="filterTab(this)">Baru</span><span data-t="star" onclick="filterTab(this)">Bintang</span><span onclick="filterTab(this)">PK</span><span onclick="filterTab(this)">Party</span></div>
 <div class="langrow"><button class="active" data-lang="id" onclick="setLang('id',this)">🇮🇩 ID</button><button data-lang="en" onclick="setLang('en',this)">🇺🇸 EN</button><button data-lang="cn" onclick="setLang('cn',this)">🇨🇳 CN</button><button data-lang="my" onclick="setLang('my',this)">🇲🇾 MY</button><span style="margin-left:auto;font-weight:800">🪙 <span id="myCoin">0</span> <span data-t="coin">Koin</span></span></div>
-<div class="banner" onclick="show('bos')"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80"><div class="banner-txt"><b data-t="beAgent">Jadi Agen MIMI Pontianak!</b><p data-t="beAgentSub">Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto</p></div></div>
-<div class="banner" onclick="show('wisata')"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80"><div class="banner-txt"><b data-t="hostWanted">Host Sedang Dicari!</b><p data-t="hostWantedSub">Gabung di Pontianak Live, Mulai Perjalanan Live Streaming yang Seru!</p></div></div>
-<div style="display:flex;gap:8px;margin:8px 0;overflow-x:auto"><button onclick="show('wisata')" style="padding:8px 14px;border-radius:20px;border:1px solid #eee;background:#fff">🌴 <span data-t="wisata">Wisata</span></button><button onclick="show('game')" style="padding:8px 14px;border-radius:20px;border:1px solid #eee;background:#fff">🎮 <span data-t="game">Game</span></button><button onclick="show('kuliner')" style="padding:8px 14px;border-radius:20px;border:1px solid #eee;background:#fff">🍜 <span data-t="kuliner">Kuliner</span></button><button onclick="show('square')" style="padding:8px 14px;border-radius:20px;border:1px solid #eee;background:#fff">🏆 <span data-t="rank">Ranking</span></button></div>
+<div class="banner" onclick="show('bos')"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80"><div class="banner-txt"><b data-t="beAgent">Jadi Agen PontiBerteman!</b><p data-t="beAgentSub">Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto</p></div></div>
+<div class="banner" onclick="show('wisata')"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80"><div class="banner-txt"><b data-t="hostWanted">Host Sedang Dicari!</b><p data-t="hostWantedSub">Gabung di PontiBerteman, Mulai Perjalanan Live Streaming yang Seru!</p></div></div>
+<div class="quick-row"><button onclick="show('wisata')">🌴 <span data-t="wisata">Wisata</span></button><button onclick="show('game')">🎮 <span data-t="game">Game</span></button><button onclick="show('kuliner')">🍜 <span data-t="kuliner">Kuliner</span></button><button onclick="show('square')">🏆 <span data-t="rank">Ranking</span></button><button onclick="show('pesan')">💬 <span data-t="message">Pesan</span></button><button onclick="show('profil')">👤 <span data-t="profile">Profil</span></button></div>
 <div class="grid2">
 <div class="live-card" onclick="openLive('Sari Pontianak','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80"><span class="live-badge">📶 Live</span><span class="live-view">👁 9 rb</span><div class="live-name">BT & Tanya2..</div></div>
 <div class="live-card" onclick="openLive('Andi Pontianak','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80')"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"><span class="live-badge">📶 Live</span><span class="live-view">👁 6,15 rb</span><div class="live-name">PASUKAN KEMPI..</div></div>
@@ -82,12 +85,14 @@ input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;
 <div class="live-card" onclick="openLive('Rina Mempawah','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80')"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"><span class="live-badge">📶 Live</span><span class="live-view">👁 540</span><div class="live-name">Check-in masuk sini</div></div>
 <div class="live-card" onclick="openLive('Putri Singkawang','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80')"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80"><span class="live-badge">📶 Live</span><span class="live-view">👁 6,1 rb</span><div class="live-name">💫 MANAGEMENT</div></div>
 </div>
+<div class="card" onclick="show('bos')"><h3>👑 <span data-t="forBoss">Buat Bos Noviarto</span></h3><p data-t="bossDesc">Terima Host, ACC Koin, Laporan 30% / 70%</p><button class="btn green" onclick="event.stopPropagation();show('bos')"><span data-t="admin">Masuk Admin Bos</span></button></div>
+<div class="card" onclick="buyCoin(50)"><h3>🪙 <span data-t="buyCoin">Beli Koin</span></h3><p>50 <span data-t="coin">Koin</span> = Rp 50.000 • 100 <span data-t="coin">Koin</span> = Rp 100.000</p><button class="btn gold" onclick="event.stopPropagation();buyCoin(50)"><span data-t="buy">Beli</span> 50 <span data-t="coin">Koin</span></button><button class="btn gold" onclick="event.stopPropagation();buyCoin(100)"><span data-t="buy">Beli</span> 100 <span data-t="coin">Koin</span></button></div>
 </div>
 
 <div id="p-live" class="page">
 <div class="live-wrap" id="liveWrap" style="display:none">
 <div class="live-video"><img id="liveImg" src=""></div>
-<div class="live-top"><div><span style="background:#ff2d55;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800">🔴 LIVE</span></div><div style="background:rgba(0,0,0,.6);padding:5px 10px;border-radius:20px;font-size:12px">👁 9 rb • <span onclick="closeLive()">✕ Tutup</span></div></div>
+<div class="live-top"><div><span style="background:#ff2d55;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800">🔴 LIVE</span></div><div style="background:rgba(0,0,0,.6);padding:5px 10px;border-radius:20px;font-size:12px">👁 9 rb • <button onclick="closeLive()" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer">✕ Tutup</button></div></div>
 <div class="live-host"><b style="font-size:19px" id="liveName">Sari Pontianak ❤️</b><p style="font-size:13px">📍 Pontianak Kota • Wisata & Games</p></div>
 <div class="live-gift"><button onclick="gift('🌹')">🌹</button><button onclick="gift('💎')">💎</button><button onclick="gift('🚗')">🚗</button><button onclick="gift('🏰')">🏰</button></div>
 <div class="live-bottom"><div><span class="comment"><b>Budi:</b> Halo kak!</span></div><div class="live-actions"><button style="background:#fff" onclick="showToast('Komentar dikirim!')">💬 <span data-t="comment">Komentar</span></button><button style="background:#ffd700" onclick="gift('🌹')">🎁 Gift</button><button style="background:#ff2d55;color:#fff" onclick="showToast('Video Call - 50 Koin')">📹 Video Call</button></div></div>
@@ -97,25 +102,29 @@ input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;
 
 <div id="p-square" class="page">
 <h2 style="padding:10px 0">Square</h2>
-<div class="card" style="background:linear-gradient(135deg,#ff8fab,#f9a8d4)"><h3 style="color:#fff" data-t="points">Poin Didapat 💰</h3><h2 style="color:#fff;font-size:36px">0</h2><button style="background:#ff2d55;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:800" data-t="doTask">Kerjakan Tugas</button></div>
-<div class="card" style="background:linear-gradient(135deg,#fb923c,#fde68a)"><b data-t="recruit">Rekrut Agensi</b><p data-t="recruitSub">Semakin tinggi hasil, makin besar hadiah. - Bos Noviarto</p></div>
+<div class="card" onclick="showToast('Tugas: Nonton Live 10 menit dapat 50 Koin!')" style="background:linear-gradient(135deg,#ff8fab,#f9a8d4)"><h3 style="color:#fff" data-t="points">Poin Didapat 💰</h3><h2 style="color:#fff;font-size:36px">0</h2><button class="btn pink" onclick="event.stopPropagation();showToast('Tugas dimulai! Nonton Live dapat Koin!')" data-t="doTask">Kerjakan Tugas</button></div>
+<div class="card" onclick="show('bos')" style="background:linear-gradient(135deg,#fb923c,#fde68a)"><b data-t="recruit">Rekrut Agensi</b><p data-t="recruitSub">Semakin tinggi hasil, makin besar hadiah. - Bos Noviarto</p><button class="btn gold" onclick="event.stopPropagation();show('bos')">Masuk Agensi</button></div>
 <h2 style="margin:10px 0" data-t="rank">Ranking</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="rank-card" style="background:#fdf2f8"><b style="color:#ec4899" data-t="charmRank">Ranking Charm</b><p style="margin-top:8px">🥇 Sari - 15.755.212 P<br>🥈 Dewi - 7.590.415 P<br>🥉 Rina - 5.007.805 P</p></div>
-<div class="rank-card" style="background:#fff7ed"><b style="color:#f97316" data-t="sultanRank">Ranking Sultan</b><p style="margin-top:8px">🥇 Budi - 60.894 💎<br>🥈 Andi - 54.857 💎<br>🥉 Cinta - 35.658 💎</p></div>
+<div class="rank-card" style="background:#fdf2f8" onclick="showToast('Ranking Charm - Sari No.1!')"><b style="color:#ec4899" data-t="charmRank">Ranking Charm</b><p style="margin-top:8px">🥇 Sari - 15.755.212 P<br>🥈 Dewi - 7.590.415 P<br>🥉 Rina - 5.007.805 P</p><button class="btn pink" onclick="event.stopPropagation();showToast('Lihat Semua Ranking Charm!')">Lihat Semua</button></div>
+<div class="rank-card" style="background:#fff7ed" onclick="showToast('Ranking Sultan - Budi No.1!')"><b style="color:#f97316" data-t="sultanRank">Ranking Sultan</b><p style="margin-top:8px">🥇 Budi - 60.894 💎<br>🥈 Andi - 54.857 💎<br>🥉 Cinta - 35.658 💎</p><button class="btn gold" onclick="event.stopPropagation();showToast('Lihat Semua Ranking Sultan!')">Lihat Semua</button></div>
 </div>
 <div class="card"><h3 data-t="taskGift">Hadiah Tugas</h3><p><b data-t="inviteTask">Tugas Undang</b><br><span data-t="inviteSub">Teman Siaran, Raih Hadiah</span><br><b style="color:#ff2d55">+190.000 🪙</b></p><button class="btn purple" onclick="showToast('Link Undang Disalin!')" data-t="invite">Undang</button></div>
 <div class="card"><h3>🌴 <span data-t="wisata">Wisata</span> Kalbar</h3><button class="btn blue" onclick="show('wisata')"><span data-t="see">Lihat</span> <span data-t="wisata">Wisata</span> Kalbar</button></div>
+<div class="card"><h3>🍜 <span data-t="kuliner">Kuliner</span></h3><button class="btn pink" onclick="show('kuliner')"><span data-t="see">Lihat</span> <span data-t="kuliner">Kuliner</span></button></div>
+<div class="card"><h3>🎮 <span data-t="game">Game</span></h3><button class="btn purple" onclick="show('game')"><span data-t="play">Main</span> <span data-t="game">Game</span></button></div>
 </div>
 
 <div id="p-wisata" class="page">
 <h2 style="padding:10px 0">🌴 <span data-t="wisata">Wisata</span> Kalbar</h2>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80','Pantai Kijing - Mempawah','Pantai pasir putih, sunset terbaik Kalbar. HTM Rp 10.000')"><img class="wimg" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80"><b>🏖️ Pantai Kijing - Mempawah</b><p>Pantai pasir putih, sunset terbaik Kalbar. HTM Rp 10.000</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80','Tugu Khatulistiwa - Pontianak','Ikon Pontianak, garis 0 derajat. Gratis!')"><img class="wimg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"><b>🌉 Tugu Khatulistiwa - Pontianak</b><p>Ikon Pontianak, garis khatulistiwa 0 derajat. Gratis!</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1439066615861-d1af74d9f4d2?w=1200&q=80','Danau Sentarum - Kapuas Hulu','Danau musiman, ikan arwana.')"><img class="wimg" src="https://images.unsplash.com/photo-1439066615861-d1af74d9f4d2?w=800&q=80"><b>🏞️ Danau Sentarum - Kapuas Hulu</b><p>Danau musiman, ikan arwana, hutan rawa.</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80','Keraton Kadriah - Pontianak','Keraton Melayu Pontianak.')"><img class="wimg" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80"><b>🏛️ Keraton Kadriah - Pontianak</b><p>Keraton Melayu Pontianak, sejarah Kesultanan.</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80','Bukit Kelam - Sintang','Batu monolit terbesar!')"><img class="wimg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80"><b>🌿 Bukit Kelam - Sintang</b><p>Batu monolit terbesar, hiking, view Sintang!</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=1200&q=80','Pulau Randayan - Bengkayang','Snorkeling, pasir putih!')"><img class="wimg" src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=800&q=80"><b>🏝️ Pulau Randayan - Bengkayang</b><p>Snorkeling, pasir putih, air jernih. Naik boat dari Singkawang!</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80','Pantai Kijing - Mempawah','Pantai pasir putih, sunset terbaik Kalbar. HTM Rp 10.000')"><img class="wimg" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80"><b>🏖️ Pantai Kijing - Mempawah</b><p>Pantai pasir putih, sunset terbaik Kalbar. HTM Rp 10.000</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80','Pantai Kijing - Mempawah','Pantai pasir putih, sunset terbaik Kalbar. HTM Rp 10.000')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80','Tugu Khatulistiwa - Pontianak','Ikon Pontianak, garis 0 derajat. Gratis!')"><img class="wimg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"><b>🌉 Tugu Khatulistiwa - Pontianak</b><p>Ikon Pontianak, garis khatulistiwa 0 derajat. Gratis!</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80','Tugu Khatulistiwa - Pontianak','Ikon Pontianak, garis 0 derajat. Gratis!')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1439066615861-d1af74d9f4d2?w=1200&q=80','Danau Sentarum - Kapuas Hulu','Danau musiman, ikan arwana.')"><img class="wimg" src="https://images.unsplash.com/photo-1439066615861-d1af74d9f4d2?w=800&q=80"><b>🏞️ Danau Sentarum - Kapuas Hulu</b><p>Danau musiman, ikan arwana, hutan rawa.</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1439066615861-d1af74d9f4d2?w=1200&q=80','Danau Sentarum - Kapuas Hulu','Danau musiman, ikan arwana.')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80','Keraton Kadriah - Pontianak','Keraton Melayu Pontianak.')"><img class="wimg" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80"><b>🏛️ Keraton Kadriah - Pontianak</b><p>Keraton Melayu Pontianak, sejarah Kesultanan.</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80','Keraton Kadriah - Pontianak','Keraton Melayu Pontianak.')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80','Bukit Kelam - Sintang','Batu monolit terbesar!')"><img class="wimg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80"><b>🌿 Bukit Kelam - Sintang</b><p>Batu monolit terbesar, hiking, view Sintang!</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80','Bukit Kelam - Sintang','Batu monolit terbesar!')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=1200&q=80','Pulau Randayan - Bengkayang','Snorkeling, pasir putih!')"><img class="wimg" src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=800&q=80"><b>🏝️ Pulau Randayan - Bengkayang</b><p>Snorkeling, pasir putih, air jernih. Naik boat dari Singkawang!</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=1200&q=80','Pulau Randayan - Bengkayang','Snorkeling, pasir putih!')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card"><b>🕌 Masjid Jami Pontianak</b><p>Masjid tertua Pontianak, arsitektur Melayu.</p><button class="btn blue" onclick="showToast('Masjid Jami - Pontianak Kota')">Lihat Lokasi</button></div>
+<div class="card"><b>🌳 Taman Alun Kapuas</b><p>Nongkrong pinggir Kapuas, kuliner malam, lampu kota.</p><button class="btn blue" onclick="showToast('Alun Kapuas - Ramai malam minggu!')">Lihat Lokasi</button></div>
 </div>
 
 <div id="p-game" class="page">
@@ -124,39 +133,52 @@ input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;
 <div class="game-box"><h3>🎡 RODA PUTAR</h3><h2 id="rodaRes">🎡 ???</h2><p id="rodaMsg">Putar roda, dapat hadiah acak!</p><button class="btn pink" onclick="spinRoda()">🎡 PUTAR</button></div>
 <div class="game-box"><h3>🔢 TEBAK ANGKA 1-10</h3><input id="tebakIn" type="number" placeholder="Tebak 1-10"><button class="btn green" onclick="tebak()">TEBAK!</button><p id="tebakMsg"></p></div>
 <div class="game-box"><h3>🎲 DADU</h3><h2 id="daduRes">🎲 ?</h2><button class="btn blue" onclick="lemparDadu()">🎲 LEMPAR DADU</button></div>
+<div class="card"><h3>🏆 Leaderboard Game</h3><p>1. Budi - 120 Koin 🥇<br>2. Andi - 90 Koin 🥈<br>3. Sari - 75 Koin 🥉</p><button class="btn purple" onclick="showToast('Leaderboard Game - Kamu di urutan 10!')">Lihat Semua</button></div>
 </div>
 
 <div id="p-kuliner" class="page">
 <h2 style="padding:10px 0">🍜 <span data-t="kuliner">Kuliner</span> Pontianak</h2>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1200&q=80','Chai Kue - Pontianak','Chai kue bengkoang, ebi, kucai. Rp 10.000')"><img class="wimg" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80"><b>🥟 Chai Kue - Pontianak</b><p>Chai kue bengkoang, ebi, kucai. Rp 10.000</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&q=80','Bubur Pedas - Sambas','Bubur pedas khas Sambas.')"><img class="wimg" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80"><b>🍚 Bubur Pedas - Sambas</b><p>Bubur pedas khas Sambas, sayur pakis, teri.</p><button class="btn blue">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
-<div class="card"><b>🍜 Mie Tiaw - Pontianak</b><p>Mie tiaw goreng / kuah, khas Pontianak.</p></div>
-<div class="card"><b>🥞 Bingke Berendam</b><p>Kue bingke manis, oleh-oleh wajib!</p></div>
-<div class="card"><b>☕ Kopi Pontianak</b><p>Kopi hitam Pontianak, Jl. Pattimura</p></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1200&q=80','Chai Kue - Pontianak','Chai kue bengkoang, ebi, kucai. Rp 10.000')"><img class="wimg" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80"><b>🥟 Chai Kue - Pontianak</b><p>Chai kue bengkoang, ebi, kucai. Rp 10.000</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1200&q=80','Chai Kue - Pontianak','Chai kue bengkoang, ebi, kucai. Rp 10.000')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card" onclick="openPhoto('https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&q=80','Bubur Pedas - Sambas','Bubur pedas khas Sambas.')"><img class="wimg" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80"><b>🍚 Bubur Pedas - Sambas</b><p>Bubur pedas khas Sambas, sayur pakis, teri.</p><button class="btn blue" onclick="event.stopPropagation();openPhoto('https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&q=80','Bubur Pedas - Sambas','Bubur pedas khas Sambas.')">📸 <span data-t="seeBig">Klik Buat Liat Gambar Gede</span></button></div>
+<div class="card"><b>🍜 Mie Tiaw - Pontianak</b><p>Mie tiaw goreng / kuah, khas Pontianak.</p><button class="btn pink" onclick="showToast('Mie Tiaw - Pontianak Kota')">Lihat Lokasi</button></div>
+<div class="card"><b>🥞 Bingke Berendam</b><p>Kue bingke manis, oleh-oleh wajib!</p><button class="btn pink" onclick="showToast('Bingke Berendam - Oleh-oleh Pontianak')">Lihat Lokasi</button></div>
+<div class="card"><b>☕ Kopi Pontianak</b><p>Kopi hitam Pontianak, Jl. Pattimura</p><button class="btn pink" onclick="showToast('Warkop - Jl. Pattimura Pontianak')">Lihat Lokasi</button></div>
 </div>
 
 <div id="p-pesan" class="page">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><h2 style="font-size:24px" data-t="message">Pesan</h2><span>☰</span></div>
-<div class="msg-row"><div class="msg-ava" style="background:#c4b5fd">🔔</div><div style="flex:1"><b data-t="sysNotif">Notifikasi Sistem</b><p style="color:#888;font-size:13px">Selamat! Kamu telah menyelesa...</p></div><div><span style="background:#ff2d55;color:#fff;padding:2px 8px;border-radius:50%;font-size:12px">3</span></div></div>
-<div class="msg-row"><div class="msg-ava" style="background:#fda4af">💰</div><div style="flex:1"><b data-t="incomeAsst">Asisten Pendapatan Mimi</b><p style="color:#888;font-size:13px">Pendapatan kamu hari ini Rp 0</p></div></div>
-<div class="msg-row"><div class="msg-ava" style="background:#e9d5ff">🐱</div><div style="flex:1"><b data-t="actNotif">Notifikasi Aktivitas</b><p style="color:#888;font-size:13px">Ada yang nonton live kamu!</p></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><h2 style="font-size:24px" data-t="message">Pesan</h2><button onclick="showToast('Menu Pesan!')" style="background:none;border:none;font-size:22px;cursor:pointer">☰</button></div>
+<div class="msg-row" onclick="showToast('Notifikasi Sistem: Selamat! Kamu dapat 50 Koin!')"><div class="msg-ava" style="background:#c4b5fd">🔔</div><div style="flex:1"><b data-t="sysNotif">Notifikasi Sistem</b><p style="color:#888;font-size:13px">Selamat! Kamu telah menyelesa...</p></div><div><span style="background:#ff2d55;color:#fff;padding:2px 8px;border-radius:50%;font-size:12px">3</span></div></div>
+<div class="msg-row" onclick="showToast('Pendapatan kamu hari ini Rp 0 - Nonton Live dulu!')"><div class="msg-ava" style="background:#fda4af">💰</div><div style="flex:1"><b data-t="incomeAsst">Asisten Pendapatan PontiBerteman</b><p style="color:#888;font-size:13px">Pendapatan kamu hari ini Rp 0</p></div></div>
+<div class="msg-row" onclick="showToast('Ada yang nonton live kamu!')"><div class="msg-ava" style="background:#e9d5ff">🐱</div><div style="flex:1"><b data-t="actNotif">Notifikasi Aktivitas</b><p style="color:#888;font-size:13px">Ada yang nonton live kamu!</p></div></div>
+<div class="msg-row" onclick="showToast('Dekorasi baru tersedia!')"><div class="msg-ava" style="background:#5eead4">🛍️</div><div style="flex:1"><b>Asisten Dekorasi</b><p style="color:#888;font-size:13px">Dekorasi baru tersedia!</p></div></div>
 </div>
 
 <div id="p-profil" class="page">
-<div style="display:flex;justify-content:flex-end;gap:16px;font-size:22px;padding:6px 0">✏️ ⚙️</div>
-<div class="prof-head"><div class="prof-ava">Y</div><div><h2>Ypser</h2><p>ID 11083619 📋</p></div><span style="margin-left:auto;font-size:22px">></span></div>
-<div style="display:flex;justify-content:space-around;text-align:center;padding:14px 0"><div><b style="font-size:20px">0</b><p style="color:#888" data-t="friends">Teman</p></div><div><b style="font-size:20px">0</b><p style="color:#888" data-t="fav">Favorit</p></div><div><b style="font-size:20px">0</b><p style="color:#888" data-t="fans">Penggemar</p></div><div><b style="font-size:20px">0</b><p style="color:#888" data-t="visitors">Pengunjung</p></div></div>
-<div class="vip-banner"><b data-t="vip">💎 Buka VIP untuk dapatkan koin harian...</b><span>></span></div>
-<div class="two-grid"><div style="background:linear-gradient(135deg,#a855f7,#6366f1)"><b style="font-size:22px">0</b><p>Berlian 💎</p></div><div style="background:linear-gradient(135deg,#f59e0b,#f97316)"><b style="font-size:22px">0</b><p data-t="points">Poin ⭐</p></div></div>
-<div class="card" style="background:linear-gradient(135deg,#fdba74,#fde68a)"><b data-t="recruit">Rekrut Agensi</b><p data-t="recruitSub">Semakin tinggi hasil, makin besar hadiah.</p></div>
-<div class="menu-grid"><div><span>🎁</span><span data-t="giftMenu">Hadiah</span></div><div><span>🏆</span><span data-t="rank">Ranking</span></div><div><span>✉️</span><span data-t="invite">Undang</span></div><div><span>🛍️</span><span data-t="shop">Toko</span></div><div><span>👑</span>Level</div><div><span>💖</span>Guardian</div><div><span>💞</span>Klub</div><div><span onclick="show('bos')">👑</span>Bos</div></div>
-<div class="card"><p>💰 Dompet - <span data-t="coin">Koin</span>: <span id="pCoin2">0</span></p><input id="newName" placeholder="Ganti Nama - misal Noviarto"><button class="btn pink" onclick="changeName()">Simpan Profil</button><button class="btn gold" onclick="buyCoin(50)"><span data-t="buy">Beli</span> 50 <span data-t="coin">Koin</span></button><button class="btn green" onclick="showToast('Daftar Host Berhasil!')">🎥 <span data-t="beHost">Daftar Jadi Host</span></button></div>
+<div style="display:flex;justify-content:flex-end;gap:16px;font-size:22px;padding:6px 0"><button onclick="showToast('Edit Profil!')" style="background:none;border:none;font-size:22px;cursor:pointer">✏️</button><button onclick="showToast('Pengaturan!')" style="background:none;border:none;font-size:22px;cursor:pointer">⚙️</button></div>
+<div class="prof-head"><div class="prof-ava">Y</div><div><h2>Ypser</h2><p>ID 11083619 📋</p></div><button onclick="showToast('Lihat Profil Lengkap!')" style="margin-left:auto;background:none;border:none;font-size:22px;cursor:pointer">></button></div>
+<div style="display:flex;justify-content:space-around;text-align:center;padding:14px 0"><div onclick="showToast('Teman: 0 - Undang teman!')"><b style="font-size:20px">0</b><p style="color:#888" data-t="friends">Teman</p></div><div onclick="showToast('Favorit: 0')"><b style="font-size:20px">0</b><p style="color:#888" data-t="fav">Favorit</p></div><div onclick="showToast('Penggemar: 0')"><b style="font-size:20px">0</b><p style="color:#888" data-t="fans">Penggemar</p></div><div onclick="showToast('Pengunjung: 0')"><b style="font-size:20px">0</b><p style="color:#888" data-t="visitors">Pengunjung</p></div></div>
+<div class="vip-banner" onclick="showToast('Buka VIP dapat Koin harian!')"><b data-t="vip">💎 Buka VIP untuk dapatkan koin harian...</b><span>></span></div>
+<div class="two-grid"><div style="background:linear-gradient(135deg,#a855f7,#6366f1)" onclick="showToast('Berlian: 0 - Beli Berlian di Toko!')"><b style="font-size:22px">0</b><p>Berlian 💎</p></div><div style="background:linear-gradient(135deg,#f59e0b,#f97316)" onclick="showToast('Poin: 0 - Kerjakan Tugas!')"><b style="font-size:22px">0</b><p><span data-t="points">Poin</span> ⭐</p></div></div>
+<div class="card" style="background:linear-gradient(135deg,#fdba74,#fde68a)" onclick="show('bos')"><b data-t="recruit">Rekrut Agensi</b><p data-t="recruitSub">Semakin tinggi hasil, makin besar hadiah.</p><button class="btn gold" onclick="event.stopPropagation();show('bos')">Masuk Agensi</button></div>
+<div class="menu-grid">
+<button onclick="showToast('Hadiah: Kamu dapat 0 Hadiah - Nonton Live dulu!')"><span>🎁</span><span data-t="giftMenu">Hadiah</span></button>
+<button onclick="show('square')"><span>🏆</span><span data-t="rank">Ranking</span></button>
+<button onclick="showToast('Link Undang Disalin!')"><span>✉️</span><span data-t="invite">Undang</span></button>
+<button onclick="showToast('Toko: Gift Mawar 5 Koin, Berlian 20 Koin!')"><span>🛍️</span><span data-t="shop">Toko</span></button>
+<button onclick="showToast('Level Kamu: Level 1 - Nonton Live naik Level!')"><span>👑</span>Level</button>
+<button onclick="showToast('Guardian: Belum ada Guardian!')"><span>💖</span>Guardian</button>
+<button onclick="showToast('Klub: Gabung Klub Pontianak!')"><span>💞</span>Klub</button>
+<button onclick="show('bos')"><span>👑</span>Bos</button>
+</div>
+<div class="card"><p>💰 Dompet - <span data-t="coin">Koin</span>: <span id="pCoin2">0</span></p><input id="newName" placeholder="Ganti Nama - misal Noviarto"><button class="btn pink" onclick="changeName()">Simpan Profil</button><button class="btn gold" onclick="buyCoin(50)"><span data-t="buy">Beli</span> 50 <span data-t="coin">Koin</span></button><button class="btn green" onclick="showToast('Daftar Host Berhasil! Tunggu ACC Bos!')">🎥 <span data-t="beHost">Daftar Jadi Host</span></button><button class="btn dark" onclick="showToast('Kamu Logout!')">Logout</button></div>
 </div>
 
 <div id="p-bos" class="page">
-<div class="card"><h3>👑 Admin Bos - Noviarto</h3><button class="btn green" onclick="showToast('Semua Koin di-ACC!')">ACC Semua Koin ✅</button></div>
-<div class="card"><h3>📊 Laporan Bos</h3><p>Koin Terjual: 0<br>Bos 30%: Rp 0<br>Host 70%: Rp 0</p></div>
-<div class="card"><h3>💰 Dompet Host</h3><p><span data-t="coin">Koin</span>: <span id="dompetKoin">0</span></p><input placeholder="Nomor DANA Kamu"><input placeholder="Nama DANA Kamu"><button class="btn green" onclick="showToast('Tarik ke DANA!')">Tarik ke DANA</button></div>
+<div class="card"><h3>👑 Admin Bos - Noviarto</h3><p>Pesanan Koin: Belum ada</p><button class="btn green" onclick="showToast('Semua Koin di-ACC!')">ACC Semua Koin ✅</button></div>
+<div class="card"><h3>📊 Laporan Bos</h3><p>Koin Terjual: 0<br>Bos 30%: Rp 0<br>Host 70%: Rp 0</p><button class="btn blue" onclick="showToast('Laporan Bos: Hari ini 0 Koin')">Lihat Laporan Lengkap</button></div>
+<div class="card"><h3>👥 Kelola Host</h3><button class="btn pink" onclick="showToast('Host Baru Diterima!')">Terima Host Baru</button><button class="btn dark" onclick="showToast('Host Nakal Diblokir!')">Blokir Host Nakal</button></div>
+<div class="card"><h3>💰 Dompet Host</h3><p><span data-t="coin">Koin</span>: <span id="dompetKoin">0</span></p><input placeholder="Nomor DANA Kamu"><input placeholder="Nama DANA Kamu"><button class="btn green" onclick="showToast('Tarik ke DANA! Tunggu 1x24 jam!')">Tarik ke DANA</button></div>
+<div class="card"><h3>📜 Riwayat Tarik</h3><p>Belum ada penarikan.</p><button class="btn dark" onclick="showToast('Riwayat: Belum ada penarikan')">Lihat Riwayat</button></div>
 </div>
 
 <div class="bottom">
@@ -170,19 +192,13 @@ input,textarea{width:100%;padding:11px;border:1px solid #eee;border-radius:12px;
 <script>
 let coin=0;
 const LANG={
-id:{following:'Mengikuti',popular:'Populer',new:'Baru',star:'Bintang',coin:'Koin',beAgent:'Jadi Agen MIMI Pontianak!',beAgentSub:'Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto',hostWanted:'Host Sedang Dicari!',hostWantedSub:'Gabung di Pontianak Live, Mulai Perjalanan Live Streaming yang Seru!',wisata:'Wisata',game:'Game',kuliner:'Kuliner',rank:'Ranking',comment:'Komentar',clickHost:'Klik foto host di Home buat nonton!',backHome:'Balik ke Home',points:'Poin Didapat 💰',doTask:'Kerjakan Tugas',recruit:'Rekrut Agensi',recruitSub:'Semakin tinggi hasil, makin besar hadiah. - Bos Noviarto',charmRank:'Ranking Charm',sultanRank:'Ranking Sultan',taskGift:'Hadiah Tugas',inviteTask:'Tugas Undang',inviteSub:'Teman Siaran, Raih Hadiah',invite:'Undang',see:'Lihat',seeBig:'Klik Buat Liat Gambar Gede',message:'Pesan',sysNotif:'Notifikasi Sistem',incomeAsst:'Asisten Pendapatan Mimi',actNotif:'Notifikasi Aktivitas',friends:'Teman',fav:'Favorit',fans:'Penggemar',visitors:'Pengunjung',vip:'💎 Buka VIP untuk dapatkan koin harian...',giftMenu:'Hadiah',shop:'Toko',buy:'Beli',beHost:'Daftar Jadi Host',profile:'Profil'},
-en:{following:'Following',popular:'Popular',new:'New',star:'Stars',coin:'Coins',beAgent:'Become MIMI Agent Pontianak!',beAgentSub:'Unlock more exclusive missions and benefits • Boss Noviarto',hostWanted:'Hosts Wanted!',hostWantedSub:'Join Pontianak Live, Start Your Fun Live Streaming Journey!',wisata:'Tourism',game:'Games',kuliner:'Culinary',rank:'Ranking',comment:'Comment',clickHost:'Click host photo on Home to watch!',backHome:'Back to Home',points:'Points Earned 💰',doTask:'Do Tasks',recruit:'Recruit Agency',recruitSub:'Higher results, bigger rewards. - Boss Noviarto',charmRank:'Charm Ranking',sultanRank:'Sultan Ranking',taskGift:'Task Rewards',inviteTask:'Invite Task',inviteSub:'Invite Stream Friends, Get Rewards',invite:'Invite',see:'View',seeBig:'Click To See Big Image',message:'Messages',sysNotif:'System Notification',incomeAsst:'Mimi Income Assistant',actNotif:'Activity Notification',friends:'Friends',fav:'Favorites',fans:'Fans',visitors:'Visitors',vip:'💎 Open VIP to get daily coins...',giftMenu:'Gifts',shop:'Shop',buy:'Buy',beHost:'Become Host',profile:'Profile'},
-cn:{following:'关注',popular:'热门',new:'最新',star:'明星',coin:'金币',beAgent:'成为坤甸 MIMI 代理!',beAgentSub:'解锁更多专属任务和福利 • 老板 Noviarto',hostWanted:'招募主播!',hostWantedSub:'加入坤甸直播, 开始有趣的直播之旅!',wisata:'旅游',game:'游戏',kuliner:'美食',rank:'排名',comment:'评论',clickHost:'点击主页主播照片观看!',backHome:'回主页',points:'获得积分 💰',doTask:'做任务',recruit:'招募机构',recruitSub:'成绩越高, 奖励越大 - 老板 Noviarto',charmRank:'魅力榜',sultanRank:'土豪榜',taskGift:'任务奖励',inviteTask:'邀请任务',inviteSub:'邀请主播朋友, 获得奖励',invite:'邀请',see:'查看',seeBig:'点击看大图',message:'消息',sysNotif:'系统通知',incomeAsst:'Mimi 收入助手',actNotif:'活动通知',friends:'朋友',fav:'收藏',fans:'粉丝',visitors:'访客',vip:'💎 开通 VIP 获取每日金币...',giftMenu:'礼物',shop:'商店',buy:'买',beHost:'成为主播',profile:'个人'},
-my:{following:'Mengikuti',popular:'Popular',new:'Baru',star:'Bintang',coin:'Koin',beAgent:'Jadi Ejen MIMI Pontianak!',beAgentSub:'Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto',hostWanted:'Host Dicari!',hostWantedSub:'Sertai Pontianak Live, Mula Perjalanan Live Streaming Yang Seronok!',wisata:'Pelancongan',game:'Permainan',kuliner:'Kuliner',rank:'Ranking',comment:'Komen',clickHost:'Klik foto host di Home untuk tonton!',backHome:'Balik ke Home',points:'Mata Diperolehi 💰',doTask:'Buat Tugasan',recruit:'Rekrut Agensi',recruitSub:'Semakin tinggi hasil, semakin besar hadiah. - Bos Noviarto',charmRank:'Ranking Charm',sultanRank:'Ranking Sultan',taskGift:'Hadiah Tugasan',inviteTask:'Tugasan Jemput',inviteSub:'Jemput Kawan Siaran, Raih Hadiah',invite:'Jemput',see:'Lihat',seeBig:'Klik Untuk Gambar Besar',message:'Mesej',sysNotif:'Notifikasi Sistem',incomeAsst:'Pembantu Pendapatan Mimi',actNotif:'Notifikasi Aktiviti',friends:'Kawan',fav:'Kegemaran',fans:'Peminat',visitors:'Pelawat',vip:'💎 Buka VIP untuk dapatkan syiling harian...',giftMenu:'Hadiah',shop:'Kedai',buy:'Beli',beHost:'Daftar Jadi Host',profile:'Profil'}
+id:{following:'Mengikuti',popular:'Populer',new:'Baru',star:'Bintang',coin:'Koin',beAgent:'Jadi Agen PontiBerteman!',beAgentSub:'Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto',hostWanted:'Host Sedang Dicari!',hostWantedSub:'Gabung di PontiBerteman, Mulai Perjalanan Live Streaming yang Seru!',wisata:'Wisata',game:'Game',kuliner:'Kuliner',rank:'Ranking',comment:'Komentar',clickHost:'Klik foto host di Home buat nonton!',backHome:'Balik ke Home',points:'Poin Didapat 💰',doTask:'Kerjakan Tugas',recruit:'Rekrut Agensi',recruitSub:'Semakin tinggi hasil, makin besar hadiah. - Bos Noviarto',charmRank:'Ranking Charm',sultanRank:'Ranking Sultan',taskGift:'Hadiah Tugas',inviteTask:'Tugas Undang',inviteSub:'Teman Siaran, Raih Hadiah',invite:'Undang',see:'Lihat',seeBig:'Klik Buat Liat Gambar Gede',message:'Pesan',sysNotif:'Notifikasi Sistem',incomeAsst:'Asisten Pendapatan PontiBerteman',actNotif:'Notifikasi Aktivitas',friends:'Teman',fav:'Favorit',fans:'Penggemar',visitors:'Pengunjung',vip:'💎 Buka VIP untuk dapatkan koin harian...',giftMenu:'Hadiah',shop:'Toko',buy:'Beli',beHost:'Daftar Jadi Host',profile:'Profil',forBoss:'Buat Bos Noviarto',bossDesc:'Terima Host, ACC Koin, Laporan 30% / 70%',admin:'Masuk Admin Bos',buyCoin:'Beli Koin',play:'Main'},
+en:{following:'Following',popular:'Popular',new:'New',star:'Stars',coin:'Coins',beAgent:'Become PontiBerteman Agent!',beAgentSub:'Unlock more exclusive missions and benefits • Boss Noviarto',hostWanted:'Hosts Wanted!',hostWantedSub:'Join PontiBerteman, Start Your Fun Live Streaming Journey!',wisata:'Tourism',game:'Games',kuliner:'Culinary',rank:'Ranking',comment:'Comment',clickHost:'Click host photo on Home to watch!',backHome:'Back to Home',points:'Points Earned 💰',doTask:'Do Tasks',recruit:'Recruit Agency',recruitSub:'Higher results, bigger rewards. - Boss Noviarto',charmRank:'Charm Ranking',sultanRank:'Sultan Ranking',taskGift:'Task Rewards',inviteTask:'Invite Task',inviteSub:'Invite Stream Friends, Get Rewards',invite:'Invite',see:'View',seeBig:'Click To See Big Image',message:'Messages',sysNotif:'System Notification',incomeAsst:'PontiBerteman Income Assistant',actNotif:'Activity Notification',friends:'Friends',fav:'Favorites',fans:'Fans',visitors:'Visitors',vip:'💎 Open VIP to get daily coins...',giftMenu:'Gifts',shop:'Shop',buy:'Buy',beHost:'Become Host',profile:'Profile',forBoss:'For Boss Noviarto',bossDesc:'Accept Hosts, Approve Coins, Report 30% / 70%',admin:'Enter Boss Admin',buyCoin:'Buy Coins',play:'Play'},
+cn:{following:'关注',popular:'热门',new:'最新',star:'明星',coin:'金币',beAgent:'成为 PontiBerteman 代理!',beAgentSub:'解锁更多专属任务和福利 • 老板 Noviarto',hostWanted:'招募主播!',hostWantedSub:'加入 PontiBerteman, 开始有趣的直播之旅!',wisata:'旅游',game:'游戏',kuliner:'美食',rank:'排名',comment:'评论',clickHost:'点击主页主播照片观看!',backHome:'回主页',points:'获得积分 💰',doTask:'做任务',recruit:'招募机构',recruitSub:'成绩越高, 奖励越大 - 老板 Noviarto',charmRank:'魅力榜',sultanRank:'土豪榜',taskGift:'任务奖励',inviteTask:'邀请任务',inviteSub:'邀请主播朋友, 获得奖励',invite:'邀请',see:'查看',seeBig:'点击看大图',message:'消息',sysNotif:'系统通知',incomeAsst:'PontiBerteman 收入助手',actNotif:'活动通知',friends:'朋友',fav:'收藏',fans:'粉丝',visitors:'访客',vip:'💎 开通 VIP 获取每日金币...',giftMenu:'礼物',shop:'商店',buy:'买',beHost:'成为主播',profile:'个人',forBoss:'老板 Noviarto',bossDesc:'接受主播, 批准金币, 报告 30% / 70%',admin:'进入老板管理',buyCoin:'买金币',play:'玩'},
+my:{following:'Mengikuti',popular:'Popular',new:'Baru',star:'Bintang',coin:'Koin',beAgent:'Jadi Ejen PontiBerteman!',beAgentSub:'Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto',hostWanted:'Host Dicari!',hostWantedSub:'Sertai PontiBerteman, Mula Perjalanan Live Streaming Yang Seronok!',wisata:'Pelancongan',game:'Permainan',kuliner:'Kuliner',rank:'Ranking',comment:'Komen',clickHost:'Klik foto host di Home untuk tonton!',backHome:'Balik ke Home',points:'Mata Diperolehi 💰',doTask:'Buat Tugasan',recruit:'Rekrut Agensi',recruitSub:'Semakin tinggi hasil, semakin besar hadiah. - Bos Noviarto',charmRank:'Ranking Charm',sultanRank:'Ranking Sultan',taskGift:'Hadiah Tugasan',inviteTask:'Tugasan Jemput',inviteSub:'Jemput Kawan Siaran, Raih Hadiah',invite:'Jemput',see:'Lihat',seeBig:'Klik Untuk Gambar Besar',message:'Mesej',sysNotif:'Notifikasi Sistem',incomeAsst:'Pembantu Pendapatan PontiBerteman',actNotif:'Notifikasi Aktiviti',friends:'Kawan',fav:'Kegemaran',fans:'Peminat',visitors:'Pelawat',vip:'💎 Buka VIP untuk dapatkan syiling harian...',giftMenu:'Hadiah',shop:'Kedai',buy:'Beli',beHost:'Daftar Jadi Host',profile:'Profil',forBoss:'Untuk Bos Noviarto',bossDesc:'Terima Host, ACC Koin, Laporan 30% / 70%',admin:'Masuk Admin Bos',buyCoin:'Beli Koin',play:'Main'}
 };
-function setLang(l,el){
-  document.querySelectorAll('.langrow button').forEach(b=>b.classList.remove('active'));
-  if(el) el.classList.add('active');
-  let d=LANG[l]||LANG.id;
-  document.querySelectorAll('[data-t]').forEach(e=>{let k=e.getAttribute('data-t'); if(d[k]) e.innerText=d[k];});
-  try{localStorage.setItem('pontianak_lang',l);}catch(e){}
-  showToast(l==='id'?'Bahasa Indonesia':l==='en'?'English - Language Changed!':l==='cn'?'中文 - 语言已切换!':'Melayu - Bahasa Ditukar!');
-}
+function setLang(l,el){document.querySelectorAll('.langrow button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');let d=LANG[l]||LANG.id;document.querySelectorAll('[data-t]').forEach(e=>{let k=e.getAttribute('data-t');if(d[k])e.innerText=d[k];});try{localStorage.setItem('pontianak_lang',l);}catch(e){}showToast(l==='id'?'Bahasa Indonesia':l==='en'?'English!':l==='cn'?'中文!':'Melayu!');}
+function filterTab(el){document.querySelectorAll('.top-tabs span').forEach(s=>s.classList.remove('active'));el.classList.add('active');showToast('Tab '+el.innerText);}
 function showToast(t){let el=document.getElementById('toast');el.innerText=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200);}
 function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let pg=document.getElementById('p-'+id);if(pg)pg.classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0);if(id=='live'){document.getElementById('liveWrap').style.display='none';}}
 function openLive(name,img){document.getElementById('liveName').innerText=name+' ❤️';document.getElementById('liveImg').src=img;show('live');document.getElementById('liveWrap').style.display='block';}
@@ -196,14 +212,8 @@ function spinSlot(){let e=['🍒','🍋','⭐','💎','🌹','🍇'];let a=e[Mat
 function spinRoda(){let h=[5,10,0,20,5,0,15,10];let r=h[Math.floor(Math.random()*h.length)];document.getElementById('rodaRes').innerText='🎡 Dapat '+r+' Koin!';document.getElementById('rodaMsg').innerText='Kamu dapat '+r+' Koin!';addCoin(r);}
 function tebak(){let target=Math.floor(Math.random()*10)+1;let g=parseInt(document.getElementById('tebakIn').value);if(g==target){document.getElementById('tebakMsg').innerText='BENAR! Dapat 10 Koin!';addCoin(10);}else{document.getElementById('tebakMsg').innerText='Salah! Angkanya '+target;}}
 function lemparDadu(){let d=Math.floor(Math.random()*6)+1;document.getElementById('daduRes').innerText='🎲 '+d;if(d==6){showToast('Dapat 6! Dapat 15 Koin!');addCoin(15);}}
-function changeName(){let n=document.getElementById('newName').value;if(n){showToast('Nama diganti jadi '+n);}}
-window.addEventListener('load',()=>{
-  let saved=null; try{saved=localStorage.getItem('pontianak_lang');}catch(e){}
-  let browser=(navigator.language||'id').toLowerCase();
-  let auto=saved || (browser.startsWith('zh')?'cn':browser.startsWith('en')?'en':browser.startsWith('ms')?'my':'id');
-  let btn=document.querySelector('[data-lang="'+auto+'"]');
-  if(btn) setLang(auto,btn);
-});
+function changeName(){let n=document.getElementById('newName').value;if(n){showToast('Nama diganti jadi '+n);}else{showToast('Isi nama dulu!');}}
+window.addEventListener('load',()=>{let saved=null;try{saved=localStorage.getItem('pontianak_lang');}catch(e){}let browser=(navigator.language||'id').toLowerCase();let auto=saved||(browser.startsWith('zh')?'cn':browser.startsWith('en')?'en':browser.startsWith('ms')?'my':'id');let btn=document.querySelector('[data-lang="'+auto+'"]');if(btn&&auto!=='id')setLang(auto,btn);});
 </script>
 </body>
 </html>
