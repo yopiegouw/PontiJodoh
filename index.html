@@ -117,11 +117,10 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <p style="font-size:13px;color:#666;margin-top:8px">Cara Bayar:<br>1. Screenshot / Klik QRIS buat gedein<br>2. Buka DANA / OVO / GoPay / m-Banking<br>3. Scan QRIS ini<br>4. Bayar sesuai harga Koin<br>5. Kirim bukti ke Bos!</p>
 <button class="btn blue" onclick="openPhoto('qris.jpg','QRIS - Yopie, Rental','NMID: ID1026632338822')">📸 Klik Buat Liat QRIS Gede</button>
 </div>
-<div class="card"><h3>Harga Koin</h3><p>50 Koin = Rp 50.000<br>100 Koin = Rp 100.000<br>200 Koin = Rp 200.000<br>500 Koin = Rp 500.000</p><button class="btn gold" onclick="buyCoin(50)"><span data-t="buy">Beli</span> 50 <span data-t="coin">Koin</span></button><button class="btn gold" onclick="buyCoin(100)"><span data-t="buy">Beli</span> 100 <span data-t="coin">Koin</span></button><button class="btn gold" onclick="buyCoin(200)"><span data-t="buy">Beli</span> 200 <span data-t="coin">Koin</span></button><button class="btn green" onclick="showToast('Bukti transfer terkirim ke Bos! Tunggu ACC!')">✅ Saya Sudah Transfer - Kirim Bukti</button></div>
-<div class="card"><h3>💬 Konfirmasi ke Bos</h3><p>Habis transfer, SS bukti transfer, kirim ke WA Bos!</p><button class="btn green" onclick="showToast('WA Bos dibuka! Kirim bukti transfer ya!')">📲 WA Bos - Konfirmasi Bayar</button></div>
+<div class="card"><h3>Harga Koin</h3><p>50 Koin = Rp 50.000<br>100 Koin = Rp 100.000<br>200 Koin = Rp 200.000<br>500 Koin = Rp 500.000</p><button class="btn gold" onclick="buyCoin(50)"><span data-t="buy">Beli</span> 50 <span data-t="coin">Koin</span></button><button class="btn gold" onclick="buyCoin(100)"><span data-t="buy">Beli</span> 100 <span data-t="coin">Koin</span></button><button class="btn gold" onclick="buyCoin(200)"><span data-t="buy">Beli</span> 200 <span data-t="coin">Koin</span></button><button class="btn green" onclick="waBos('Halo Bos! Saya sudah transfer beli Koin, ini bukti transfer saya!')">✅ Saya Sudah Transfer - Kirim Bukti</button></div>
+<div class="card"><h3>💬 Konfirmasi ke Bos - WA: 0821-5116-8714</h3><p>Habis transfer, SS bukti transfer, kirim ke WA Bos! Pencet tombol hijau langsung buka WA bos!</p><button class="btn green" onclick="waBos('Halo Bos! Saya mau konfirmasi bayar Koin PontiBerteman!')">📲 WA Bos - Konfirmasi Bayar - 0821-5116-8714</button></div>
 </div>
 
-<!-- HALAMAN HADIAH - ADA ISI -->
 <div id="p-hadiah" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>🎁 Hadiah Saya</h2>
@@ -129,7 +128,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card"><h3>Riwayat Hadiah</h3><p>Belum ada hadiah yang diklaim.<br><button class="btn purple" onclick="showToast('Hadiah 50 Koin diklaim!');addCoin(50)">Klaim Hadiah Harian 50 Koin</button></p></div>
 </div>
 
-<!-- HALAMAN TOKO - ADA ISI -->
 <div id="p-toko" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>🛍️ Toko Gift PontiBerteman</h2>
@@ -145,7 +143,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card" style="margin-top:12px"><h3>🪙 Beli Koin Lagi?</h3><p>Koin habis? Beli pakai QRIS!</p><button class="btn gold" onclick="show('qris')">📱 Beli Koin Pakai QRIS</button></div>
 </div>
 
-<!-- HALAMAN LEVEL - ADA ISI -->
 <div id="p-level" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>👑 Level Saya</h2>
@@ -153,7 +150,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card"><h3>Semua Level</h3><p>Level 1 - Pemula - Hadiah 10 Koin<br>Level 2 - Penonton Setia - Hadiah 20 Koin<br>Level 3 - Sultan Kecil - Hadiah 50 Koin<br>Level 4 - Sultan - Hadiah 100 Koin<br>Level 5 - Bos - Hadiah 200 Koin + VIP Gratis!</p><button class="btn purple" onclick="showToast('Level naik kalau sering nonton Live & kirim Gift!')">Cara Naik Level</button></div>
 </div>
 
-<!-- HALAMAN GUARDIAN - ADA ISI -->
 <div id="p-guardian" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>💖 Guardian Saya</h2>
@@ -161,7 +157,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card"><h3>Top Guardian PontiBerteman</h3><p>🥇 Budi - Guardian Sari - 1.200 Gift<br>🥈 Andi - Guardian Dewi - 900 Gift<br>🥉 Cinta - Guardian Rina - 750 Gift</p><button class="btn gold" onclick="show('toko')">🛍️ Beli Gift Jadi Guardian</button></div>
 </div>
 
-<!-- HALAMAN KLUB - ADA ISI -->
 <div id="p-klub" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>💞 Klub PontiBerteman</h2>
@@ -169,7 +164,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card"><h3>Buat Klub Baru</h3><p>Mau buat klub sendiri? Misal Klub Kalbar, Klub Kuliner, Klub Game?</p><input placeholder="Nama Klub Baru Kamu"><button class="btn green" onclick="showToast('Klub Baru Berhasil Dibuat! Tunggu ACC Bos!')">Buat Klub Baru</button></div>
 </div>
 
-<!-- HALAMAN VIP - ADA ISI -->
 <div id="p-vip" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>💎 VIP PontiBerteman</h2>
@@ -177,7 +171,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card"><h3>Keuntungan VIP</h3><p>✅ Koin Harian 50 Koin<br>✅ Badge 💎 di Live<br>✅ Masuk Live duluan<br>✅ Chat warna emas<br>✅ Hadiah ulang tahun</p><button class="btn purple" onclick="showToast('VIP Aktif! Selamat!')">Aktifkan VIP - Gratis 7 Hari</button></div>
 </div>
 
-<!-- HALAMAN TEMAN / FAVORIT / PENGGEMAR / PENGUNJUNG - ADA ISI -->
 <div id="p-teman" class="page">
 <button class="back-btn" onclick="show('profil')">⬅ Balik ke Profil</button>
 <h2>👥 Teman Saya</h2>
@@ -237,7 +230,6 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="msg-row" onclick="show('pesan-detail')"><div class="msg-ava" style="background:#5eead4">🛍️</div><div style="flex:1"><b>Asisten Dekorasi</b><p style="color:#888;font-size:13px">Dekorasi baru tersedia! Klik buat liat!</p></div></div>
 </div>
 
-<!-- HALAMAN DETAIL PESAN - ADA ISI -->
 <div id="p-pesan-detail" class="page">
 <button class="back-btn" onclick="show('pesan')">⬅ Balik ke Pesan</button>
 <h2>💬 Isi Pesan</h2>
@@ -268,7 +260,7 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <button onclick="show('game')"><span>🎮</span><span data-t="game">Game</span></button>
 <button onclick="show('kuliner')"><span>🍜</span><span data-t="kuliner">Kuliner</span></button>
 </div>
-<div class="card"><p>💰 Dompet - <span data-t="coin">Koin</span>: <span id="pCoin2">0</span></p><input id="newName" placeholder="Ganti Nama - misal Noviarto"><button class="btn pink" onclick="changeName()">Simpan Profil</button><button class="btn gold" onclick="show('qris')"><span data-t="buy">Beli</span> <span data-t="coin">Koin</span> Pakai QRIS</button><button class="btn green" onclick="showToast('Daftar Host Berhasil! Tunggu ACC Bos!')">🎥 <span data-t="beHost">Daftar Jadi Host</span></button><button class="btn dark" onclick="showToast('Kamu Logout!')">Logout</button></div>
+<div class="card"><p>💰 Dompet - <span data-t="coin">Koin</span>: <span id="pCoin2">0</span></p><input id="newName" placeholder="Ganti Nama - misal Noviarto"><button class="btn pink" onclick="changeName()">Simpan Profil</button><button class="btn gold" onclick="show('qris')"><span data-t="buy">Beli</span> <span data-t="coin">Koin</span> Pakai QRIS</button><button class="btn green" onclick="waBos('Halo Bos! Saya mau daftar jadi Host PontiBerteman!')">🎥 <span data-t="beHost">Daftar Jadi Host</span> - WA Bos</button><button class="btn green" onclick="waBos('Halo Bos! Saya mau tanya PontiBerteman!')">📲 WA Bos - 0821-5116-8714</button><button class="btn dark" onclick="showToast('Kamu Logout!')">Logout</button></div>
 </div>
 
 <div id="p-bos" class="page">
@@ -278,6 +270,7 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 <div class="card"><h3>👥 Kelola Host</h3><p>Host yang nunggu ACC: 2 orang<br>• Dewi Kalbar - Baru Daftar<br>• Rina Mempawah - Baru Daftar</p><button class="btn pink" onclick="showToast('Host Baru Diterima!')">Terima Host Baru</button><button class="btn dark" onclick="showToast('Host Nakal Diblokir!')">Blokir Host Nakal</button></div>
 <div class="card"><h3>💰 Dompet Host</h3><p><span data-t="coin">Koin</span>: <span id="dompetKoin">0</span></p><input placeholder="Nomor DANA Kamu"><input placeholder="Nama DANA Kamu"><button class="btn green" onclick="showToast('Tarik ke DANA! Tunggu 1x24 jam!')">Tarik ke DANA</button></div>
 <div class="card"><h3>📜 Riwayat Tarik</h3><p>Belum ada penarikan.</p><button class="btn dark" onclick="showToast('Riwayat: Belum ada penarikan')">Lihat Riwayat</button></div>
+<div class="card"><h3>📲 WA Bos</h3><p>WA Bos: 0821-5116-8714<br>Member yang klik WA langsung chat ke bos!</p><button class="btn green" onclick="waBos('Halo Bos!')">📲 Buka WA Bos</button></div>
 </div>
 
 <div class="bottom">
@@ -290,6 +283,8 @@ input,textarea{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;
 
 <script>
 let coin=0;
+const WA_BOS='6282151168714';
+function waBos(msg){let text=encodeURIComponent(msg||'Halo Bos! Saya mau tanya PontiBerteman!');window.open('https://wa.me/'+WA_BOS+'?text='+text,'_blank');}
 const LANG={
 id:{following:'Mengikuti',popular:'Populer',new:'Baru',star:'Bintang',coin:'Koin',beAgent:'Jadi Agen PontiBerteman!',beAgentSub:'Buka lebih banyak misi eksklusif dan keuntungan • Bos Noviarto',hostWanted:'Host Sedang Dicari!',hostWantedSub:'Gabung di PontiBerteman, Mulai Perjalanan Live Streaming yang Seru!',wisata:'Wisata',game:'Game',kuliner:'Kuliner',rank:'Ranking',comment:'Komentar',clickHost:'Klik foto host di Home buat nonton!',backHome:'Balik ke Home',points:'Poin Didapat 💰',doTask:'Kerjakan Tugas',recruit:'Rekrut Agensi',recruitSub:'Semakin tinggi hasil, makin besar hadiah. - Bos Noviarto',charmRank:'Ranking Charm',sultanRank:'Ranking Sultan',taskGift:'Hadiah Tugas',inviteTask:'Tugas Undang',inviteSub:'Teman Siaran, Raih Hadiah',invite:'Undang',see:'Lihat',seeBig:'Klik Buat Liat Gambar Gede',message:'Pesan',sysNotif:'Notifikasi Sistem',incomeAsst:'Asisten Pendapatan PontiBerteman',actNotif:'Notifikasi Aktivitas',friends:'Teman',fav:'Favorit',fans:'Penggemar',visitors:'Pengunjung',vip:'💎 Buka VIP untuk dapatkan koin harian...',giftMenu:'Hadiah',shop:'Toko',buy:'Beli',beHost:'Daftar Jadi Host',profile:'Profil',forBoss:'Buat Bos Noviarto',bossDesc:'Terima Host, ACC Koin, Laporan 30% / 70%',admin:'Masuk Admin Bos',buyCoin:'Beli Koin',play:'Main'},
 en:{following:'Following',popular:'Popular',new:'New',star:'Stars',coin:'Coins',beAgent:'Become PontiBerteman Agent!',beAgentSub:'Unlock more exclusive missions and benefits • Boss Noviarto',hostWanted:'Hosts Wanted!',hostWantedSub:'Join PontiBerteman, Start Your Fun Live Streaming Journey!',wisata:'Tourism',game:'Games',kuliner:'Culinary',rank:'Ranking',comment:'Comment',clickHost:'Click host photo on Home to watch!',backHome:'Back to Home',points:'Points Earned 💰',doTask:'Do Tasks',recruit:'Recruit Agency',recruitSub:'Higher results, bigger rewards. - Boss Noviarto',charmRank:'Charm Ranking',sultanRank:'Sultan Ranking',taskGift:'Task Rewards',inviteTask:'Invite Task',inviteSub:'Invite Stream Friends, Get Rewards',invite:'Invite',see:'View',seeBig:'Click To See Big Image',message:'Messages',sysNotif:'System Notification',incomeAsst:'PontiBerteman Income Assistant',actNotif:'Activity Notification',friends:'Friends',fav:'Favorites',fans:'Fans',visitors:'Visitors',vip:'💎 Open VIP to get daily coins...',giftMenu:'Gifts',shop:'Shop',buy:'Buy',beHost:'Become Host',profile:'Profile',forBoss:'For Boss Noviarto',bossDesc:'Accept Hosts, Approve Coins, Report 30% / 70%',admin:'Enter Boss Admin',buyCoin:'Buy Coins',play:'Play'},
