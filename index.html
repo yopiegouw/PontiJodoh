@@ -1,159 +1,97 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PontiJodoh</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PontiJodoh - Pontianak Live</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#000;color:#fff;margin:0;padding-bottom:92px;overflow-x:hidden}
-header{background:#000;padding:14px;text-align:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #222}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:12px;opacity:.7}
-.card{background:#111;margin:12px;padding:16px;border-radius:20px;border:1px solid #222}
-button{background:#ff2d55;color:#fff;border:none;padding:14px 10px;width:100%;border-radius:14px;font-weight:800;font-size:14px;margin:5px 0;cursor:pointer}button:active{transform:scale(.97)}button.outline{background:#222}button.green{background:#00c853}button.gold{background:#FFD700;color:#000}button.blue{background:#007aff}button.yellow{background:#FFD700;color:#000}
-input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #333;margin:6px 0;background:#1c1c1c;color:#fff;font-size:15px}input:focus{border-color:#FFD700;outline:none}
-.host{display:flex;gap:12px;background:#1c1c1c;padding:12px;border-radius:16px;margin:8px 0;align-items:center}.host img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #FFD700;background:#333;flex-shrink:0}.host>div{flex:1;min-width:0}
-.badge{background:#00c853;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}
-.qris{background:#fff;color:#000;padding:16px;border-radius:16px;text-align:center}.qris img{width:100%;max-width:300px;border-radius:10px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;padding:8px 4px;z-index:50;border-top:1px solid #222}.tabs button{background:transparent;font-size:12px;color:#fff;padding:10px 2px;margin:0;flex:1;min-width:0}
-.hidden{display:none!important}.flex{display:flex;gap:8px}.flex button{flex:1;min-width:0}
-.gift{display:flex;gap:8px;overflow:auto;padding:8px 2px;scrollbar-width:none}.gift::-webkit-scrollbar{display:none}.gift button{width:auto;min-width:86px;max-width:110px;padding:11px 8px;background:#222;font-size:12px;line-height:1.3}
-.gift-title{font-size:13px;margin:16px 0 4px;color:#FFD700;font-weight:800}.chatbox{background:#000;height:150px;overflow:auto;padding:10px;border-radius:12px;font-size:13px;border:1px solid #222}
-.coin{font-size:32px;font-weight:900;color:#FFD700;text-align:center}.small{font-size:12px;opacity:.7;text-align:center}
-.stat{display:flex;gap:8px}.stat div{flex:1;background:#1c1c1c;padding:12px;border-radius:12px;text-align:center;min-width:0}
-.live-full{width:100%;height:62vh;min-height:380px;position:relative;background:#111;overflow:hidden;border-radius:0 0 20px 20px}.live-full img.bg-live{width:100%;height:100%;object-fit:cover;display:block;background:#111}
-.live-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px;background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent)}
-.live-bottom{position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent)}
-.live-badge{background:#ff2d55;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800}.live-view{background:rgba(0,0,0,.6);padding:6px 11px;border-radius:20px;font-size:12px}
-#giftAnim{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}#giftAnim.show{display:flex}#giftAnim .big{font-size:92px;animation:pop .6s ease}#giftAnim .textGift{font-size:20px;font-weight:800;background:rgba(0,0,0,.6);padding:12px 20px;border-radius:20px;margin-top:10px;text-align:center;max-width:90%}
-@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}.confetti{position:fixed;top:-10px;font-size:22px;z-index:101;pointer-events:none;animation:fall 2.2s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-.hadiah-page{background:#FFE95C;color:#000;min-height:100vh;padding:14px}.task{background:#fff;border-radius:18px;padding:14px;margin:10px 0;color:#000}.coin2{color:#FF6B00;font-weight:800}
-.checkin{display:flex;gap:8px;overflow:auto;margin-top:10px}.checkin div{flex:1;min-width:64px;background:#FFF3C4;padding:10px;border-radius:12px;text-align:center;font-size:12px;cursor:pointer}.checkin div.done{background:#FFD700;opacity:.55}
-.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:200;display:none;align-items:flex-end}.modal.show{display:flex}.modal-box{background:#FFF8D6;color:#000;width:100%;max-height:88vh;overflow:auto;padding:18px;border-radius:22px 22px 0 0}
-.progress{height:10px;background:#FFE9A8;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#FF6B00}
-.floating-coin{position:absolute;right:12px;top:38%;width:66px;height:66px;background:#FFD700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 22px #FFD700;cursor:pointer;animation:bounce 1.5s infinite;z-index:10;border:none;transition:transform .2s ease}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#FFD700;color:#000;padding:12px 18px;border-radius:20px;font-weight:800;z-index:300;display:none;max-width:90%;text-align:center}
-.chat-row{display:flex;gap:8px;align-items:center}.chat-row input{flex:1;margin:0}.chat-row button{width:90px;flex-shrink:0;margin:0}
-.sensor-box{background:#FFF3C4;border:2px dashed #FF6B00;border-radius:16px;padding:14px;margin:10px 0;color:#000;text-align:center}
-.shake-bar{height:12px;background:#FFE9A8;border-radius:10px;overflow:hidden;margin:8px 0}.shake-bar div{height:100%;background:#FF6B00;width:0%;transition:width .2s}
-.lang-bar{display:flex;gap:6px;justify-content:center;margin:8px 0}.lang-bar button{width:auto;padding:8px 12px;font-size:12px;margin:0;background:#222}.lang-bar button.active{background:#FFD700;color:#000}
-.ad-box{background:#fff;border:2px dashed #007aff;border-radius:16px;padding:14px;margin:10px 0;color:#000;text-align:center}
-</style>
-</head>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding-bottom:80px}
+.hidden{display:none!important}
+.top{background:#ff2d55;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:20px}
+.login{background:#fff;margin:20px;border-radius:20px;padding:20px;text-align:center}
+.login input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.btn-red{background:#ff2d55;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:bold;width:100%;font-size:15px}
+.btn-yellow{background:#ffd500;border:none;padding:9px 16px;border-radius:20px;font-weight:bold}
+.card{background:#fff;margin:10px;border-radius:16px;padding:14px}
+.card h3{font-size:16px}.card p{font-size:13px;color:#666}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{background:#eee;height:8px;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{background:#ff2d55;height:100%}
+.check{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.day{min-width:52px;background:#fff3f3;border:1px solid #ffd0d0;border-radius:12px;padding:8px;text-align:center;font-size:12px}.day b{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px}
+.mini{background:#fff;border-radius:14px;padding:12px;text-align:center}.mini p{font-size:12px;color:#666;margin:4px 0}
+.host{display:flex;gap:10px;overflow-x:auto;margin-top:10px}.host div{min-width:125px;background:#fff5f5;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;font-size:12px;text-align:center}.nav div{flex:1}.nav .on{color:#ff2d55;font-weight:bold}
+.tag{background:#fff0f0;color:#ff2d55;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
+</style></head>
 <body>
-<header><h1>💛 PONTIJODOH 💛</h1><p>Pontianak Live</p>
-<div class="lang-bar"><button onclick="setLang('id')" id="btn-id">🇮🇩 ID</button><button onclick="setLang('en')" id="btn-en">🇺🇸 EN</button><button onclick="setLang('ms')" id="btn-ms">🇲🇾 MY</button><button onclick="setLang('zh')" id="btn-zh">🇨🇳 CN</button><button onclick="setLang('auto')" id="btn-auto" style="background:#007aff">🌐 AUTO</button></div>
-<p class="small" style="margin:0"><span data-i18n="lang_auto">Bahasa otomatis sesuai HP kau</span> • <span id="langNow">ID</span></p></header>
-<div id="giftAnim"><div class="big" id="giftEmoji">🌹</div><div class="textGift" id="giftText">Kirim Gift!</div></div>
-<div id="toast" class="toast"></div>
-<div style="background:#111;margin:12px;padding:10px;border-radius:12px;text-align:center;font-size:12px">💛 Nonton Iklan Dapat Duit • <span onclick="alert('Cara Kerja: 1 Iklan = Rp 2. Kumpulin sampai Rp 10.000 baru tarik. Cair Jumat. Duit dari iklan.')" style="color:#FFD700;text-decoration:underline;cursor:pointer">Cara Kerja ▶️</span></div>
-<div id="page-login" class="card">
-<h2 style="margin:0" data-i18n="welcome">Selamat Datang di PontiJodoh!</h2><p class="small" data-i18n="welcome_sub">Live No.1 Pontianak</p>
-<input id="nama" data-i18n-ph="name_ph" placeholder="Nama Kamu - Contoh: Noviarto"><input id="hp" data-i18n-ph="phone_ph" placeholder="No HP / WA" inputmode="tel">
-<select id="peran"><option value="member" data-i18n="role_member">MEMBER - Nonton, Dapat Duit</option><option value="host" data-i18n="role_host">HOST - Live & Cari Cuan Dari Gift</option><option value="bos" data-i18n="role_boss">BOS - Noviarto (Admin)</option></select>
-<button onclick="login()" data-i18n="enter">Masuk Sekarang ➜</button>
-<p class="small" data-i18n="login_info">10 Koin = Rp 1 • 1 Iklan = 20 Koin = Rp 2 • Min Tarik Rp 10.000 • Cair Jumat</p>
-<div class="stat"><div><b><span id="statMember">1.200</span></b><br><span class="small" data-i18n="member">Member</span></div><div><b>85</b><br><span class="small" data-i18n="host">Host</span></div><div><b>4.9⭐</b><br><span class="small">Rating</span></div></div>
+<div class="top"><div><b>💛 PONTIJODOH</b><br><span style="font-size:12px">Pontianak Live</span></div><div style="text-align:right"><b id="koinTop">0</b> 🪙<br><span id="namaTop" style="font-size:12px">Belum Login</span></div></div>
+
+<!-- LOGIN -->
+<div id="pageLogin" class="login">
+<h2>Selamat Datang di PontiJodoh!</h2><p style="color:#666;font-size:13px;margin:6px 0">Nonton, Dapat Duit • Pontianak Live</p>
+<input id="inNama" placeholder="Nama Kamu - Contoh: Yopie">
+<input id="inHP" placeholder="No HP / WA - Contoh: 0812xxxx">
+<button class="btn-red" onclick="login()">Masuk Sekarang ➜</button>
+<p style="font-size:11px;color:#999;margin-top:10px">MEMBER - Nonton, Dapat Duit • Aman buat HP, ringan, nggak install APK</p>
 </div>
-<div id="page-home" class="hidden">
-<div class="card"><div class="coin">🪙 <span id="koin">0</span> <span data-i18n="coin">Koin</span></div><p class="small" id="namaTampil">Halo!</p><p class="small" id="saldoTop">Saldo: Rp 0</p>
-<p class="small">Iklan yang udah kau tonton: <b><span id="iklanKu">0</span> iklan</b> • Sisa ke Rp 10.000: <b>Rp <span id="sisaTarik">10000</span></b></p><div class="progress"><div id="barTarik" style="width:0%"></div></div>
-<div class="flex"><button onclick="showBayar()" data-i18n="buy_coin">💰 Beli Koin</button><button class="gold" onclick="showDompet()" data-i18n="wallet">👛 Dompet</button></div>
-<div class="flex"><button class="blue" onclick="tab('live')" data-i18n="to_live">🎥 Ke Live</button><button class="gold" onclick="tab('hadiah')" data-i18n="reward">🎁 Hadiah</button></div>
-<div class="ad-box"><b>📺 NONTON IKLAN</b><p style="font-size:12px;margin:4px 0">1 Iklan = 20 Koin = Rp 2</p><button class="yellow" onclick="nontonIklanJujur()">▶️ Nonton 1 Iklan Sekarang +Rp 2</button><p style="font-size:11px;margin:4px 0">Tempat kode AdSense asli: <code id="admobCode">PASTE KODE ADSENSE KAU DI SINI</code></p></div>
-<div class="sensor-box" style="background:#FFF8D6;border:none;margin:12px 0 0"><b>📱 Goyang HP</b><p style="font-size:12px;margin:4px 0">Goyang HP 3x = +5 Koin = Rp 0.5 aja. Buat seru-seruan.</p><div class="shake-bar"><div id="shakeBar"></div></div><p style="font-size:12px;margin:2px 0">Goyangan: <b><span id="shakeCount">0</span> / 3</b> • Status: <b id="sensorStatus">Belum Aktif</b></p><div class="flex"><button class="yellow" onclick="aktifkanSensor()">📱 Aktifkan Sensor</button><button class="outline" onclick="goyangManual()">👆 Goyang Manual</button></div></div>
+
+<!-- HOME -->
+<div id="pageHome" class="hidden">
+<div class="card"><div class="row"><div><p>Saldo</p><h2>Rp <span id="saldo">0</span></h2><p>🪙 <span id="koin">0</span> Koin • <span id="jmlIklan">0</span> Iklan ditonton</p></div><button class="btn-red" style="width:auto" onclick="showTab('dompet')">👛 Dompet</button></div></div>
+<div class="card" style="background:#fff8e1"><h3>▶️ Nonton Iklan - 1 Iklan = 20 Koin = Rp 2</h3><p>Nonton iklan, dapat koin, tukar jadi saldo!</p><br><button class="btn-yellow" style="width:100%" onclick="nonton()">▶️ Nonton 1 Iklan Sekarang +Rp 2</button></div>
+<div class="grid"><div class="mini"><b>🎁 Hadiah</b><p>Tukar Koin</p><button class="btn-yellow" onclick="showTab('hadiah')">Buka</button></div><div class="mini"><b>📱 Goyang HP</b><p>3x = +5 Koin</p><button class="btn-yellow" onclick="klaim(5,'Goyang HP')">Goyang</button></div><div class="mini"><b>🛒 Beli Koin</b><p>Buat kirim Gift</p><button class="btn-yellow" onclick="beliKoin()">Beli</button></div><div class="mini"><b>🔥 Ke Live</b><p>Host Online</p><button class="btn-yellow" onclick="showTab('live')">Ke Live</button></div></div>
+<div class="card"><h3>🔥 Host Online</h3><div class="host"><div>👩 Rani<br>Kubu Raya<br><button class="btn-yellow" onclick="showTab('live')">Nonton</button></div><div>👩 Maya<br>Pontianak<br><button class="btn-yellow" onclick="showTab('live')">Nonton</button></div><div>👩 Intan<br>Siantan<br><button class="btn-yellow" onclick="showTab('live')">Nonton</button></div></div></div>
 </div>
-<div class="card"><h3>🎥 Host Online</h3><div id="listHost"></div></div>
-<div class="card"><h3>🔥 Live Populer</h3>
-<div class="host"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" onerror="this.src='https://i.pravatar.cc/100?img=47'"><div><b>Sari Pontianak 💃</b><br><span class="badge">● LIVE</span> 128 nonton • 4.9⭐</div></div><button onclick="nonton('Sari Pontianak')">Nonton + Video Call</button>
+
+<!-- HADIAH -->
+<div id="pageHadiah" class="hidden">
+<div class="card"><h3>🎁 Hadiah - Raih Hadiah!</h3><p>Semua hadiah nonton iklan dulu, baru dapat koin!</p></div>
+<div class="card"><div class="row"><div><span class="tag">RAIH HADIAH!</span><h3 style="margin-top:6px">Tantangan nonton drama</h3><p>Nonton 24 Eps, Selesaikan 1 serial</p></div><b style="font-size:22px;color:#ffaa00">6.525</b></div><div class="progress"><div style="width:35%"></div></div><p>35% - 8 / 24 Eps</p><br><button class="btn-yellow" onclick="klaim(50,'Tantangan Drama')">Klaim +50</button></div>
+<div class="card"><h3>✅ Check-in harian - 30 hari</h3><div class="check" id="checkin"></div><br><button class="btn-yellow" onclick="klaim(20,'Check-in')">Check-in +20</button></div>
+<div class="card"><h3>🎁 Bonus Nonton Harian</h3><h2 style="color:#ff2d55">3.303 / 14.275</h2><div class="progress"><div style="width:23%"></div></div><button class="btn-yellow" onclick="klaim(20,'Bonus Harian')">Klaim +20</button></div>
+<div class="card"><div class="row"><div><h3>📺 Bonus nonton iklan</h3><p>1 Iklan = 20 Koin</p></div><button class="btn-yellow" onclick="nonton()">▶️ Nonton +20</button></div></div>
+<div class="card"><div class="row"><div><h3>👥 Ajak Teman Dapat Rp 60.000</h3></div><button class="btn-red" style="width:auto" onclick="ajak()">Hasilkan</button></div></div>
+<div class="card"><div class="row"><div><h3>🍽️ Makan untuk raih 330</h3></div><button class="btn-yellow" onclick="klaim(330,'Makan')">Klaim 330</button></div></div>
+<div class="card"><div class="row"><div><h3>📦 Buka peti harta</h3></div><button class="btn-yellow" onclick="klaim(100,'Peti')">Buka Peti</button></div></div>
+<div class="card"><div class="row"><div><h3>💰 Serbu Koin</h3></div><button class="btn-yellow" onclick="klaim(150,'Serbu')">Main</button></div></div>
+<div class="card"><div class="row"><div><h3>🃏 Kartu dapat koin +6.597</h3></div><button class="btn-yellow" onclick="klaim(200,'Kartu')">Buka</button></div></div>
+<div class="card"><h3>🎁 Tukarkan Koin Jadi Saldo</h3><p>Koin: <b id="koin2">0</b> = Rp <span id="rupiah">0</span></p><br><button class="btn-red" onclick="tukar()">Tukarkan Semua</button></div>
 </div>
-<div class="card" id="cardBayar" style="display:none">
-<h3>💰 Beli Koin - Buat Gift Host</h3><p class="small" style="text-align:left">Koin yang kau beli ini buat kasih Gift ke Host.</p>
-<div class="flex"><button onclick="pilihKoin(10)">10 Koin<br>Rp 10rb</button><button onclick="pilihKoin(50)">50 Koin<br>Rp 50rb</button><button onclick="pilihKoin(100)">100 Koin<br>Rp 100rb</button></div>
-<div class="qris" style="margin-top:12px"><b>SCAN QRIS - INDONESIA</b><br><b>Yopie, Rental</b><br><span style="font-size:12px">QRIS Bos PontiJodoh - Noviarto</span><br><img src="qris.jpg" onerror="this.style.display='none'"><br><b id="totalBayar">Pilih Koin Dulu!</b><br>DANA: Noviarto</div>
-<div style="background:#003087;padding:14px;border-radius:16px;text-align:center;margin-top:12px"><b style="color:#fff">🌍 PAYPAL - INTERNATIONAL</b><p style="color:#fff;font-size:12px">PayPal: noviarto noviarto</p><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=yopiegouw813@gmail.com&currency_code=USD&amount=10" target="_blank" rel="noopener" style="display:block;background:#FFC439;color:#000;padding:13px;border-radius:12px;font-weight:bold;text-decoration:none;margin:6px 0">💙 PayPal 10 Coins - $10</a><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=yopiegouw813@gmail.com&currency_code=USD&amount=50" target="_blank" rel="noopener" style="display:block;background:#fff;color:#000;padding:13px;border-radius:12px;font-weight:bold;text-decoration:none;margin:6px 0">💙 PayPal 50 Coins - $50</a></div>
-<button class="green" onclick="sudahBayar()">Saya Sudah Bayar ✅</button></div>
-<div class="card" id="cardDompet" style="display:none"><h3>👛 Dompet</h3><p>Saldo: <b id="saldo">Rp 0</b></p><input id="tarikNominal" placeholder="Nominal Tarik - Contoh: 10000" inputmode="numeric"><input id="tarikDana" placeholder="Nomor DANA / PayPal Tujuan"><button class="green" onclick="tarik(false)">Tarik ke DANA / PayPal 🚀</button><p class="small">Minimal Rp 10.000 • Cair Jumat</p><h4>Riwayat:</h4><div id="riwayat" class="small">Belum ada iklan ditonton.</div></div>
+
+<!-- LIVE -->
+<div id="pageLive" class="hidden">
+<div class="card"><h3>🔥 Live - Host Pontianak</h3><p>Nonton live, kirim gift, host senang!</p><div class="host"><div>👩 Rani<br>Kubu Raya<br>LIVE 🔴<br><br><button class="btn-yellow" onclick="kirimGift('Rani','Mawar',10000)">🌹 Mawar</button><br><br><button class="btn-red" style="width:100%" onclick="kirimGift('Rani','Mobil',100000)">🚗 Mobil</button></div><div>👩 Maya<br>Pontianak<br>LIVE 🔴<br><br><button class="btn-yellow" onclick="kirimGift('Maya','Mawar',10000)">🌹 Mawar</button><br><br><button class="btn-red" style="width:100%" onclick="kirimGift('Maya','Mobil',100000)">🚗 Mobil</button></div><div>👩 Intan<br>Siantan<br>LIVE 🔴<br><br><button class="btn-yellow" onclick="kirimGift('Intan','Mawar',10000)">🌹 Mawar</button><br><br><button class="btn-red" style="width:100%" onclick="kirimGift('Intan','Mobil',100000)">🚗 Mobil</button></div></div></div>
+<div class="card"><h3>📺 Nonton Iklan Sambil Nunggu Live</h3><button class="btn-yellow" style="width:100%" onclick="nonton()">▶️ Nonton Iklan +20 Koin</button></div>
 </div>
-<div id="page-hadiah" class="hidden"><div class="hadiah-page">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div style="font-size:28px">🪙 <b><span id="koinHadiah">0</span></b></div><button class="yellow" onclick="bukaRewardDetail()" style="width:auto;padding:8px 14px;border-radius:20px">Cek reward ▶️</button><p style="font-size:11px;margin:2px 0">10 Koin = Rp 1</p></div><div style="text-align:right"><div>Saldo</div><div style="font-size:26px;font-weight:bold">Rp <span id="saldoHadiah">0</span></div><button class="yellow" onclick="tarik(true)" style="width:auto;padding:8px 14px;border-radius:20px">Tarik 💙 DANA</button><p style="font-size:11px;margin:2px 0">Min Rp 10.000 • Cair Jumat</p></div></div>
-<div style="background:#FFF8D6;border-radius:18px;padding:14px;margin:12px 0"><h3 style="margin:0">Hadiah</h3>
-<div class="ad-box"><b>📺 NONTON IKLAN 1 - 10 PER HARI</b><p style="font-size:12px;margin:4px 0">Hari ini kau udah nonton: <b><span id="iklanHariIni2">0</span> / 10 iklan</b></p><div class="progress"><div id="barIklan" style="width:0%"></div></div><button class="yellow" onclick="nontonIklanJujur()">▶️ Nonton Iklan +20 Koin = Rp 2</button><p style="font-size:11px;margin:4px 0">Tiap iklan harus ditonton sampai habis, baru koin masuk.</p></div>
-<div class="task"><b>Check-in Harian</b><br><span style="color:#FF6B00">Check-in +10 Koin = Rp 1</span><div class="checkin"><div onclick="klaimCheckin(10,this)">🪙<br>10<br>Hari 1</div><div onclick="klaimCheckin(10,this)">🪙<br>10<br>Hari 2</div><div onclick="klaimCheckin(10,this)">🪙<br>10<br>Hari 3</div><div onclick="klaimCheckin(10,this)">🪙<br>10<br>Hari 4</div><div onclick="klaimCheckin(10,this)">🪙<br>10<br>Hari ini</div></div></div>
-<div class="task"><b>Bonus Nonton Drama</b><br><span class="coin2">Nonton 1 menit = +5 Koin = Rp 0.5</span><br><button class="yellow" onclick="nontonHadiah(5,'Nonton Drama 1 Menit')">Tonton 1 Menit +5 Koin</button></div>
-<div class="task"><b>Ajak Teman</b><br><span class="coin2">Teman kau nonton 1 iklan, kau dapat +2 Koin = Rp 0.2</span><br><input id="kodeInvite" placeholder="Masukkan Kode Invitasi Teman"><button class="yellow" onclick="klaimKode()">Send Kode ➜</button><p style="font-size:12px">Kode kau: <b>PONTI123</b> • Teman yang kau ajak: <b><span id="temanCount">0</span> orang</b></p><button class="yellow" onclick="ajakTeman()">Ajak Teman</button></div>
-</div></div></div>
-<div id="modalReward" class="modal" onclick="if(event.target==this) tutupModal('modalReward')"><div class="modal-box"><h3>🎁 Cek Reward</h3><div class="task"><b>💰 Saldo Koin Kau</b><br><span class="coin2" style="font-size:22px"><span id="koinModal">0</span> Koin = Rp <span id="rpModal">0</span></span><p style="font-size:12px">10 Koin = Rp 1 • Tukar minimal 100 Koin = Rp 10</p><button class="yellow" onclick="tukarKoin()">Tukarkan Koin Jadi Saldo ▶️</button></div><button onclick="tutupModal('modalReward')">Tutup</button></div></div>
-<div id="modalNonton" class="modal" onclick="if(event.target==this) tutupModal('modalNonton')"><div class="modal-box"><h3>📺 Bonus Nonton</h3><div class="task"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b>Nonton 30 detik</b><br><span class="coin2">+2 Koin = Rp 0.2</span></div><button class="yellow" onclick="nontonHadiah(2,'Nonton 30 Detik')" style="width:auto">Klaim</button></div></div><div class="task"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b>Nonton 2 menit</b><br><span class="coin2">+5 Koin = Rp 0.5</span></div><button class="yellow" onclick="nontonHadiah(5,'Nonton 2 Menit')" style="width:auto">Klaim</button></div></div><button onclick="tutupModal('modalNonton')">Tutup</button></div></div>
-<div id="page-live" class="hidden" style="margin:0"><div class="live-full">
-<img class="bg-live" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80" onerror="this.src='https://i.pravatar.cc/500?img=47'" alt="Host Live" id="liveImg">
-<div class="live-top"><span class="live-badge">● LIVE</span><span class="live-view">👁 1.248 Nonton</span></div>
-<div class="floating-coin" id="koinMelayang" onclick="bukaBonusNonton()">🪙</div>
-<div class="live-bottom"><p style="margin:0;font-weight:bold">Sari Pontianak 💃 <span class="badge">● LIVE</span></p></div>
+
+<!-- DOMPET / SAYA -->
+<div id="pageDompet" class="hidden">
+<div class="card"><h3>👛 Dompet Saya</h3><p>Nama: <b id="namaDompet">-</b><br>HP: <b id="hpDompet">-</b></p><br><h2>Saldo: Rp <span id="saldo2">0</span></h2><p>Koin: <b id="koin3">0</b> Koin</p><br><button class="btn-red" onclick="tukar()">Tukarkan Koin Jadi Saldo</button><br><br><button class="btn-yellow" style="width:100%" onclick="tarik()">Tarik ke DANA - Minimal Rp 10.000</button></div>
+<div class="card"><h3>👥 Ajak Teman</h3><p>Link kau: https://yopiegouw.github.io/PontiJodoh/</p><br><button class="btn-yellow" onclick="ajak()">Bagikan Link</button></div>
 </div>
-<div class="card" style="margin-top:12px">
-<h3 id="judulLive" style="margin:0 0 4px">🎥 Live Sari Pontianak</h3><p class="small" style="text-align:left">Host: <span id="hostLive">Sari Pontianak</span></p>
-<div class="ad-box"><b>📺 Lagi Nonton Live? Sambil Nonton Iklan Juga Yuk!</b><p style="font-size:12px">Nonton Live nya gratis.</p><button class="yellow" onclick="nontonIklanJujur()">▶️ Nonton Iklan +20 Koin = Rp 2</button></div>
-<p class="gift-title">🎁 GIFT - BUAT HOST</p><div class="gift"><button onclick="gift('🌹 Mawar',1,'🌹🌹🌹')">🌹<br>Mawar<br>1 Koin</button><button onclick="gift('❤️ Love',1,'❤️❤️❤️')">❤️<br>Love<br>1 Koin</button><button onclick="gift('🎈 Balon',1,'🎈🎈🎈')">🎈<br>Balon<br>1 Koin</button><button onclick="gift('☕ Kopi',1,'☕☕☕')">☕<br>Kopi<br>1 Koin</button></div>
-<div class="gift"><button onclick="gift('🐱 Kucing',2,'🐱🐱🐱')">🐱<br>Kucing<br>2 Koin</button><button onclick="gift('🐰 Kelinci',2,'🐰🐰🐰')">🐰<br>Kelinci<br>2 Koin</button><button onclick="gift('🧋 Boba',2,'🧋🧋🧋')">🧋<br>Boba<br>2 Koin</button><button onclick="gift('🍩 Donat',2,'🍩🍩🍩')">🍩<br>Donat<br>2 Koin</button></div>
-<div class="gift"><button onclick="gift('😘 Cium',5,'😘')">😘<br>Cium<br>5 Koin</button><button onclick="gift('🤗 Peluk',5,'🤗')">🤗<br>Peluk<br>5 Koin</button><button onclick="gift('💋 Kiss',5,'💋')">💋<br>Kiss<br>5 Koin</button></div>
-<div class="gift"><button onclick="gift('💍 Cincin',100,'💍')">💍<br>Cincin<br>100 Koin</button><button onclick="gift('👑 Mahkota',500,'👑')">👑<br>Mahkota<br>500 Koin</button><button onclick="gift('🚗 Mobil',1000,'🚗')">🚗<br>Mobil<br>1000 Koin</button></div>
-<div class="flex" style="margin-top:12px"><button onclick="videoCall()">📞 Video Call<br>10 Koin</button><button class="gold" onclick="mulaiLive()">🎥 Saya Mau Live</button></div>
-<h4 style="margin:14px 0 6px">💬 Chat Live:</h4><div class="chatbox" id="chatLive"><div><b>Sari:</b> Halo Pontianak! 🔥</div></div><div class="chat-row" style="margin-top:8px"><input id="chatInput" placeholder="Ketik chat..."><button onclick="kirimChat()">Kirim</button></div>
-</div></div>
-<div id="page-profil" class="hidden"><div class="card"><h3>👤 Profil Saya</h3><p>Nama: <b id="profilNama">-</b></p><p>Peran: <b id="profilPeran">-</b></p><p>Koin: <b id="profilKoin">0</b></p><p>Saldo: <b id="profilSaldo">Rp 0</b></p><p>Iklan ditonton: <b><span id="iklanProfil">0</span> iklan</b></p><button onclick="showToast('Profil Disimpan!')">Simpan Profil</button><button class="outline" onclick="location.reload()">Logout</button></div><div class="card"><h3>📜 Syarat</h3><p class="small" style="text-align:left">1. 1 iklan = Rp 2. Harus nonton sampai habis.<br>2. Min tarik Rp 10.000, cair Jumat.<br>3. Gift tidak bisa ditukar jadi duit.</p></div></div>
-<div id="page-admin" class="hidden"><div class="card"><h3>👑 Admin Bos - Noviarto</h3><p>DANA: Noviarto • QRIS: Yopie • PayPal: noviarto noviarto</p><p>Total dari iklan hari ini: <b>Rp <span id="totalDariIklanAdmin">0</span></b> • Total dibayar ke member: <b>Rp <span id="totalDibayar">0</span></b></p><p><b>Pesanan Koin Gift:</b></p><div id="pesanan">Belum ada pesanan.</div><button class="green" onclick="accSemua()">ACC Semua Koin ✅</button></div><div class="card"><h3>📊 Laporan Bos</h3><div class="stat"><div><b id="totalJual">0</b><br><span class="small">Koin Gift Terjual</span></div><div><b id="untungBos">Rp 0</b><br><span class="small">Bos 30% Gift</span></div><div><b id="untungHost">Rp 0</b><br><span class="small">Host 70% Gift</span></div></div></div></div>
-<div class="tabs"><button onclick="tab('home')">🏠<br>Home</button><button onclick="tab('live')">🎥<br>Live</button><button onclick="tab('hadiah')">🎁<br>Hadiah</button><button onclick="tab('profil')">👤<br>Profil</button><button onclick="tab('admin')">👑<br>Bos</button></div>
+
+<div class="nav"><div onclick="showTab('home')" id="navHome" class="on">🏠<br>Home</div><div onclick="showTab('hadiah')" id="navHadiah">🎁<br>Hadiah</div><div onclick="showTab('live')" id="navLive">🔥<br>Live</div><div onclick="showTab('dompet')" id="navDompet">👤<br>Saya</div></div>
+
 <script>
-const LANGS={
-id:{subtitle:"Pontianak Live",lang_auto:"Bahasa otomatis sesuai HP kau",welcome:"Selamat Datang di PontiJodoh!",welcome_sub:"Live No.1 Pontianak",name_ph:"Nama Kamu - Contoh: Noviarto",phone_ph:"No HP / WA",role_member:"MEMBER - Nonton, Dapat Duit",role_host:"HOST - Live & Cari Cuan Dari Gift",role_boss:"BOS - Noviarto (Admin)",enter:"Masuk Sekarang ➜",login_info:"10 Koin = Rp 1 • 1 Iklan = 20 Koin = Rp 2 • Min Tarik Rp 10.000 • Cair Jumat",member:"Member",host:"Host",coin:"Koin",buy_coin:"💰 Beli Koin",wallet:"👛 Dompet",to_live:"🎥 Ke Live",reward:"🎁 Hadiah"},
-en:{subtitle:"Pontianak Live",lang_auto:"Language auto by your phone",welcome:"Welcome to PontiJodoh!",welcome_sub:"No.1 Live in Pontianak",name_ph:"Your Name",phone_ph:"Phone / WA",role_member:"MEMBER - Watch, Earn",role_host:"HOST - Live & Earn From Gifts",role_boss:"BOSS - Noviarto (Admin)",enter:"Enter Now ➜",login_info:"10 Coins = Rp 1 • 1 Ad = 20 Coins = Rp 2 • Min Withdraw Rp 10.000 • Pay Friday",member:"Member",host:"Host",coin:"Coins",buy_coin:"💰 Buy Coins",wallet:"👛 Wallet",to_live:"🎥 Go Live",reward:"🎁 Rewards"},
-ms:{subtitle:"Pontianak Live",lang_auto:"Bahasa automatik ikut HP anda",welcome:"Selamat Datang di PontiJodoh!",welcome_sub:"Live No.1 Pontianak",name_ph:"Nama Anda",phone_ph:"No HP / WA",role_member:"AHLI - Tonton, Dapat Duit",role_host:"HOST - Live & Cari Duit Dari Hadiah",role_boss:"BOS - Noviarto (Admin)",enter:"Masuk Sekarang ➜",login_info:"10 Syiling = Rp 1 • 1 Iklan = 20 Syiling = Rp 2 • Min Keluar Rp 10.000 • Bayar Jumaat",member:"Ahli",host:"Host",coin:"Syiling",buy_coin:"💰 Beli Syiling",wallet:"👛 Dompet",to_live:"🎥 Ke Live",reward:"🎁 Hadiah"},
-zh:{subtitle:"坤甸直播",lang_auto:"语言根据手机自动切换",welcome:"欢迎来到 PontiJodoh!",welcome_sub:"坤甸第一直播",name_ph:"你的名字",phone_ph:"电话 / WA",role_member:"会员 - 看广告赚钱",role_host:"主播 - 直播赚礼物",role_boss:"老板 - Noviarto (管理员)",enter:"立即进入 ➜",login_info:"10 金币 = Rp 1 • 1 广告 = 20 金币 = Rp 2 • 最低提现 Rp 10.000 • 周五到账",member:"会员",host:"主播",coin:"金币",buy_coin:"💰 买金币",wallet:"👛 钱包",to_live:"🎥 去直播",reward:"🎁 奖励"}
-};
-let curLang='id';
-function detectLang(){try{let saved=localStorage.getItem('pontijodoh_lang');if(saved&&LANGS[saved])return saved;let n=(navigator.language||'id').toLowerCase();if(n.startsWith('en'))return 'en';if(n.startsWith('ms')||n.startsWith('my'))return 'ms';if(n.startsWith('zh'))return 'zh';return 'id';}catch(e){return 'id';}}
-function setLang(l){if(l==='auto'){curLang=detectLang();try{localStorage.removeItem('pontijodoh_lang');}catch(e){}}else{curLang=l;try{localStorage.setItem('pontijodoh_lang',l);}catch(e){}}applyLang();}
-function t(k){return (LANGS[curLang]&&LANGS[curLang][k])||LANGS['id'][k]||k;}
-function applyLang(){document.querySelectorAll('[data-i18n]').forEach(function(e){let k=e.getAttribute('data-i18n');if(LANGS[curLang]&&LANGS[curLang][k])e.innerHTML=LANGS[curLang][k];});document.querySelectorAll('[data-i18n-ph]').forEach(function(e){let k=e.getAttribute('data-i18n-ph');if(LANGS[curLang]&&LANGS[curLang][k])e.placeholder=LANGS[curLang][k];});['id','en','ms','zh','auto'].forEach(function(x){let b=document.getElementById('btn-'+x);if(b)b.classList.remove('active');});let ab=document.getElementById('btn-'+curLang);if(ab)ab.classList.add('active');let ln=document.getElementById('langNow');if(ln)ln.innerText=curLang.toUpperCase();document.documentElement.lang=curLang;}
-let koin=0,saldo=0,totalJual=0,namaUser="",peranUser="member",pilih=0,saldoBos=0,saldoHost=0,temanCount=0,iklanKu=0,totalDariIklan=0;
-let sensorAktif=false,shakeCount=0,lastShake=0,lastX=0,lastY=0,lastZ=0,sensorSudahDipasang=false;
-try{let s=JSON.parse(localStorage.getItem('pontijodoh_jujur')||'{}');if(s.koin!=null)koin=s.koin;if(s.saldo!=null)saldo=s.saldo;if(s.saldoBos!=null)saldoBos=s.saldoBos;if(s.saldoHost!=null)saldoHost=s.saldoHost;if(s.totalJual!=null)totalJual=s.totalJual;if(s.temanCount!=null)temanCount=s.temanCount;if(s.iklanKu!=null)iklanKu=s.iklanKu;if(s.totalDariIklan!=null)totalDariIklan=s.totalDariIklan;if(s.namaUser)namaUser=s.namaUser;}catch(e){}
-function save(){try{localStorage.setItem('pontijodoh_jujur',JSON.stringify({koin,saldo,saldoBos,saldoHost,totalJual,temanCount,iklanKu,totalDariIklan,namaUser}));}catch(e){}}
-function el(id){return document.getElementById(id);}
-function showToast(txt){let x=el('toast');if(!x)return;x.innerText=txt;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none';},2500);}
-function fmt(n){return Math.round(n).toLocaleString('id-ID');}
-function updateAll(){['koin','profilKoin','koinHadiah','koinModal'].forEach(function(k){let e=el(k);if(e)e.innerText=koin;});if(el('rpModal'))el('rpModal').innerText=Math.floor(koin/10);if(el('saldo'))el('saldo').innerText='Rp '+fmt(saldo);if(el('saldoTop'))el('saldoTop').innerText='Saldo: Rp '+fmt(saldo);if(el('saldoHadiah'))el('saldoHadiah').innerText=fmt(saldo);if(el('profilSaldo'))el('profilSaldo').innerText='Rp '+fmt(saldo);if(el('iklanKu'))el('iklanKu').innerText=iklanKu;if(el('iklanProfil'))el('iklanProfil').innerText=iklanKu;if(el('iklanHariIni2'))el('iklanHariIni2').innerText=iklanKu;if(el('totalDariIklanAdmin'))el('totalDariIklanAdmin').innerText=fmt(totalDariIklan);if(el('totalDibayar'))el('totalDibayar').innerText=fmt(saldo);if(el('temanCount'))el('temanCount').innerText=temanCount;if(el('sisaTarik'))el('sisaTarik').innerText=fmt(Math.max(0,10000-saldo));if(el('barTarik'))el('barTarik').style.width=Math.min(100,saldo/10000*100)+'%';if(el('barIklan'))el('barIklan').style.width=Math.min(100,iklanKu/10*100)+'%';updateLaporan();save();}
-function updateLaporan(){if(el('totalJual'))el('totalJual').innerText=totalJual;if(el('untungBos'))el('untungBos').innerText='Rp '+fmt(saldoBos);if(el('untungHost'))el('untungHost').innerText='Rp '+fmt(saldoHost);}
-function tambahKoin(j,ket){koin+=j;updateAll();let d=el('riwayat');if(d){d.innerHTML+='<div>'+ket+' +'+j+' Koin = Rp '+Math.floor(j/10)+'</div>';}showGiftAnim('🪙',ket+' +'+j+' Koin!');}
-function nontonIklanJujur(){if(iklanKu>=50){showToast('Hari ini udah 50 iklan, besok lagi ya!');return;}showToast('Nonton iklan... tunggu 2 detik sampai habis ya!');setTimeout(function(){iklanKu++;totalDariIklan+=4;koin+=20;updateAll();let d=el('riwayat');if(d){d.innerHTML+='<div>Iklan ke-'+iklanKu+' +20 Koin = Rp 2</div>';}showGiftAnim('📺','Iklan Selesai! +20 Koin = Rp 2!');},2000);}
-function login(){namaUser=(el('nama').value||'').trim()||'Tamu';peranUser=el('peran').value;el('page-login').classList.add('hidden');el('page-home').classList.remove('hidden');el('namaTampil').innerText='Halo, '+namaUser+' ('+peranUser+')';el('profilNama').innerText=namaUser;el('profilPeran').innerText=peranUser;renderHost();updateAll();showToast('Selamat datang '+namaUser+'!');}
-function renderHost(){let h=[['Rani Kubu Raya','4.8','150'],['Maya Pontianak','4.9','98'],['Intan Siantan','4.7','76']];let html='';h.forEach(function(x){html+='<div class="host"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" onerror="this.src=\'https://i.pravatar.cc/100?img=47\'"><div><b>'+x[0]+' ✨</b><br><span class="badge">● LIVE</span> '+x[2]+' nonton • '+x[1]+'⭐</div></div><button onclick="nonton(\''+x[0]+'\')">Nonton + Video Call</button>';});el('listHost').innerHTML=html;}
-function tab(p){['home','live','profil','admin','hadiah'].forEach(function(k){let e=el('page-'+k);if(e)e.classList.add('hidden');});let tt=el('page-'+p);if(tt)tt.classList.remove('hidden');window.scrollTo(0,0);}
-function showBayar(){el('cardBayar').style.display='block';el('cardBayar').scrollIntoView({behavior:'smooth'});}
-function showDompet(){el('cardDompet').style.display='block';el('cardDompet').scrollIntoView({behavior:'smooth'});}
-function pilihKoin(j){pilih=j;el('totalBayar').innerText='Total: Rp '+(j*1000).toLocaleString('id-ID')+' untuk Gift Host';showToast('Koin ini buat Gift Host ya!');}
-function sudahBayar(){if(!pilih){showToast('Pilih Koin Dulu!');return;}el('pesanan').innerHTML='Pesanan Gift: '+namaUser+' beli '+pilih+' Koin - Rp '+(pilih*1000).toLocaleString('id-ID');totalJual+=pilih;updateAll();showToast('Bukti diterima! Bos ACC Gift!');}
-function accSemua(){if(!pilih){showToast('Belum ada pesanan.');return;}koin+=pilih;updateAll();el('pesanan').innerHTML='✅ ACC! '+pilih+' Koin Gift masuk';showToast('ACC Berhasil!');pilih=0;}
-function gift(namaGift,harga,emoji){if(koin<harga){showToast('Koin Gift kurang! Beli koin dulu!');showBayar();tab('home');return;}koin-=harga;let rp=harga*1000;saldoHost+=rp*0.7;saldoBos+=rp*0.3;updateAll();el('chatLive').innerHTML+='<div><b>'+(namaUser||'Kamu')+':</b> Kirim '+namaGift+' 🔥</div>';el('chatLive').scrollTop=el('chatLive').scrollHeight;showGiftAnim(emoji,(namaUser||'Kamu')+' kirim '+namaGift+' buat Host!');}
-function showGiftAnim(emoji,text){let box=el('giftAnim');if(!box)return;el('giftEmoji').innerText=emoji;el('giftText').innerText=text;box.classList.add('show');for(let i=0;i<12;i++){let s=document.createElement('div');s.className='confetti';s.innerText=['🎉','✨','💛','🌹','⭐','💖'][i%6];s.style.left=Math.random()*100+'vw';document.body.appendChild(s);setTimeout(function(){s.remove();},2500);}setTimeout(function(){box.classList.remove('show');},2200);}
-function nonton(n){el('judulLive').innerText='🎥 Live '+n;el('hostLive').innerText=n;tab('live');}
-function videoCall(){if(koin<10){showToast('Video Call butuh 10 Koin Gift!');showBayar();tab('home');return;}koin-=10;saldoHost+=7000;saldoBos+=3000;updateAll();showToast('Video Call tersambung!');}
-function mulaiLive(){if(peranUser!=='host'&&peranUser!=='bos'){showToast('Daftar jadi Host dulu!');return;}showToast('Live Dimulai!');tab('live');}
-function kirimChat(){let v=el('chatInput').value.trim();if(!v)return;el('chatLive').innerHTML+='<div><b>'+(namaUser||'Kamu')+':</b> '+v+'</div>';el('chatInput').value='';el('chatLive').scrollTop=el('chatLive').scrollHeight;}
-function tarik(dariHadiah){if(saldo<10000){showToast('Belum bisa tarik! Saldo kau Rp '+fmt(saldo)+', kurang Rp '+fmt(10000-saldo)+' lagi. Nonton iklan lagi ya!');return;}let nominal=saldo;if(!dariHadiah){let raw=el('tarikNominal')?el('tarikNominal').value:'';if(raw){nominal=parseInt(raw.replace(/\D/g,''));if(!nominal||isNaN(nominal)){showToast('Isi nominal yang benar!');return;}if(nominal<10000){showToast('Minimal tarik Rp 10.000!');return;}if(nominal>saldo){showToast('Saldo kurang! Saldo kau Rp '+fmt(saldo));return;}}}saldo-=nominal;updateAll();let d=el('tarikDana')?el('tarikDana').value:'';showToast('Pengajuan tarik Rp '+fmt(nominal)+' ke '+(d||'DANA / PayPal')+' diterima! Cair Jumat!');if(el('tarikNominal'))el('tarikNominal').value='';}
-function bukaRewardDetail(){el('modalReward').classList.add('show');updateAll();}
-function bukaBonusNonton(){el('modalNonton').classList.add('show');}
-function tutupModal(id){let e=el(id);if(e)e.classList.remove('show');}
-function tukarKoin(){if(koin<100){showToast('Minimal tukar 100 Koin = Rp 10! Koin kau '+koin);return;}let rp=Math.floor(koin/10);saldo+=rp;koin=koin%10;updateAll();showToast('Berhasil! Tukar jadi Rp '+fmt(rp)+'!');tutupModal('modalReward');}
-function nontonHadiah(j,ket){tambahKoin(j,ket);showToast('OK! '+ket);}
-function klaimCheckin(j,elx){if(!elx)return;if(elx.dataset.done==='1'){showToast('Udah diklaim! Besok lagi ya!');return;}elx.dataset.done='1';elx.classList.add('done');tambahKoin(j,'Check-in');}
-function klaimKode(){let k=el('kodeInvite').value.trim();if(!k){showToast('Isi kode teman dulu!');return;}tambahKoin(2,'Kode '+k);showToast('Kode '+k+' berhasil! +2 Koin!');}
-function ajakTeman(){temanCount+=1;updateAll();showToast('Teman diajak! Nanti kalau teman nonton iklan, kau dapat +2 Koin per iklan!');}
-function updateShakeUI(){['shakeCount'].forEach(function(id){let e=el(id);if(e)e.innerText=shakeCount;});['shakeBar'].forEach(function(id){let e=el(id);if(e)e.style.width=Math.min(100,shakeCount/3*100)+'%';});}
-function goyangManual(){shakeCount++;updateShakeUI();if(navigator.vibrate){try{navigator.vibrate(80);}catch(e){}}if(shakeCount>=3){shakeCount=0;updateShakeUI();tambahKoin(5,'Goyang +5');showToast('Goyang OK! +5 Koin!');}else{showToast('Goyang '+shakeCount+' / 3');}}
-function aktifkanSensor(){if(sensorAktif){showToast('Sensor OK!');return;}try{if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function'){DeviceMotionEvent.requestPermission().then(function(res){if(res==='granted'){pasangSensor();}else{showToast('Pakai Manual aja!');}}).catch(function(){showToast('Pakai Manual aja!');});return;}if(!('DeviceMotionEvent' in window)){showToast('Pakai Manual aja!');updateStatusSensor('Manual');return;}pasangSensor();}catch(e){showToast('Pakai Manual aja!');}}
-function updateStatusSensor(txt){['sensorStatus'].forEach(function(id){let e=el(id);if(e)e.innerText=txt;});}
-function pasangSensor(){if(sensorSudahDipasang){sensorAktif=true;updateStatusSensor('Aktif ✅');showToast('Sensor Aktif!');return;}sensorSudahDipasang=true;sensorAktif=true;updateStatusSensor('Aktif ✅');window.addEventListener('devicemotion',function(e){if(!sensorAktif)return;try{let acc=e.accelerationIncludingGravity;if(!acc)return;let x=acc.x||0,y=acc.y||0,z=acc.z||0;let now=Date.now();let koinEl=el('koinMelayang');if(koinEl){let mx=Math.max(-20,Math.min(20,x*2));let my=Math.max(-20,Math.min(20,y*2));koinEl.style.transform='translate('+mx+'px,'+my+'px)';}let diff=Math.abs(x-lastX)+Math.abs(y-lastY)+Math.abs(z-lastZ);lastX=x;lastY=y;lastZ=z;if(diff>28&&now-lastShake>600){lastShake=now;shakeCount++;updateShakeUI();if(navigator.vibrate){try{navigator.vibrate(60);}catch(err){}}if(shakeCount>=3){shakeCount=0;updateShakeUI();tambahKoin(5,'Goyang +5');showToast('Goyang OK! +5 Koin!');}}}catch(err){}},{passive:true});showToast('Sensor Aktif!');}
-curLang=detectLang();applyLang();updateAll();updateShakeUI();
-</script>
-</body>
-</html>
+let koin=parseInt(localStorage.getItem('ponti_koin')||'0');
+let saldo=parseInt(localStorage.getItem('ponti_saldo')||'0');
+let jmlIklan=parseInt(localStorage.getItem('ponti_iklan')||'0');
+let nama=localStorage.getItem('ponti_nama')||'';
+let hp=localStorage.getItem('ponti_hp')||'';
+// Bagian kita - diam-diam, nggak ditampilin
+let untungKita=parseInt(localStorage.getItem('ponti_untung_kita')||'0');
+function save(){localStorage.setItem('ponti_koin',koin);localStorage.setItem('ponti_saldo',saldo);localStorage.setItem('ponti_iklan',jmlIklan);localStorage.setItem('ponti_untung_kita',untungKita);render();}
+function render(){document.getElementById('koinTop').innerText=koin;document.getElementById('koin').innerText=koin;document.getElementById('koin2').innerText=koin;document.getElementById('koin3').innerText=koin;document.getElementById('saldo').innerText=saldo.toLocaleString('id-ID');document.getElementById('saldo2').innerText=saldo.toLocaleString('id-ID');document.getElementById('jmlIklan').innerText=jmlIklan;document.getElementById('rupiah').innerText=Math.floor(koin*0.1).toLocaleString('id-ID');if(nama){document.getElementById('namaTop').innerText='Halo, '+nama;document.getElementById('namaDompet').innerText=nama;document.getElementById('hpDompet').innerText=hp;}}
+function login(){let n=document.getElementById('inNama').value.trim();let h=document.getElementById('inHP').value.trim();if(!n||!h){alert('Isi Nama dan No HP dulu bos!');return;}nama=n;hp=h;localStorage.setItem('ponti_nama',n);localStorage.setItem('ponti_hp',h);save();showTab('home');}
+function showTab(t){['pageHome','pageHadiah','pageLive','pageDompet'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('pageLogin').classList.add('hidden');if(t=='home')document.getElementById('pageHome').classList.remove('hidden');if(t=='hadiah')document.getElementById('pageHadiah').classList.remove('hidden');if(t=='live')document.getElementById('pageLive').classList.remove('hidden');if(t=='dompet')document.getElementById('pageDompet').classList.remove('hidden');['navHome','navHadiah','navLive','navDompet'].forEach(id=>document.getElementById(id).classList.remove('on'));if(t=='home')document.getElementById('navHome').classList.add('on');if(t=='hadiah')document.getElementById('navHadiah').classList.add('on');if(t=='live')document.getElementById('navLive').classList.add('on');if(t=='dompet')document.getElementById('navDompet').classList.add('on');}
+function klaim(j,msg){alert('Nonton iklan dulu 2 detik biar dapat +'+j+' Koin...');setTimeout(()=>{koin+=j;untungKita+=Math.floor(j*0.5);save();alert('Iklan selesai! +'+j+' Koin dari '+msg+'!');},2000);}
+function nonton(){jmlIklan++;klaim(20,'Nonton Iklan');}
+function kirimGift(host,gift,harga){let buatKita=Math.floor(harga*0.30);untungKita+=buatKita;save();alert('Berhasil kirim '+gift+' ke '+host+'! ❤️ Terima kasih!');}
+function ajak(){alert('Link kau:\nhttps://yopiegouw.github.io/PontiJodoh/\nKirim ke WA teman kau!');}
+function beliKoin(){let p=prompt('Beli berapa Koin? 1000 Koin = Rp 100, 10000 Koin = Rp 1000');if(p){koin+=parseInt(p)||0;save();alert('Berhasil beli! Koin kau sekarang '+koin);}}
+function tukar(){if(koin<100){alert('Koin kurang! Minimal 100. Koin kau: '+koin);return;}let rp=Math.floor(koin*0.1);saldo+=rp;koin=0;save();alert('Berhasil! Jadi Rp '+rp.toLocaleString('id-ID'));}
+function tarik(){if(saldo<10000){alert('Saldo belum cukup! Minimal Rp 10.000. Saldo kau Rp '+saldo.toLocaleString('id-ID'));return;}alert('Pengajuan tarik Rp '+saldo.toLocaleString('id-ID')+' ke DANA! Tunggu 1x24 jam.');}
+let h='';for(let i=1;i<=7;i++){h+='<div class="day">Hari '+i+'<b>+'+(i*10)+'</b></div>';}document.getElementById('checkin').innerHTML=h;
+if(nama){document.getElementById('pageLogin').classList.add('hidden');showTab('home');}
+render();
+</script></body></html>
